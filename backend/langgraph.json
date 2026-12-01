@@ -1,0 +1,29 @@
+{
+    "node_version": "20",
+    "dependencies": ["."],
+    "package_manager": "npm",
+    "graphs": {
+        "sample_agent": "./agent.ts:agent",
+        "reasoning_agent": "./src/reasoning.ts:agent",
+        "frontend_tools_agent": "./src/frontendTools.ts:agent",
+        "tool_based_agent": "./src/toolBased.ts:agent",
+        "tool_rendering_agent": "./src/toolRendering.ts:agent",
+        "state_rendering_agent": "./src/stateRendering.ts:agent",
+        "a2ui_dynamic_agent": "./src/a2ui.ts:dynamicAgent",
+        "a2ui_fixed_agent": "./src/a2uiFixed.ts:agent",
+        "json_render_agent": "./src/declarative.ts:jsonRenderAgent",
+        "hashbrown_agent": "./src/declarative.ts:hashbrownAgent",
+        "open_gen_ui_agent": "./src/openGenUi.ts:agent",
+        "shared_state_agent": "./src/sharedState.ts:agent",
+        "predictive_state_agent": "./src/predictiveState.ts:agent",
+        "predictive_manual_graph": "./src/predictiveStateManual.ts:graph",
+        "predictive_tool_graph": "./src/predictiveStateTool.ts:graph",
+        "predictive_state_streaming_agent": "./src/stateStreaming.ts:agent",
+        "rendering_in_app_agent": "./src/renderingInApp.ts:agent",
+        "state_io_graph": "./src/stateInputsOutputs.ts:graph",
+        "hitl_agent": "./src/hitl.ts:hitlAgent",
+        "interrupt_agent": "./src/hitl.ts:interruptAgent",
+        "subagents_agent": "./src/subagents.ts:agent"
+    },
+    "env": ".env"
+}

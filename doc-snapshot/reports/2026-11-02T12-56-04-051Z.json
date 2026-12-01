@@ -1,0 +1,712 @@
+{
+  "ranAt": "2026-11-02T12:56:04.051Z",
+  "baseline": false,
+  "docsRoot": "https://docs.copilotkit.ai/deepagents",
+  "pages": [
+    {
+      "docPath": "/deepagents",
+      "url": "https://docs.copilotkit.ai/deepagents.md",
+      "routes": [
+        "/",
+        "/doc-sync"
+      ],
+      "title": "Introduction",
+      "sha256": "e3a39f804c4415946a8958ef80695c687b6b5370a48c7113af3af56e05b1ca19",
+      "bytes": 2943,
+      "lines": 76,
+      "previousSha256": "e3a39f804c4415946a8958ef80695c687b6b5370a48c7113af3af56e05b1ca19",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/custom-look-and-feel/css",
+      "url": "https://docs.copilotkit.ai/deepagents/custom-look-and-feel/css.md",
+      "routes": [
+        "/custom-look-and-feel/css"
+      ],
+      "title": "CSS Customization",
+      "sha256": "43d3ed4ce992582d5f3e5fdd5f859411fcb2474ef38542024448381952e1738e",
+      "bytes": 10194,
+      "lines": 301,
+      "previousSha256": "43d3ed4ce992582d5f3e5fdd5f859411fcb2474ef38542024448381952e1738e",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/custom-look-and-feel/headless-ui",
+      "url": "https://docs.copilotkit.ai/deepagents/custom-look-and-feel/headless-ui.md",
+      "routes": [
+        "/custom-look-and-feel/headless-ui"
+      ],
+      "title": "Headless UI",
+      "sha256": "1dfca038dbb524ee0c0a0394f67ef1c8c68bbaa63559f3b1f0f0ad5a8aa2c8a3",
+      "bytes": 13631,
+      "lines": 363,
+      "previousSha256": "1dfca038dbb524ee0c0a0394f67ef1c8c68bbaa63559f3b1f0f0ad5a8aa2c8a3",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/custom-look-and-feel/markdown",
+      "url": "https://docs.copilotkit.ai/deepagents/custom-look-and-feel/markdown.md",
+      "routes": [
+        "/custom-look-and-feel/markdown"
+      ],
+      "title": "Markdown Rendering",
+      "sha256": "594924228c26e5e6f29ec8c052c03d685362e3a5e784142e096e5c939dcca3d8",
+      "bytes": 5836,
+      "lines": 159,
+      "previousSha256": "594924228c26e5e6f29ec8c052c03d685362e3a5e784142e096e5c939dcca3d8",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/custom-look-and-feel/reasoning-messages",
+      "url": "https://docs.copilotkit.ai/deepagents/custom-look-and-feel/reasoning-messages.md",
+      "routes": [
+        "/custom-look-and-feel/reasoning-messages"
+      ],
+      "title": "Reasoning Messages",
+      "sha256": "676c7c0af0af78fe36011a60d571d168e01a907705ce22f028761e71f83592c7",
+      "bytes": 7400,
+      "lines": 262,
+      "previousSha256": "676c7c0af0af78fe36011a60d571d168e01a907705ce22f028761e71f83592c7",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/custom-look-and-feel/slots",
+      "url": "https://docs.copilotkit.ai/deepagents/custom-look-and-feel/slots.md",
+      "routes": [
+        "/custom-look-and-feel/slots"
+      ],
+      "title": "Slots",
+      "sha256": "96fb4977944188dc45d14fa24bde0c732c1dcb1d2edd61f75e097efe7f25358b",
+      "bytes": 8341,
+      "lines": 278,
+      "previousSha256": "96fb4977944188dc45d14fa24bde0c732c1dcb1d2edd61f75e097efe7f25358b",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/frontend-tools",
+      "url": "https://docs.copilotkit.ai/deepagents/frontend-tools.md",
+      "routes": [
+        "/frontend-tools"
+      ],
+      "title": "Frontend Tools",
+      "sha256": "36b10e715e449f57f61be1a1090f73423a46b8d41007688af40b31c5b144cac6",
+      "bytes": 8571,
+      "lines": 232,
+      "previousSha256": "36b10e715e449f57f61be1a1090f73423a46b8d41007688af40b31c5b144cac6",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/a2ui",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/a2ui.md",
+      "routes": [
+        "/generative-ui/a2ui"
+      ],
+      "title": "A2UI",
+      "sha256": "c52a58d7e420cbd3b43f3dd2f9905ab3ac7414ed3984edccbd5d9f09ea4842e2",
+      "bytes": 3373,
+      "lines": 78,
+      "previousSha256": "c52a58d7e420cbd3b43f3dd2f9905ab3ac7414ed3984edccbd5d9f09ea4842e2",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/a2ui/dynamic-schema",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/a2ui/dynamic-schema.md",
+      "routes": [
+        "/generative-ui/a2ui/dynamic-schema"
+      ],
+      "title": "Dynamic Schema A2UI",
+      "sha256": "a640dc34f2c1db6566ce9e4c7e1459e054e78912c11565817c5249e94258b8cb",
+      "bytes": 3213,
+      "lines": 74,
+      "previousSha256": "a640dc34f2c1db6566ce9e4c7e1459e054e78912c11565817c5249e94258b8cb",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/a2ui/fixed-schema",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/a2ui/fixed-schema.md",
+      "routes": [
+        "/generative-ui/a2ui/fixed-schema"
+      ],
+      "title": "Fixed Schema A2UI",
+      "sha256": "492456b1e8247b091f6e95611b80bc9bacdab8afc21d4cafc5c7d36558c5bd02",
+      "bytes": 4322,
+      "lines": 135,
+      "previousSha256": "492456b1e8247b091f6e95611b80bc9bacdab8afc21d4cafc5c7d36558c5bd02",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/components",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/components.md",
+      "routes": [
+        "/generative-ui/components"
+      ],
+      "title": "Components and surfaces",
+      "sha256": "0e37edc8f604d31a22e2a26dd2153378faf287a656f810cd9ccb7e1c548381b8",
+      "bytes": 8208,
+      "lines": 193,
+      "previousSha256": "0e37edc8f604d31a22e2a26dd2153378faf287a656f810cd9ccb7e1c548381b8",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/components/catalogs",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/components/catalogs.md",
+      "routes": [
+        "/generative-ui/components/catalogs"
+      ],
+      "title": "Catalogs",
+      "sha256": "1593de1a4ea39f183c4f7d812e445c8693e59d9fb39c47f9df5b81452f4dd89f",
+      "bytes": 9158,
+      "lines": 178,
+      "previousSha256": "1593de1a4ea39f183c4f7d812e445c8693e59d9fb39c47f9df5b81452f4dd89f",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/components/from-a2ui",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui.md",
+      "routes": [
+        "/generative-ui/components/from-a2ui"
+      ],
+      "title": "Adopt from A2UI",
+      "sha256": "038587af4d273a3a79a7beebd80897374669bfc64273a816356dd6f928e65448",
+      "bytes": 11153,
+      "lines": 146,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/components/markdown-mode",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/components/markdown-mode.md",
+      "routes": [
+        "/generative-ui/components/markdown-mode"
+      ],
+      "title": "Markdown mode",
+      "sha256": "fd1e7b3aa7836ab7caa36f6953c415dde9de87e013c633af299ae32dbef9844f",
+      "bytes": 6292,
+      "lines": 134,
+      "previousSha256": "fd1e7b3aa7836ab7caa36f6953c415dde9de87e013c633af299ae32dbef9844f",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/components/standard-catalog",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/components/standard-catalog.md",
+      "routes": [
+        "/generative-ui/components/standard-catalog"
+      ],
+      "title": "Standard catalog",
+      "sha256": "595f3afc473e527a895510f875cc83f4b57932687dada190f4aaae118eda186e",
+      "bytes": 11300,
+      "lines": 111,
+      "previousSha256": "595f3afc473e527a895510f875cc83f4b57932687dada190f4aaae118eda186e",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/components/state-and-actions",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/components/state-and-actions.md",
+      "routes": [
+        "/generative-ui/components/state-and-actions"
+      ],
+      "title": "State and actions",
+      "sha256": "99200fbe86143efb69f0184910cbb8fa7fc64fb0f112d22ce9e6b9abd60e5f72",
+      "bytes": 8606,
+      "lines": 181,
+      "previousSha256": "99200fbe86143efb69f0184910cbb8fa7fc64fb0f112d22ce9e6b9abd60e5f72",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/components/surfaces",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces.md",
+      "routes": [
+        "/generative-ui/components/surfaces"
+      ],
+      "title": "Surfaces",
+      "sha256": "21eea4f81e1300c8f974b6f2b1c4ac33a36c478d1c72099a5b2b884b1cb53b9e",
+      "bytes": 4662,
+      "lines": 115,
+      "previousSha256": "21eea4f81e1300c8f974b6f2b1c4ac33a36c478d1c72099a5b2b884b1cb53b9e",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/components/theming",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/components/theming.md",
+      "routes": [
+        "/generative-ui/components/theming"
+      ],
+      "title": "Theming",
+      "sha256": "ef167178eae88891e8d28649020cca059693ad102aa4c5862ca8aa3d2e8f35da",
+      "bytes": 3582,
+      "lines": 109,
+      "previousSha256": "ef167178eae88891e8d28649020cca059693ad102aa4c5862ca8aa3d2e8f35da",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/components/transports",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/components/transports.md",
+      "routes": [
+        "/generative-ui/components/transports"
+      ],
+      "title": "Transports",
+      "sha256": "96af23dfc67971843cb2b9b04fe4ccc95a892b905849857a3cdfb0fab498adb2",
+      "bytes": 3226,
+      "lines": 79,
+      "previousSha256": "96af23dfc67971843cb2b9b04fe4ccc95a892b905849857a3cdfb0fab498adb2",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/hashbrown",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/hashbrown.md",
+      "routes": [
+        "/generative-ui/hashbrown"
+      ],
+      "title": "Hashbrown",
+      "sha256": "10b6c07c66dba3887a7e939057127a2c88285cb04a09e345b06a5864344f2335",
+      "bytes": 11954,
+      "lines": 355,
+      "previousSha256": "10b6c07c66dba3887a7e939057127a2c88285cb04a09e345b06a5864344f2335",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/json-render",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/json-render.md",
+      "routes": [
+        "/generative-ui/json-render"
+      ],
+      "title": "JSON Render",
+      "sha256": "6091dafdd498b6b7d0d38327d59b64bdbd90ed3a95bf39e3f82b5f53b62f5006",
+      "bytes": 9584,
+      "lines": 265,
+      "previousSha256": "6091dafdd498b6b7d0d38327d59b64bdbd90ed3a95bf39e3f82b5f53b62f5006",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/mcp-apps",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/mcp-apps.md",
+      "routes": [
+        "/generative-ui/mcp-apps"
+      ],
+      "title": "MCP Apps",
+      "sha256": "4a5323315adbf93e1ab81a4d7bf3e075cf840359f673a68ceaeb4d2e5bc2bb77",
+      "bytes": 4155,
+      "lines": 130,
+      "previousSha256": "4a5323315adbf93e1ab81a4d7bf3e075cf840359f673a68ceaeb4d2e5bc2bb77",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/open-generative-ui",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/open-generative-ui.md",
+      "routes": [
+        "/generative-ui/open-generative-ui"
+      ],
+      "title": "Open Generative UI",
+      "sha256": "52ef30ac75b74f3c77841ccffa54d434520bf545a9ffa31ab2c297017bf711d0",
+      "bytes": 11790,
+      "lines": 298,
+      "previousSha256": "52ef30ac75b74f3c77841ccffa54d434520bf545a9ffa31ab2c297017bf711d0",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/reasoning",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/reasoning.md",
+      "routes": [
+        "/generative-ui/reasoning"
+      ],
+      "title": "Reasoning",
+      "sha256": "6717c7ea6c98144d0bfa2c033d239087b3c646844d7be06f000d8ae0817c12c8",
+      "bytes": 5668,
+      "lines": 180,
+      "previousSha256": "6717c7ea6c98144d0bfa2c033d239087b3c646844d7be06f000d8ae0817c12c8",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/state-rendering",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/state-rendering.md",
+      "routes": [
+        "/generative-ui/state-rendering"
+      ],
+      "title": "State Rendering",
+      "sha256": "d5592dc753b4e35ea47c649e4ab4834fb619eeb7839d412bfe8ea993a0c47cee",
+      "bytes": 7958,
+      "lines": 235,
+      "previousSha256": "d5592dc753b4e35ea47c649e4ab4834fb619eeb7839d412bfe8ea993a0c47cee",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/tool-based",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/tool-based.md",
+      "routes": [
+        "/generative-ui/tool-based"
+      ],
+      "title": "Components as Tools",
+      "sha256": "aef0b108c782c292fd4d1831807078a076efb30f2de89185ba3475770fceb9b8",
+      "bytes": 5240,
+      "lines": 147,
+      "previousSha256": "aef0b108c782c292fd4d1831807078a076efb30f2de89185ba3475770fceb9b8",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/tool-rendering",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/tool-rendering.md",
+      "routes": [
+        "/generative-ui/tool-rendering"
+      ],
+      "title": "Tool Call Rendering",
+      "sha256": "becbee9f3e19c5fdc78e6221f8b850c9a59a5f6220c632dce685adcafda5ef3d",
+      "bytes": 5972,
+      "lines": 187,
+      "previousSha256": "becbee9f3e19c5fdc78e6221f8b850c9a59a5f6220c632dce685adcafda5ef3d",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/headless-threads",
+      "url": "https://docs.copilotkit.ai/deepagents/headless-threads.md",
+      "routes": [
+        "/headless-threads"
+      ],
+      "title": "Headless Threads",
+      "sha256": "2227da5561cf9f9e51c0f20b3be3d8ed3a860f50dfa5033c7e0494c5f055a022",
+      "bytes": 11810,
+      "lines": 251,
+      "previousSha256": "2227da5561cf9f9e51c0f20b3be3d8ed3a860f50dfa5033c7e0494c5f055a022",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/human-in-the-loop/governed-actions",
+      "url": "https://docs.copilotkit.ai/deepagents/human-in-the-loop/governed-actions.md",
+      "routes": [
+        "/human-in-the-loop/governed-actions"
+      ],
+      "title": "Governed Action Approval UI",
+      "sha256": "c3ffbf2aa5a8b697765c47f5668c9ac1f3608ae778728bb504b77c18a995214b",
+      "bytes": 7168,
+      "lines": 256,
+      "previousSha256": "c3ffbf2aa5a8b697765c47f5668c9ac1f3608ae778728bb504b77c18a995214b",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/human-in-the-loop/headless",
+      "url": "https://docs.copilotkit.ai/deepagents/human-in-the-loop/headless.md",
+      "routes": [
+        "/human-in-the-loop/headless"
+      ],
+      "title": "Headless Interrupts",
+      "sha256": "27c57b00b345a1b4debc3678762c07a3205c6bb96c5622cf302f22cb30613d45",
+      "bytes": 11473,
+      "lines": 350,
+      "previousSha256": "27c57b00b345a1b4debc3678762c07a3205c6bb96c5622cf302f22cb30613d45",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/human-in-the-loop/index",
+      "url": "https://docs.copilotkit.ai/deepagents/human-in-the-loop/index.md",
+      "routes": [
+        "/human-in-the-loop"
+      ],
+      "title": "HITL Overview",
+      "sha256": "5ec0320977e1d27dbe124f9d2bd397bd276c845ef5bc9893ab87d5bcacd5f804",
+      "bytes": 6587,
+      "lines": 196,
+      "previousSha256": "5ec0320977e1d27dbe124f9d2bd397bd276c845ef5bc9893ab87d5bcacd5f804",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/human-in-the-loop/useInterrupt",
+      "url": "https://docs.copilotkit.ai/deepagents/human-in-the-loop/useInterrupt.md",
+      "routes": [
+        "/human-in-the-loop/useInterrupt"
+      ],
+      "title": "Pausing the Agent for Input",
+      "sha256": "0d3a7c99aac28de468e547e12af7f2d78956a24b9dcfdc76bf16b8993de4e70e",
+      "bytes": 15681,
+      "lines": 426,
+      "previousSha256": "0d3a7c99aac28de468e547e12af7f2d78956a24b9dcfdc76bf16b8993de4e70e",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/multi-agent/subagents",
+      "url": "https://docs.copilotkit.ai/deepagents/multi-agent/subagents.md",
+      "routes": [
+        "/multi-agent/subagents"
+      ],
+      "title": "Sub-agents",
+      "sha256": "dfb026b0d1b03b8c0c28f780d6c91f8b8025634b8db50807849b4498b6cb0edc",
+      "bytes": 21565,
+      "lines": 575,
+      "previousSha256": "dfb026b0d1b03b8c0c28f780d6c91f8b8025634b8db50807849b4498b6cb0edc",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/multimodal-attachments",
+      "url": "https://docs.copilotkit.ai/deepagents/multimodal-attachments.md",
+      "routes": [
+        "/multimodal-attachments"
+      ],
+      "title": "Multimodal Attachments",
+      "sha256": "0f30c04eb9353fdf6bee52d3bca85553072ce3e810debc37ce0b109e2e30d2cf",
+      "bytes": 7092,
+      "lines": 197,
+      "previousSha256": "0f30c04eb9353fdf6bee52d3bca85553072ce3e810debc37ce0b109e2e30d2cf",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/prebuilt-components/chat",
+      "url": "https://docs.copilotkit.ai/deepagents/prebuilt-components/chat.md",
+      "routes": [
+        "/prebuilt-components/chat"
+      ],
+      "title": "CopilotChat",
+      "sha256": "085a587dcaa519259598ad5105c4ec62125ffe515700f3c345edc4795f3c0a50",
+      "bytes": 3250,
+      "lines": 88,
+      "previousSha256": "085a587dcaa519259598ad5105c4ec62125ffe515700f3c345edc4795f3c0a50",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/prebuilt-components/chat-controls",
+      "url": "https://docs.copilotkit.ai/deepagents/prebuilt-components/chat-controls.md",
+      "routes": [
+        "/prebuilt-components/chat-controls"
+      ],
+      "title": "Open, close, and feedback",
+      "sha256": "3cbb1957bf6044325af0e0211212ce922ce10d21c2e5a4f070115111bfc8ae4a",
+      "bytes": 6595,
+      "lines": 163,
+      "previousSha256": "3cbb1957bf6044325af0e0211212ce922ce10d21c2e5a4f070115111bfc8ae4a",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/prebuilt-components/copilot-threads-drawer",
+      "url": "https://docs.copilotkit.ai/deepagents/prebuilt-components/copilot-threads-drawer.md",
+      "routes": [
+        "/prebuilt-components/copilot-threads-drawer"
+      ],
+      "title": "Threads Drawer",
+      "sha256": "06578ccc8f2901cb0b161cb239fb3e37ce646f428c8030c3022b964ee8a7487d",
+      "bytes": 13648,
+      "lines": 336,
+      "previousSha256": "06578ccc8f2901cb0b161cb239fb3e37ce646f428c8030c3022b964ee8a7487d",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/prebuilt-components/popup",
+      "url": "https://docs.copilotkit.ai/deepagents/prebuilt-components/popup.md",
+      "routes": [
+        "/prebuilt-components/popup"
+      ],
+      "title": "CopilotPopup",
+      "sha256": "2cc8268116c09790d10bde8403ba6da60da815c8f4b811fee1c49e1df1c76fd4",
+      "bytes": 2834,
+      "lines": 81,
+      "previousSha256": "2cc8268116c09790d10bde8403ba6da60da815c8f4b811fee1c49e1df1c76fd4",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/prebuilt-components/sidebar",
+      "url": "https://docs.copilotkit.ai/deepagents/prebuilt-components/sidebar.md",
+      "routes": [
+        "/prebuilt-components/sidebar"
+      ],
+      "title": "CopilotSidebar",
+      "sha256": "4639ba7a8749aedbc7a3971f17cb367dd0d78f19826e749bcb3b258a26bfae0e",
+      "bytes": 3041,
+      "lines": 83,
+      "previousSha256": "4639ba7a8749aedbc7a3971f17cb367dd0d78f19826e749bcb3b258a26bfae0e",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/quickstart",
+      "url": "https://docs.copilotkit.ai/deepagents/quickstart.md",
+      "routes": [
+        "/quickstart"
+      ],
+      "title": "Quickstart",
+      "sha256": "403237630af61973927e44e4e054e2f3b177abd55836fbc94dc54356a1a1046d",
+      "bytes": 18782,
+      "lines": 517,
+      "previousSha256": "403237630af61973927e44e4e054e2f3b177abd55836fbc94dc54356a1a1046d",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/shared-state/in-app-agent-read",
+      "url": "https://docs.copilotkit.ai/deepagents/shared-state/in-app-agent-read.md",
+      "routes": [
+        "/shared-state/in-app-agent-read"
+      ],
+      "title": "Reading agent state",
+      "sha256": "c225fe3ba271ca97577e3ca3854844b6e5a85ad3988c7929f3755667485ddd0f",
+      "bytes": 5579,
+      "lines": 155,
+      "previousSha256": "c225fe3ba271ca97577e3ca3854844b6e5a85ad3988c7929f3755667485ddd0f",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/shared-state/in-app-agent-write",
+      "url": "https://docs.copilotkit.ai/deepagents/shared-state/in-app-agent-write.md",
+      "routes": [
+        "/shared-state/in-app-agent-write"
+      ],
+      "title": "Writing agent state",
+      "sha256": "46ea58717e5622bd337cc9ed23162ab9198d3aac7ba45b3dc7b3837c1dbfcd13",
+      "bytes": 5923,
+      "lines": 164,
+      "previousSha256": "46ea58717e5622bd337cc9ed23162ab9198d3aac7ba45b3dc7b3837c1dbfcd13",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/shared-state/predictive-state-updates",
+      "url": "https://docs.copilotkit.ai/deepagents/shared-state/predictive-state-updates.md",
+      "routes": [
+        "/shared-state/predictive-state-updates"
+      ],
+      "title": "State streaming",
+      "sha256": "cee5b56acd869cb066125ac613849a6b6072ee2bfad2867f85aac539aea2c759",
+      "bytes": 30517,
+      "lines": 670,
+      "previousSha256": "cee5b56acd869cb066125ac613849a6b6072ee2bfad2867f85aac539aea2c759",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/shared-state/state-inputs-outputs",
+      "url": "https://docs.copilotkit.ai/deepagents/shared-state/state-inputs-outputs.md",
+      "routes": [
+        "/shared-state/state-inputs-outputs"
+      ],
+      "title": "Input/Output Schemas",
+      "sha256": "014b5b6b26a8e9c08319dd52552ea775cb16804300ee5464b87951f74597b8ab",
+      "bytes": 4821,
+      "lines": 119,
+      "previousSha256": "014b5b6b26a8e9c08319dd52552ea775cb16804300ee5464b87951f74597b8ab",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/shared-state/workflow-execution",
+      "url": "https://docs.copilotkit.ai/deepagents/shared-state/workflow-execution.md",
+      "routes": [
+        "/shared-state/workflow-execution"
+      ],
+      "title": "Workflow Execution",
+      "sha256": "39f8f3faaf87d9fb4a77bc02433755d1601922e048b3e08285e804578ec54b90",
+      "bytes": 4837,
+      "lines": 125,
+      "previousSha256": "39f8f3faaf87d9fb4a77bc02433755d1601922e048b3e08285e804578ec54b90",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/voice",
+      "url": "https://docs.copilotkit.ai/deepagents/voice.md",
+      "routes": [
+        "/voice"
+      ],
+      "title": "Voice",
+      "sha256": "f863579999dbe7d0b70aafc94fc645e4263fcae73f40160c3df83bf7e073bc5b",
+      "bytes": 10003,
+      "lines": 217,
+      "previousSha256": "f863579999dbe7d0b70aafc94fc645e4263fcae73f40160c3df83bf7e073bc5b",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    }
+  ],
+  "sitemap": {
+    "newUnmapped": [],
+    "confirmedRemoved": [],
+    "urlsUnderRoot": 171
+  },
+  "counts": {
+    "unchanged": 45,
+    "changed": 0,
+    "new": 1,
+    "missing": 0,
+    "unstable": 0,
+    "error": 0
+  },
+  "highest": "none",
+  "durationMs": 4660
+}

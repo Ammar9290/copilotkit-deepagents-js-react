@@ -1,0 +1,1277 @@
+{
+  "ranAt": "2026-10-30T08:25:40.778Z",
+  "baseline": false,
+  "docsRoot": "https://docs.copilotkit.ai/deepagents",
+  "pages": [
+    {
+      "docPath": "/deepagents/prebuilt-components/copilot-threads-drawer",
+      "url": "https://docs.copilotkit.ai/deepagents/prebuilt-components/copilot-threads-drawer.md",
+      "routes": [
+        "/prebuilt-components/copilot-threads-drawer"
+      ],
+      "title": "Threads Drawer",
+      "sha256": "06578ccc8f2901cb0b161cb239fb3e37ce646f428c8030c3022b964ee8a7487d",
+      "bytes": 13648,
+      "lines": 336,
+      "previousSha256": "8d6379ac4b26bb80343192962847009fcba9197db21320b508e5848312f96303",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 145,
+          "lines": [
+            {
+              "op": "context",
+              "text": "  desktop launcher is the design, not a broken wiring.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Add your own \"New conversation\" button",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The Drawer has its own \"New Conversation\" row. Your app can also keep its own",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "button, for example in a toolbar or a page header. To start a new conversation",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "from that button, call `startNewThread()` from",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "[`useCopilotChatConfiguration`](/reference/hooks/useCopilotChatConfiguration).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "This is the same function the Drawer calls for its own row.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```tsx title=\"app/page.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "import {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  CopilotKitProvider,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  CopilotChatConfigurationProvider,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  CopilotChat,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  CopilotThreadsDrawer,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  useCopilotChatConfiguration,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "} from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "import \"@copilotkit/react-core/v2/styles.css\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "function NewConversationButton() {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  const configuration = useCopilotChatConfiguration(); // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  return (",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    <button",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "      type=\"button\"",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "      onClick={() => configuration?.startNewThread()} // [!code highlight]",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    >",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "      New conversation",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    </button>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  );",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "}",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "export default function Page() {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  return (",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    <CopilotKitProvider runtimeUrl=\"/api/copilotkit\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "      <CopilotChatConfigurationProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        <div style={{ display: \"flex\", height: \"100dvh\" }}>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          <CopilotThreadsDrawer />",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          <main style={{ flex: 1, display: \"flex\", flexDirection: \"column\" }}>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            <header>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "              <NewConversationButton />",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            </header>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            <CopilotChat />",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          </main>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        </div>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "      </CopilotChatConfigurationProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    </CopilotKitProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  );",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "}",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "How it works:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "- Put the button inside the same `<CopilotChatConfigurationProvider>` as the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  Drawer and the chat. Outside a provider, `useCopilotChatConfiguration()`",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  returns `null` and the button does nothing.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "- `startNewThread()` gives the chat a new thread id and shows the welcome",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  screen. The Drawer reads the active thread from the same configuration, so",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Add your own \"New conversation\" button",
+          "truncated": true
+        },
+        {
+          "startLine": 277,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| Prop | Description |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "|------|-------------|",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "| `agentId` | Agent whose threads to list (defaults to the chat configuration's agent). |",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "| `agentId` | Agent whose threads to list. Defaults to the chat configuration's agent, then `agentId` on `<CopilotKitProvider>`, then `\"default\"`. See [Which agent's threads the drawer shows](#which-agents-threads-the-drawer-shows). |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| `label` | Accessible name for the drawer region and thread listbox. Defaults to `\"Threads\"`. The redesigned header has no visible title. |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| `recentLabel` | Section heading shown above the thread list. Defaults to `\"Recent Conversations\"`. |",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "| `onThreadSelect` | Escape hatch to take over thread selection yourself. |",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Configuring the drawer"
+        },
+        {
+          "startLine": 329,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Related",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "- [AG-UI Streams overview](/deepagents/threads): compare thread UI and deployment paths",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "- [AG-UI Streams overview](/deepagents/AG-UI-Streams): compare thread UI and deployment paths",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- [Headless Threads](/deepagents/headless-threads): build a custom UI with the `useThreads` data layer",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- [Threads Drawer reference (React)](/reference/components/CopilotThreadsDrawer)",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- [CopilotChat](/deepagents/prebuilt-components/chat): the chat the drawer connects to",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Related"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/deepagents/quickstart",
+      "url": "https://docs.copilotkit.ai/deepagents/quickstart.md",
+      "routes": [
+        "/quickstart"
+      ],
+      "title": "Quickstart",
+      "sha256": "403237630af61973927e44e4e054e2f3b177abd55836fbc94dc54356a1a1046d",
+      "bytes": 18782,
+      "lines": 517,
+      "previousSha256": "91a401c26a742960cfd4ee95379887201f27a44eee66aecd14bead59bc983cc4",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 246,
+          "lines": [
+            {
+              "op": "context",
+              "text": "        ### Install CopilotKit packages",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        ```npm",
+              "kind": "fence-open"
+            },
+            {
+              "op": "remove",
+              "text": "        npm install @copilotkit/react-ui @copilotkit/react-core @copilotkit/runtime",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        npm install @copilotkit/react-core @copilotkit/runtime @ag-ui/client@1.0.2",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        ```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        The **FastAPI** route below imports `HttpAgent` from `@ag-ui/client`.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        Version `1.0.2` matches the one `@copilotkit/runtime` uses.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "    </Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "    <Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        ### Setup Copilot Runtime",
+              "kind": "heading"
+            }
+          ],
+          "severity": "high",
+          "heading": "Install CopilotKit packages",
+          "language": "npm"
+        },
+        {
+          "startLine": 258,
+          "lines": [
+            {
+              "op": "context",
+              "text": "        Create an API route to connect CopilotKit to your Deep Agent:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        ```sh",
+              "kind": "fence-open"
+            },
+            {
+              "op": "remove",
+              "text": "        mkdir -p app/api/copilotkit && touch app/api/copilotkit/route.ts",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        mkdir -p \"app/api/copilotkit/[[...slug]]\" && touch \"app/api/copilotkit/[[...slug]]/route.ts\"",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        ```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        <Callout type=\"info\" title=\"Using Next.js is optional\">",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Setup Copilot Runtime",
+          "language": "sh"
+        },
+        {
+          "startLine": 303,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                export const GET = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                export const POST = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                export const PATCH = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                export const DELETE = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                ```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "            </Tab>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "            <Tab value=\"FastAPI\">",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Setup Copilot Runtime",
+          "language": "tsx"
+        },
+        {
+          "startLine": 340,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                export const GET = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                export const POST = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                export const PATCH = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                export const DELETE = handler;",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                ```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "            </Tab>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        </Tabs>",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Setup Copilot Runtime",
+          "language": "tsx"
+        },
+        {
+          "startLine": 374,
+          "lines": [
+            {
+              "op": "context",
+              "text": "        ```tsx title=\"app/providers.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "        \"use client\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "        import { CopilotKit } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        import { CopilotKitProvider } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        export function Providers({ children }: { children: React.ReactNode }) {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          return (",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "            <CopilotKit runtimeUrl=\"/api/copilotkit\" agent=\"sample_agent\" useSingleEndpoint={false}>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            <CopilotKitProvider runtimeUrl=\"/api/copilotkit\" agentId=\"sample_agent\" useSingleEndpoint={false}>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "              {children}",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "            </CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            </CopilotKitProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          );",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        }",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        ```",
+              "kind": "fence-close"
+            }
+          ],
+          "severity": "high",
+          "heading": "Configure CopilotKit Provider",
+          "language": "tsx"
+        }
+      ]
+    },
+    {
+      "docPath": "/deepagents",
+      "url": "https://docs.copilotkit.ai/deepagents.md",
+      "routes": [
+        "/",
+        "/doc-sync"
+      ],
+      "title": "Introduction",
+      "sha256": "e3a39f804c4415946a8958ef80695c687b6b5370a48c7113af3af56e05b1ca19",
+      "bytes": 2943,
+      "lines": 76,
+      "previousSha256": "e3a39f804c4415946a8958ef80695c687b6b5370a48c7113af3af56e05b1ca19",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/custom-look-and-feel/css",
+      "url": "https://docs.copilotkit.ai/deepagents/custom-look-and-feel/css.md",
+      "routes": [
+        "/custom-look-and-feel/css"
+      ],
+      "title": "CSS Customization",
+      "sha256": "43d3ed4ce992582d5f3e5fdd5f859411fcb2474ef38542024448381952e1738e",
+      "bytes": 10194,
+      "lines": 301,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/custom-look-and-feel/headless-ui",
+      "url": "https://docs.copilotkit.ai/deepagents/custom-look-and-feel/headless-ui.md",
+      "routes": [
+        "/custom-look-and-feel/headless-ui"
+      ],
+      "title": "Headless UI",
+      "sha256": "1dfca038dbb524ee0c0a0394f67ef1c8c68bbaa63559f3b1f0f0ad5a8aa2c8a3",
+      "bytes": 13631,
+      "lines": 363,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/custom-look-and-feel/markdown",
+      "url": "https://docs.copilotkit.ai/deepagents/custom-look-and-feel/markdown.md",
+      "routes": [
+        "/custom-look-and-feel/markdown"
+      ],
+      "title": "Markdown Rendering",
+      "sha256": "594924228c26e5e6f29ec8c052c03d685362e3a5e784142e096e5c939dcca3d8",
+      "bytes": 5836,
+      "lines": 159,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/custom-look-and-feel/reasoning-messages",
+      "url": "https://docs.copilotkit.ai/deepagents/custom-look-and-feel/reasoning-messages.md",
+      "routes": [
+        "/custom-look-and-feel/reasoning-messages"
+      ],
+      "title": "Reasoning Messages",
+      "sha256": "676c7c0af0af78fe36011a60d571d168e01a907705ce22f028761e71f83592c7",
+      "bytes": 7400,
+      "lines": 262,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/custom-look-and-feel/slots",
+      "url": "https://docs.copilotkit.ai/deepagents/custom-look-and-feel/slots.md",
+      "routes": [
+        "/custom-look-and-feel/slots"
+      ],
+      "title": "Slots",
+      "sha256": "96fb4977944188dc45d14fa24bde0c732c1dcb1d2edd61f75e097efe7f25358b",
+      "bytes": 8341,
+      "lines": 278,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/frontend-tools",
+      "url": "https://docs.copilotkit.ai/deepagents/frontend-tools.md",
+      "routes": [
+        "/frontend-tools"
+      ],
+      "title": "Frontend Tools",
+      "sha256": "36b10e715e449f57f61be1a1090f73423a46b8d41007688af40b31c5b144cac6",
+      "bytes": 8571,
+      "lines": 232,
+      "previousSha256": "36b10e715e449f57f61be1a1090f73423a46b8d41007688af40b31c5b144cac6",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/a2ui",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/a2ui.md",
+      "routes": [
+        "/generative-ui/a2ui"
+      ],
+      "title": "A2UI",
+      "sha256": "c52a58d7e420cbd3b43f3dd2f9905ab3ac7414ed3984edccbd5d9f09ea4842e2",
+      "bytes": 3373,
+      "lines": 78,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/a2ui/dynamic-schema",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/a2ui/dynamic-schema.md",
+      "routes": [
+        "/generative-ui/a2ui/dynamic-schema"
+      ],
+      "title": "Dynamic Schema A2UI",
+      "sha256": "a640dc34f2c1db6566ce9e4c7e1459e054e78912c11565817c5249e94258b8cb",
+      "bytes": 3213,
+      "lines": 74,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/a2ui/fixed-schema",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/a2ui/fixed-schema.md",
+      "routes": [
+        "/generative-ui/a2ui/fixed-schema"
+      ],
+      "title": "Fixed Schema A2UI",
+      "sha256": "492456b1e8247b091f6e95611b80bc9bacdab8afc21d4cafc5c7d36558c5bd02",
+      "bytes": 4322,
+      "lines": 135,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/hashbrown",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/hashbrown.md",
+      "routes": [
+        "/generative-ui/hashbrown"
+      ],
+      "title": "Hashbrown",
+      "sha256": "10b6c07c66dba3887a7e939057127a2c88285cb04a09e345b06a5864344f2335",
+      "bytes": 11954,
+      "lines": 355,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/json-render",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/json-render.md",
+      "routes": [
+        "/generative-ui/json-render"
+      ],
+      "title": "JSON Render",
+      "sha256": "6091dafdd498b6b7d0d38327d59b64bdbd90ed3a95bf39e3f82b5f53b62f5006",
+      "bytes": 9584,
+      "lines": 265,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/mcp-apps",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/mcp-apps.md",
+      "routes": [
+        "/generative-ui/mcp-apps"
+      ],
+      "title": "MCP Apps",
+      "sha256": "4a5323315adbf93e1ab81a4d7bf3e075cf840359f673a68ceaeb4d2e5bc2bb77",
+      "bytes": 4155,
+      "lines": 130,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/open-generative-ui",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/open-generative-ui.md",
+      "routes": [
+        "/generative-ui/open-generative-ui"
+      ],
+      "title": "Open Generative UI",
+      "sha256": "52ef30ac75b74f3c77841ccffa54d434520bf545a9ffa31ab2c297017bf711d0",
+      "bytes": 11790,
+      "lines": 298,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/reasoning",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/reasoning.md",
+      "routes": [
+        "/generative-ui/reasoning"
+      ],
+      "title": "Reasoning",
+      "sha256": "6717c7ea6c98144d0bfa2c033d239087b3c646844d7be06f000d8ae0817c12c8",
+      "bytes": 5668,
+      "lines": 180,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/state-rendering",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/state-rendering.md",
+      "routes": [
+        "/generative-ui/state-rendering"
+      ],
+      "title": "State Rendering",
+      "sha256": "d5592dc753b4e35ea47c649e4ab4834fb619eeb7839d412bfe8ea993a0c47cee",
+      "bytes": 7958,
+      "lines": 235,
+      "previousSha256": "d5592dc753b4e35ea47c649e4ab4834fb619eeb7839d412bfe8ea993a0c47cee",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/tool-based",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/tool-based.md",
+      "routes": [
+        "/generative-ui/tool-based"
+      ],
+      "title": "Components as Tools",
+      "sha256": "aef0b108c782c292fd4d1831807078a076efb30f2de89185ba3475770fceb9b8",
+      "bytes": 5240,
+      "lines": 147,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/generative-ui/tool-rendering",
+      "url": "https://docs.copilotkit.ai/deepagents/generative-ui/tool-rendering.md",
+      "routes": [
+        "/generative-ui/tool-rendering"
+      ],
+      "title": "Tool Call Rendering",
+      "sha256": "becbee9f3e19c5fdc78e6221f8b850c9a59a5f6220c632dce685adcafda5ef3d",
+      "bytes": 5972,
+      "lines": 187,
+      "previousSha256": "becbee9f3e19c5fdc78e6221f8b850c9a59a5f6220c632dce685adcafda5ef3d",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/headless-threads",
+      "url": "https://docs.copilotkit.ai/deepagents/headless-threads.md",
+      "routes": [
+        "/headless-threads"
+      ],
+      "title": "Headless Threads",
+      "sha256": "2227da5561cf9f9e51c0f20b3be3d8ed3a860f50dfa5033c7e0494c5f055a022",
+      "bytes": 11810,
+      "lines": 251,
+      "previousSha256": "2227da5561cf9f9e51c0f20b3be3d8ed3a860f50dfa5033c7e0494c5f055a022",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/human-in-the-loop/governed-actions",
+      "url": "https://docs.copilotkit.ai/deepagents/human-in-the-loop/governed-actions.md",
+      "routes": [
+        "/human-in-the-loop/governed-actions"
+      ],
+      "title": "Governed Action Approval UI",
+      "sha256": "c3ffbf2aa5a8b697765c47f5668c9ac1f3608ae778728bb504b77c18a995214b",
+      "bytes": 7168,
+      "lines": 256,
+      "previousSha256": "c3ffbf2aa5a8b697765c47f5668c9ac1f3608ae778728bb504b77c18a995214b",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/human-in-the-loop/headless",
+      "url": "https://docs.copilotkit.ai/deepagents/human-in-the-loop/headless.md",
+      "routes": [
+        "/human-in-the-loop/headless"
+      ],
+      "title": "Headless Interrupts",
+      "sha256": "27c57b00b345a1b4debc3678762c07a3205c6bb96c5622cf302f22cb30613d45",
+      "bytes": 11473,
+      "lines": 350,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/human-in-the-loop/index",
+      "url": "https://docs.copilotkit.ai/deepagents/human-in-the-loop/index.md",
+      "routes": [
+        "/human-in-the-loop"
+      ],
+      "title": "HITL Overview",
+      "sha256": "5ec0320977e1d27dbe124f9d2bd397bd276c845ef5bc9893ab87d5bcacd5f804",
+      "bytes": 6587,
+      "lines": 196,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/human-in-the-loop/useInterrupt",
+      "url": "https://docs.copilotkit.ai/deepagents/human-in-the-loop/useInterrupt.md",
+      "routes": [
+        "/human-in-the-loop/useInterrupt"
+      ],
+      "title": "Pausing the Agent for Input",
+      "sha256": "0d3a7c99aac28de468e547e12af7f2d78956a24b9dcfdc76bf16b8993de4e70e",
+      "bytes": 15681,
+      "lines": 426,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/multi-agent/subagents",
+      "url": "https://docs.copilotkit.ai/deepagents/multi-agent/subagents.md",
+      "routes": [
+        "/multi-agent/subagents"
+      ],
+      "title": "Sub-agents",
+      "sha256": "dfb026b0d1b03b8c0c28f780d6c91f8b8025634b8db50807849b4498b6cb0edc",
+      "bytes": 21565,
+      "lines": 575,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/multimodal-attachments",
+      "url": "https://docs.copilotkit.ai/deepagents/multimodal-attachments.md",
+      "routes": [
+        "/multimodal-attachments"
+      ],
+      "title": "Multimodal Attachments",
+      "sha256": "0f30c04eb9353fdf6bee52d3bca85553072ce3e810debc37ce0b109e2e30d2cf",
+      "bytes": 7092,
+      "lines": 197,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/prebuilt-components/chat",
+      "url": "https://docs.copilotkit.ai/deepagents/prebuilt-components/chat.md",
+      "routes": [
+        "/prebuilt-components/chat"
+      ],
+      "title": "CopilotChat",
+      "sha256": "085a587dcaa519259598ad5105c4ec62125ffe515700f3c345edc4795f3c0a50",
+      "bytes": 3250,
+      "lines": 88,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/prebuilt-components/chat-controls",
+      "url": "https://docs.copilotkit.ai/deepagents/prebuilt-components/chat-controls.md",
+      "routes": [
+        "/prebuilt-components/chat-controls"
+      ],
+      "title": "Open, close, and feedback",
+      "sha256": "3cbb1957bf6044325af0e0211212ce922ce10d21c2e5a4f070115111bfc8ae4a",
+      "bytes": 6595,
+      "lines": 163,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/prebuilt-components/popup",
+      "url": "https://docs.copilotkit.ai/deepagents/prebuilt-components/popup.md",
+      "routes": [
+        "/prebuilt-components/popup"
+      ],
+      "title": "CopilotPopup",
+      "sha256": "2cc8268116c09790d10bde8403ba6da60da815c8f4b811fee1c49e1df1c76fd4",
+      "bytes": 2834,
+      "lines": 81,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/prebuilt-components/sidebar",
+      "url": "https://docs.copilotkit.ai/deepagents/prebuilt-components/sidebar.md",
+      "routes": [
+        "/prebuilt-components/sidebar"
+      ],
+      "title": "CopilotSidebar",
+      "sha256": "4639ba7a8749aedbc7a3971f17cb367dd0d78f19826e749bcb3b258a26bfae0e",
+      "bytes": 3041,
+      "lines": 83,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/shared-state/in-app-agent-read",
+      "url": "https://docs.copilotkit.ai/deepagents/shared-state/in-app-agent-read.md",
+      "routes": [
+        "/shared-state/in-app-agent-read"
+      ],
+      "title": "Reading agent state",
+      "sha256": "c225fe3ba271ca97577e3ca3854844b6e5a85ad3988c7929f3755667485ddd0f",
+      "bytes": 5579,
+      "lines": 155,
+      "previousSha256": "c225fe3ba271ca97577e3ca3854844b6e5a85ad3988c7929f3755667485ddd0f",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/shared-state/in-app-agent-write",
+      "url": "https://docs.copilotkit.ai/deepagents/shared-state/in-app-agent-write.md",
+      "routes": [
+        "/shared-state/in-app-agent-write"
+      ],
+      "title": "Writing agent state",
+      "sha256": "46ea58717e5622bd337cc9ed23162ab9198d3aac7ba45b3dc7b3837c1dbfcd13",
+      "bytes": 5923,
+      "lines": 164,
+      "previousSha256": "46ea58717e5622bd337cc9ed23162ab9198d3aac7ba45b3dc7b3837c1dbfcd13",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/shared-state/predictive-state-updates",
+      "url": "https://docs.copilotkit.ai/deepagents/shared-state/predictive-state-updates.md",
+      "routes": [
+        "/shared-state/predictive-state-updates"
+      ],
+      "title": "State streaming",
+      "sha256": "cee5b56acd869cb066125ac613849a6b6072ee2bfad2867f85aac539aea2c759",
+      "bytes": 30517,
+      "lines": 670,
+      "previousSha256": "cee5b56acd869cb066125ac613849a6b6072ee2bfad2867f85aac539aea2c759",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/shared-state/state-inputs-outputs",
+      "url": "https://docs.copilotkit.ai/deepagents/shared-state/state-inputs-outputs.md",
+      "routes": [
+        "/shared-state/state-inputs-outputs"
+      ],
+      "title": "Input/Output Schemas",
+      "sha256": "014b5b6b26a8e9c08319dd52552ea775cb16804300ee5464b87951f74597b8ab",
+      "bytes": 4821,
+      "lines": 119,
+      "previousSha256": "014b5b6b26a8e9c08319dd52552ea775cb16804300ee5464b87951f74597b8ab",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/shared-state/workflow-execution",
+      "url": "https://docs.copilotkit.ai/deepagents/shared-state/workflow-execution.md",
+      "routes": [
+        "/shared-state/workflow-execution"
+      ],
+      "title": "Workflow Execution",
+      "sha256": "39f8f3faaf87d9fb4a77bc02433755d1601922e048b3e08285e804578ec54b90",
+      "bytes": 4837,
+      "lines": 125,
+      "previousSha256": "39f8f3faaf87d9fb4a77bc02433755d1601922e048b3e08285e804578ec54b90",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/deepagents/voice",
+      "url": "https://docs.copilotkit.ai/deepagents/voice.md",
+      "routes": [
+        "/voice"
+      ],
+      "title": "Voice",
+      "sha256": "f863579999dbe7d0b70aafc94fc645e4263fcae73f40160c3df83bf7e073bc5b",
+      "bytes": 10003,
+      "lines": 217,
+      "outcome": "new",
+      "severity": "none",
+      "hunks": []
+    }
+  ],
+  "sitemap": {
+    "newUnmapped": [
+      "https://docs.copilotkit.ai/deepagents/AG-UI-Streams",
+      "https://docs.copilotkit.ai/deepagents/cookbook/antigravity-repo-doctor",
+      "https://docs.copilotkit.ai/deepagents/generative-ui/components/catalogs",
+      "https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui",
+      "https://docs.copilotkit.ai/deepagents/generative-ui/components",
+      "https://docs.copilotkit.ai/deepagents/generative-ui/components/markdown-mode",
+      "https://docs.copilotkit.ai/deepagents/generative-ui/components/standard-catalog",
+      "https://docs.copilotkit.ai/deepagents/generative-ui/components/state-and-actions",
+      "https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces",
+      "https://docs.copilotkit.ai/deepagents/generative-ui/components/theming",
+      "https://docs.copilotkit.ai/deepagents/generative-ui/components/transports",
+      "https://docs.copilotkit.ai/deepagents/intelligence/quickstart",
+      "https://docs.copilotkit.ai/deepagents/intelligence/trajectories-quickstart",
+      "https://docs.copilotkit.ai/deepagents/intelligence/trajectories-reference",
+      "https://docs.copilotkit.ai/deepagents/intelligence/trajectories",
+      "https://docs.copilotkit.ai/deepagents/webmcp",
+      "https://docs.copilotkit.ai/deepagents/generative-ui/your-components/interrupt-based"
+    ],
+    "confirmedRemoved": [],
+    "urlsUnderRoot": 171
+  },
+  "counts": {
+    "unchanged": 11,
+    "changed": 2,
+    "new": 24,
+    "missing": 0,
+    "unstable": 0,
+    "error": 0
+  },
+  "highest": "high",
+  "durationMs": 2777
+}
