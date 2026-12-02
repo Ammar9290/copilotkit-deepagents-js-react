@@ -9,6 +9,8 @@ import { type Page } from 'playwright';
 import { waitForPageReady } from '../core/page-ready';
 import {
   runAgentNameInterruptAction,
+  runChatControlsAction, // ADDED
+  runHeadlessInterruptsAction, // ADDED
   runHeadlessThreadsAction,
   runKeyboardSendAction,
   runPromptOrError,
@@ -34,6 +36,8 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'hitl-overview': runAgentNameInterruptAction,
   'use-interrupt': runAgentNameInterruptAction,
   'state-rendering': runStateRenderingAction,
+  'chat-controls': runChatControlsAction, // ADDED
+  'headless-interrupts': runHeadlessInterruptsAction, // ADDED
 };
 
 export async function executePageAction(

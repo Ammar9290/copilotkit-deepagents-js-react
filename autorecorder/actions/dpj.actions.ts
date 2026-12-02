@@ -861,3 +861,20 @@ export const runStateRenderingAction: PageActionHandler = scripted([
   { waitText: 'Language: spanish', timeoutMs: 15000 },
   { prompt: 'Hello! In two sentences, what can you help me with?' },
 ]);
+
+// ADDED: Chat controls (2026-12-02): the default "Controlled" tab's CopilotSidebar starts closed
+// (open=false), so its textarea is off screen and the standard take's click timed out. Open it via
+// the doc's own nav button, then chat.
+export const runChatControlsAction: PageActionHandler = scripted([
+  { click: 'Ask the assistant', holdMs: 2000 },
+  { prompt: 'Say hi in five words.' },
+]);
+
+// ADDED: Headless interrupts (2026-12-02): the default tab has no chat (renderInChat: false panel),
+// so the standard take waited for a textarea forever. Drive the doc's panel: Book call -> pick a slot.
+export const runHeadlessInterruptsAction: PageActionHandler = scripted([
+  { click: 'Book call', holdMs: 1500 },
+  { waitText: 'Pick a slot for', timeoutMs: 120000 },
+  { click: 'Tue 3 PM', holdMs: 2000 },
+  { waitGone: '…running', timeoutMs: 180000 },
+]);
