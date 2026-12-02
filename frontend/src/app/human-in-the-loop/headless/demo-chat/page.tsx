@@ -10,39 +10,46 @@ import {
 
 import { DemoFrame } from "@/components/demo-frame";
 
-import { generateFallbackSlots, type TimeSlot } from "../../_shared/time-picker-card";
+import { AgentScope } from "@/components/agent-scope";
+
+import { type TimeSlot } from "../../_shared/time-picker-card";
 
 /**
  * https://docs.copilotkit.ai/deepagents/human-in-the-loop/headless
  *
  * Both headless shapes the page shows, against the same `interrupt_agent`:
  *
- *   renderInChat: false  The page's "preferred" `HeadlessInterruptPanel`:
- *                        `useInterrupt` returns the element; no chat at all.
- *   Raw subscription     The page's `useHeadlessInterrupt` hook, verbatim,
- *                        driving `HeadlessInterruptPanelRaw` beside a chat.
+ *   renderInChat: false  The page's `HeadlessInterruptPanel`: `useInterrupt`
+ *                        returns the element; no chat at all.
+ *   Raw subscription     The page's `HeadlessInterruptPanelRaw`, beside a chat.
  *
- * Both panel snippets read a `SLOTS` constant that the page never defines.
- * Here it is `generateFallbackSlots()`. `AppSurface` (the raw demo's left
- * pane) is also undefined on the page; the raw tab uses the page's
- * `HeadlessInterruptPanelRaw` in its place.
+ * The page's agent id "interrupt-headless" is a gallery slug; here it is
+ * `AGENT_ID` (interrupt_agent). The page's `useInterrupt` passes no
+ * `agentId`, so that panel sits in an `AgentScope` that selects the agent.
  *
- * Note the page's prose: interrupts from LangGraph arrive as the legacy
- * `on_interrupt` custom event, and for that shape "the hand-rolled hook over
- * the raw subscription" is what applies. The `renderInChat: false` panel's
- * `render` reads `interrupt?.message`, which the page's own useInterrupt
- * reference says is `null` on the legacy flow.
+ * The page no longer prints the `useHeadlessInterrupt` hook the raw panel
+ * calls ("the useHeadlessInterrupt hook from the snippet"). The hook below is
+ * the one the page printed before, kept as harness glue.
+ *
+ * Note the page's prose: interrupts from LangGraph arrive as the
+ * `on_interrupt` custom event. The `renderInChat: false` panel's `render`
+ * reads `interrupt?.message`, which the useInterrupt page says is `null` on
+ * the custom-event flow.
  */
 
 const AGENT_ID = "interrupt_agent";
-const SLOTS = generateFallbackSlots();
 
 // ── renderInChat: false ─────────────────────────────────────────────────────
 
 //#region headless-panel
+const SLOTS = [
+  { iso: "2026-11-03T15:00:00Z", label: "Tue 3 PM" },
+  { iso: "2026-11-04T10:00:00Z", label: "Wed 10 AM" },
+];
+
 function HeadlessInterruptPanel() {
   const { copilotkit } = useCopilotKit();
-  const { agent } = useAgent({ agentId: AGENT_ID });
+  const { agent } = useAgent({ agentId: AGENT_ID }); // CHANGED: doc "interrupt-headless"
 
   const kickOff = (prompt: string) => {
     agent.addMessage({ id: crypto.randomUUID(), role: "user", content: prompt });
@@ -50,7 +57,6 @@ function HeadlessInterruptPanel() {
   };
 
   const interruptElement = useInterrupt({
-    agentId: AGENT_ID,
     renderInChat: false,
     render: ({ interrupt, resolve, cancel }) => (
       <div>
@@ -88,6 +94,7 @@ type InterruptEvent = {
   value: InterruptPayload;
 };
 
+// ADDED: harness glue. The page calls this hook but no longer prints it.
 //#region use-headless-interrupt
 function useHeadlessInterrupt(agentId: string): {
   pending: InterruptEvent | null;
@@ -168,10 +175,11 @@ function useHeadlessInterrupt(agentId: string): {
 //#endregion
 
 //#region headless-panel-raw
+// SLOTS is the list from the previous sample.
 function HeadlessInterruptPanelRaw() {
   const { copilotkit } = useCopilotKit();
-  const { agent } = useAgent({ agentId: AGENT_ID });
-  const { pending, resolve } = useHeadlessInterrupt(AGENT_ID);
+  const { agent } = useAgent({ agentId: AGENT_ID }); // CHANGED: doc "interrupt-headless"
+  const { pending, resolve } = useHeadlessInterrupt(AGENT_ID); // CHANGED: doc "interrupt-headless"
 
   const kickOff = (prompt: string) => {
     agent.addMessage({ id: crypto.randomUUID(), role: "user", content: prompt });
@@ -237,7 +245,10 @@ export default function Page() {
         <div key={tab} className="headless-hitl min-h-0 flex-1">
           {tab === "element" ? (
             <div className="p-8">
-              <HeadlessInterruptPanel />
+              {/* ADDED: AgentScope selects the agent the page's useInterrupt omits */}
+              <AgentScope agentId={AGENT_ID}>
+                <HeadlessInterruptPanel />
+              </AgentScope>
               <LastReply />
             </div>
           ) : (

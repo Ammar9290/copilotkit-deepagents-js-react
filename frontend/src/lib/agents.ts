@@ -35,6 +35,8 @@ export const GRAPH_IDS = [
   "state_io_graph",
   "hitl_agent",
   "interrupt_agent",
+  // ADDED: HITL Overview / useInterrupt agent-name middleware sample.
+  "hitl_name_agent",
   "subagents_agent",
 ] as const;
 

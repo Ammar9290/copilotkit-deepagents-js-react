@@ -2,50 +2,35 @@
 
 > Bring your Deep Agents to your users with CopilotKit via AG-UI.
 
-<FrameworkOverview
-  frameworkName="Deep Agents"
-  frameworkIcon={<DeepAgentsIcon className="h-12 w-12" />}
-  header="Bring your Deep Agents to your users"
-  subheader="Deep Agents runs your agent. CopilotKit gives it a surface your users can see, interrupt and steer."
-  guideLink="/deepagents/quickstart"
-  initCommand="npx copilotkit@latest init"
-  lede="Deep Agents gives you a planning agent on LangGraph: subagents, a task list and the state they share. What it does not give you is the surface. Somewhere for the conversation to happen, a way to show the plan while it is worked through, and a moment for a person to step in. Each capability below builds on something your agent already does."
-  supportedFeatures={[
-    {
-      title: "Generative UI",
-      iconKey: "paintbrush",
-      description:
-        "Your agent updates its plan and calls tools as it works. CopilotKit streams both to the browser and renders them as React components, so the user watches the task list fill in.",
-      documentationLink: "/deepagents/generative-ui"
-    },
-    {
-      title: "Human-in-the-loop",
-      iconKey: "user",
-      description:
-        "A node can interrupt and wait for a person. CopilotKit renders your own UI for that decision and resumes the run with the answer.",
-      documentationLink: "/deepagents/human-in-the-loop"
-    },
-    {
-      title: "Shared state",
-      iconKey: "repeat",
-      description:
-        "The graph carries one state object between subagents. CopilotKit mirrors it into your app and back, so a user edit and an agent write land in the same place.",
-      documentationLink: "/deepagents/shared-state"
-    }
-  ]}
-  capabilitiesFootnote={{
-    text: "Chat surfaces, headless UI, frontend tools and subagent flows work with Deep Agents too.",
-    linkLabel: "And more",
-    href: "/deepagents/build-with-agents"
-  }}
-  connect={{
-    intro:
-      "Your agent stays where it runs today, on LangGraph Platform or your own service. CopilotKit reaches it over AG-UI, so nothing inside the agent changes.",
-    filename: "app/api/copilotkit/[[...slug]]/route.ts",
-    language: "ts",
-    guideLink: "/deepagents/quickstart"
-  }}
->
+## Bring your Deep Agents to your users
+
+Deep Agents runs your agent. CopilotKit gives it a surface your users can see, interrupt and steer.
+
+[Quickstart](/deepagents/quickstart)
+
+## Build with Deep Agents
+
+Deep Agents gives you a planning agent on LangGraph: subagents, a task list and the state they share. What it does not give you is the surface. Your users need a place to talk to the agent, a view of the plan as it runs, and a way to step in. Each capability below builds on something your agent already does.
+
+- [Generative UI](/deepagents/generative-ui): Your agent updates its plan and calls tools as it works. CopilotKit streams both to the browser and renders them as React components, so the user watches the task list fill in.
+- [Human-in-the-loop](/deepagents/human-in-the-loop): A node can interrupt and wait for a person. CopilotKit renders your own UI for that decision and resumes the run with the answer.
+- [Shared state](/deepagents/shared-state): The graph carries one state object between subagents. CopilotKit mirrors it into your app and back, so user changes and agent changes go to the same state.
+
+Chat surfaces, headless UI, frontend tools and subagent flows work with Deep Agents too. [And more](/deepagents/build-with-agents)
+
+## Start building
+
+Scaffold a new app with the CLI, or follow the quickstart to connect the Deep Agents agent you already run.
+
+```bash
+npx copilotkit@latest init
+```
+
+[Read the quickstart](/deepagents/quickstart)
+
+## Connect your agent
+
+Your agent stays where it runs today, on LangGraph Platform or your own service. CopilotKit reaches it over AG-UI, so nothing inside the agent changes.
 
 ```ts title="app/api/copilotkit/[[...slug]]/route.ts"
 import { CopilotRuntime, createCopilotRuntimeHandler } from "@copilotkit/runtime/v2";
@@ -72,4 +57,4 @@ export const PATCH = handler;
 export const DELETE = handler;
 ```
 
-</FrameworkOverview>
+[Read the setup guide](/deepagents/quickstart)

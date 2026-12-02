@@ -63,7 +63,7 @@ export default function Page() {
         },
       ]}
       sources={[
-        { title: "The page's middleware", file: "frontend/src/lib/intelligence-runtime.ts", region: "mcp-apps-middleware" },
+        { title: "The page's runtime config", file: "frontend/src/lib/intelligence-runtime.ts", region: "mcp-apps-runtime" },
         { title: "The demo", file: "frontend/src/app/generative-ui/mcp-apps/demo-chat/page.tsx" },
       ]}
     />

@@ -23,10 +23,9 @@ const SINGLE_AGENT_ID = "interrupt_agent";
  * Two further gaps sit behind that one, both left as published:
  *   - The snippet passes no `agentId` and this repo's provider names none, so
  *     the hook resolves to the `"default"` agent, which does not exist here.
- *   - Even with a pausing backend, the installed LangGraph adapter
- *     (`@ag-ui/langgraph` 0.0.43) puts `interrupt(value)`'s payload under
- *     `interrupt.metadata.langgraph.raw`, never `interrupt.metadata.action`,
- *     so the snippet's guard would return `null` and draw nothing.
+ *   - The page now also reads `event.value` (the LangGraph custom-event
+ *     shape) via `parseInterruptValue`. Its backend is a Python
+ *     `send_email` tool only; no TypeScript agent here emits that action.
  * See the route page.
  *
  * The page is byte-identical under all five framework prefixes, so this is the
@@ -125,8 +124,9 @@ function GovernedActionApproval() {
     // @ts-expect-error -- TS2322, the page's code as printed: `render` returns
     // `null` when there is no action, and the prop is typed to return a
     // ReactElement. An unused annotation would itself fail (TS2578).
-    render: ({ interrupt, resolve, cancel }) => {
-      const action = interrupt?.metadata?.action as GovernedAction | undefined;
+    render: ({ event, interrupt, resolve, cancel }) => {
+      const action = (interrupt?.metadata?.action ??
+        parseInterruptValue(event.value)?.action) as GovernedAction | undefined;
 
       if (!action) {
         return null;
@@ -156,6 +156,16 @@ function GovernedActionApproval() {
   });
 
   return null;
+}
+
+// A custom-event interrupt can send its value as a JSON string.
+function parseInterruptValue(value: unknown): { action?: unknown } | undefined {
+  if (typeof value !== "string") return value as { action?: unknown } | undefined;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return undefined;
+  }
 }
 
 export default function Page() {

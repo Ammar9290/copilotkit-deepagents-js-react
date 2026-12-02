@@ -92,6 +92,13 @@
 }
 /* #endregion */
 
+/* ADDED: the page's v2 equivalent of the v1 CopilotKitCSSProperties example */
+/* #region v2-primary */
+.my-chat [data-copilotkit] {
+  --primary: #222222;
+}
+/* #endregion */
+
 /* #region v2-tokens */
 .chat-css-v2-tokens [data-copilotkit] {
   --primary: oklch(0.55 0.22 264); /* accent / action color */
@@ -132,10 +139,10 @@
 }
 
 .chat-css-v1-classes .copilotKitMessages {
-  font-family: "Arial, sans-serif";
+  font-family: Arial, sans-serif;
 }
 
 .chat-css-v1-classes .copilotKitInput {
-  font-family: "Arial, sans-serif";
+  font-family: Arial, sans-serif;
 }
 /* #endregion */

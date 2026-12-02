@@ -1,73 +1,215 @@
 # Dynamic Schema A2UI
 
-> LLM-generated A2UI — a secondary LLM creates both the schema and data from any prompt.
-In the dynamic-schema approach, a secondary LLM generates the entire UI — schema, data, and layout — based on the conversation context. It's the most flexible A2UI flavor: the agent can render any UI for any request without pre-defined schemas.
+> LLM-generated A2UI. A secondary LLM creates both the schema and data from any prompt.
 
-## How it works
+> **Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `declarative-gen-ui` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/generative-ui/a2ui/dynamic-schema), [LangGraph (Python)](/langgraph-python/generative-ui/a2ui/dynamic-schema), [LangGraph (TypeScript)](/langgraph-typescript/generative-ui/a2ui/dynamic-schema).
 
-1. The primary LLM decides to call `generate_a2ui`
-2. Inside the tool, a secondary LLM generates a `render_a2ui` tool call with components, data, and layout
-3. The tool call arguments stream through LangGraph as `TOOL_CALL_ARGS` events
-4. The A2UI middleware intercepts these events and renders cards progressively as they stream in
+Use a dynamic schema when you cannot know the UI shape ahead of time,
+for example a dashboard whose layout changes per question. Your agent
+composes the surface (schema, data, and layout) from your components
+on each turn.
 
-## Frontend / runtime
+## How it works [#how-it-works]
 
-Enable A2UI on your `CopilotRuntime` with `injectA2UITool: true`:
+1. The agent calls the A2UI tool to draw a surface, made available
+   when `injectA2UITool: true`.
+2. The runtime serializes your client-side catalog (component names +
+   Zod prop schemas) into the agent's `copilotkit.context` so the LLM
+   knows which components it may emit.
+3. The tool call streams from the agent as `TOOL_CALL_ARGS` events.
+4. The A2UI middleware intercepts the stream and renders cards
+   progressively as data items arrive.
 
-```typescript title="app/api/copilotkit/route.ts"
-const runtime = new CopilotRuntime({
-  agents: { default: myAgent },
-  a2ui: {
-    injectA2UITool: true,
-  },
-});
+## The 3-file split [#the-3-file-split]
+
+The canonical Bring-Your-Own-Catalog (BYOC) layout keeps three files
+side-by-side under `frontend/src/app/a2ui/`:
+
+| File | What lives there |
+|---|---|
+| `definitions.ts` | Zod props schema + human-readable descriptions for each custom component. Platform-agnostic, so the runtime can serialise it to the LLM. |
+| `renderers.tsx` | React implementations keyed by the same names. TypeScript enforces that every definition has a renderer. |
+| `catalog.ts` | `createCatalog(definitions, renderers, { includeBasicCatalog: true })`: merges your custom components with CopilotKit's built-in primitives. |
+
+<Steps>
+<Step>
+### Declare your custom component definitions [#declare-your-custom-component-definitions]
+
+Each entry pairs a Zod prop schema with a description. The description
+matters, because the LLM reads it to decide which component to emit. The
+example below is a dashboard catalog with cards (`Card`, `StatusBadge`,
+`Metric`, `InfoRow`, `DataTable`, `PrimaryButton`) and charts
+(`PieChart`, `BarChart`):
+
+</Step>
+
+<Step>
+### Implement the React renderers [#implement-the-react-renderers]
+
+Every key in `myDefinitions` must have a matching renderer. Props are
+statically typed against the Zod schema, so refactors stay safe.
+The demo renderers use the demo's own `Badge` and `Button` components,
+its theme tokens, and `recharts` for the charts. Use your own
+components in their place:
+
+</Step>
+
+<Step>
+### Wire definitions and renderers into a catalog [#wire-definitions-and-renderers-into-a-catalog]
+
+`createCatalog` is what you hand to the provider. Flip
+`includeBasicCatalog: true` to merge CopilotKit's built-ins
+(Column, Row, Text, Image, Card, Button, List, Tabs, …), so the LLM
+can compose custom + basic components interchangeably:
+
+</Step>
+
+<Step>
+### Pass the catalog to the provider [#pass-the-catalog-to-the-provider]
+
+A single prop (`a2ui={{ catalog }}`) is all the frontend needs; the
+provider registers the catalog and wires up the built-in A2UI
+activity-message renderer:
+
+In your app, use your own runtime URL and your own chat in place of the
+demo's `Chat` component.
+
+That is all the default path needs. The catalog auto-enables A2UI and
+injects the `generate_a2ui` tool, so the runtime needs no `a2ui` block,
+unless your agent brings its own A2UI tool (see [Agent setup](#agent-setup)).
+(No catalog? Turn it on from the runtime instead with
+`a2ui: { injectA2UITool: true }`.)
+</Step>
+
+<Step>
+### Ask for a dashboard [#ask-for-a-dashboard]
+
+Ask the agent for a dashboard. For example, send `Show me my sales
+dashboard for this quarter`. The dashboard renders in the chat with the
+components from your catalog.
+</Step>
+</Steps>
+
+## Agent setup [#agent-setup]
+
+Tell the model in its instructions when to call `generate_a2ui`, for example
+for any answer that needs a dashboard, a card layout, or a chart. A model with
+no instruction about the tool answers in prose and never calls it.
+
+<Steps>
+  <Step>
+    ### Add `CopilotKitMiddleware` to your Deep Agent
+
+    On a Deep Agent, the backend needs only `CopilotKitMiddleware`. When the
+    runtime injects the A2UI tool (a catalog on the provider, or
+    `injectA2UITool: true`), the middleware adds `generate_a2ui` to the agent,
+    builds it from the agent's own model, and runs it:
+
+    ```python title="agent/a2ui_dynamic.py"
+    from copilotkit import CopilotKitMiddleware
+    from deepagents import create_deep_agent
+    from langchain_openai import ChatOpenAI
+
+    graph = create_deep_agent(
+        model=ChatOpenAI(model="gpt-6-luna", reasoning_effort="none"),
+        tools=[],
+        middleware=[CopilotKitMiddleware()],
+        system_prompt=(
+            "Whenever a response would benefit from a rich visual — a dashboard, "
+            "KPI summary, card layout, or chart — call `generate_a2ui` to draw it. "
+            "Keep chat replies to one short sentence and let the UI do the talking."
+        ),
+    )
+    ```
+
+    Use the system prompt to tell the model *when* to draw. The middleware
+    supplies and runs the tool, but a model with no instruction about it
+    answers in prose and never calls it.
+
+  </Step>
+</Steps>
+
+## I opted out of auto-inject, now what? [#i-opted-out-of-auto-inject-now-what]
+
+When the runtime does not inject the `generate_a2ui` tool, what you add
+depends on your setup:
+
+- **The runtime has an `a2ui` block, or the provider passes a catalog.**
+  The runtime still attaches the `A2UIMiddleware`. Add only the A2UI
+  agent tool below.
+- **No catalog and no `a2ui` block.** A2UI is off. Add both the
+  `A2UIMiddleware` and the A2UI agent tool below.
+
+<Steps>
+<Step>
+### The `A2UIMiddleware` [#the-a2uimiddleware]
+
+The `A2UIMiddleware` is what turns the agent's `a2ui_operations` into
+rendered surfaces. Without it, the agent's output never becomes UI; it
+falls through as a plain tool result. The middleware can also add a
+`render_a2ui` tool to the agent. To do this, set `injectA2UITool: true`
+and skip the next step. Attach it to the AG-UI agent:
+
+```typescript
+import { A2UIMiddleware } from "@ag-ui/a2ui-middleware";
+
+agent.use(new A2UIMiddleware({ injectA2UITool: false }));
 ```
+</Step>
 
-`injectA2UITool: true` is the single switch: it forwards the decision to the agent so the A2UI tool is injected. Set it to `false` to turn A2UI off entirely — nothing is injected and no surfaces render.
+<Step>
+### The A2UI agent tool [#the-a2ui-agent-tool]
 
-Register your component catalog on the provider so the LLM knows what it can draw (see [Bring Your Own Catalog](../../../../generative-ui/a2ui/dynamic-schema) for the catalog `definitions` / `renderers` / `createCatalog` split):
+The `generate_a2ui` tool runs a secondary LLM (a subagent) that designs
+the surface, which is why you hand it a model. With LangGraph Python,
+build it with the AG-UI factory and add it to your agent's tools:
 
-```tsx title="frontend/src/app/page.tsx"
-<CopilotKit a2ui={{ catalog: myCatalog }}>
-  {/* ... */}
-</CopilotKit>
-```
-
-## Backend
-
-Just add `CopilotKitMiddleware` — it auto-injects `generate_a2ui` (built from your agent's own model) when `injectA2UITool` is on, and executes it:
-
-```python title="agent/a2ui_dynamic.py"
-from copilotkit import CopilotKitMiddleware
-from deepagents import create_deep_agent
+```python title="agent.py"
+from ag_ui_langgraph import get_a2ui_tools
 from langchain_openai import ChatOpenAI
 
-graph = create_deep_agent(
-    model=ChatOpenAI(model="gpt-6-luna", reasoning_effort="none"),
-    tools=[],
-    middleware=[CopilotKitMiddleware()],
-    system_prompt=(
-        "Whenever a response would benefit from a rich visual — a dashboard, "
-        "KPI summary, card layout, or chart — call `generate_a2ui` to draw it. "
-        "Keep chat replies to one short sentence and let the UI do the talking."
-    ),
-)
+generate_a2ui = get_a2ui_tools({
+    "model": ChatOpenAI(model="gpt-6-luna", reasoning_effort="none"),
+    "default_catalog_id": "declarative-gen-ui-catalog",  # the catalogId you pass to createCatalog
+})
+
+tools = [my_other_tool, generate_a2ui]
 ```
 
-The system prompt can be used to tell the model *when* to draw; the middleware supplies and runs the tool.
+With other agents, define a `generate_a2ui` tool that calls a second
+model and returns an `a2ui_operations` container. The
+[Built-in Agent example](https://github.com/CopilotKit/CopilotKit/blob/main/showcase/integrations/built-in-agent/src/lib/factory/a2ui-factory.ts)
+shows this in TypeScript.
+</Step>
+</Steps>
 
-## Progressive streaming
+## Progressive streaming [#progressive-streaming]
 
-The secondary LLM's `render_a2ui` tool call streams through LangGraph as `TOOL_CALL_ARGS` events. The A2UI middleware:
+The secondary LLM's `render_a2ui` tool call streams from the agent
+as `TOOL_CALL_ARGS` events. The A2UI middleware:
 
-1. Extracts the `components` array as it streams — waits for the full schema before rendering
-2. Extracts `surfaceId` and `root` from the partial JSON
-3. Once the schema is complete, emits `createSurface` + `updateComponents`
-4. Extracts complete `items` objects progressively and emits `updateDataModel` for each
-5. Cards appear one by one as data streams in
+1. Waits for the full `components` array before emitting anything;
+   the schema must be complete before rendering starts.
+2. Extracts `surfaceId` + `root` from the partial JSON.
+3. Emits `createSurface` + `updateComponents` once the schema is
+   complete.
+4. Extracts complete `items` objects progressively and emits an
+   `updateDataModel` for each, so cards appear one by one as data
+   streams in.
 
-## Built-in progress indicator
+A built-in progress indicator shows while the schema is still
+generating and hides automatically once data items start arriving.
 
-CopilotKit includes a built-in progress indicator that shows while the schema is being generated. It appears automatically and hides once data items start streaming.
+## When should I use dynamic schemas? [#when-should-i-use-dynamic-schemas]
 
-To replace it with a custom component, see the [Advanced — Custom A2UI Progress Renderer](./advanced#custom-a2ui-progress-renderer) guide.
+- You don't know the UI shape ahead of time; the agent decides what
+  to show based on the user's request.
+- You want to prototype A2UI without committing to a schema file yet.
+- You're building a conversational dashboard where the layout varies
+  per turn.
+
+If the surface is well-known (e.g. a product card, a flight result),
+prefer a **[fixed schema](./fixed-schema)**; it's faster, cheaper,
+and the UI is deterministic.
+
+<IntegrationGrid path="generative-ui/a2ui" />

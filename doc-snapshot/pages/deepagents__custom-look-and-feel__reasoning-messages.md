@@ -2,16 +2,14 @@
 
 > Customize how reasoning (thinking) tokens from models like `gpt-6-luna` are displayed.
 
-
-<!-- interactive demo: reasoning-default -->
-
+> **Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `reasoning-custom` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/custom-look-and-feel/reasoning-messages), [LangGraph (Python)](/langgraph-python/custom-look-and-feel/reasoning-messages), [LangGraph (TypeScript)](/langgraph-typescript/custom-look-and-feel/reasoning-messages).
 
 Some models (like `gpt-6-luna`) emit **reasoning tokens**: internal
 "thinking" traces that show the model's chain-of-thought before it produces a final
 answer. CopilotKit surfaces these tokens automatically with a collapsible
 **Reasoning Message** card.
 
-## Default Behavior
+## Default Behavior [#default-behavior]
 
 When reasoning events arrive from the agent, CopilotKit renders them inside a
 built-in card that:
@@ -25,41 +23,22 @@ built-in card that:
 - Includes a chevron toggle so users can re-expand and review the reasoning
   at any time.
 
-No extra configuration is needed; if your model emits reasoning tokens,
-the card appears automatically.
+Connect your agent to CopilotKit. You do not need extra props or configuration:
 
-The only requirement is connecting your agent to CopilotKit; no extra props or configuration needed:
+> **Not available for Langchain DeepAgents yet.** This sample comes from the showcase's `reasoning-default` demo, and Langchain DeepAgents doesn't have it yet.
 
-```typescript
-// src/app/demos/reasoning-default/page.tsx
-const AGENT_ID = "reasoning-default";
+If no card appears, your agent does not stream reasoning. For OpenAI models,
+ask for a reasoning summary in the model options, for example
+`reasoning: { effort: "high", summary: "auto" }`.
 
-export default function ReasoningDefaultDemo() {
-  return (
-    <CopilotKit runtimeUrl="/api/copilotkit" agent={AGENT_ID}>
-      <div className="flex justify-center items-center h-screen w-full">
-        <div className="h-full w-full max-w-4xl">
-          <Chat />
-        </div>
-      </div>
-    </CopilotKit>
-  );
-}
+## Customizing the Reasoning Message [#customizing-the-reasoning-message]
 
-function Chat() {
-  useReasoningDefaultSuggestions();
-  return <CopilotChat agentId={AGENT_ID} className="h-full rounded-2xl" />;
-}
-```
-
-## Customizing the Reasoning Message
-
-The reasoning message is composed of three sub-components that can each be
-replaced independently via **slot props**:
+The reasoning message has three parts. You can replace each part with a
+**slot prop**:
 
 | Sub-component | Slot prop | Description |
 | --- | --- | --- |
-| `Header` | `header` | The clickable bar with the brain icon, label, and chevron |
+| `Header` | `header` | The clickable bar with the label and the chevron |
 | `Content` | `contentView` | The reasoning text area (Markdown) |
 | `Toggle` | `toggle` | The expand/collapse animation wrapper |
 
@@ -77,7 +56,7 @@ You pass custom sub-components through the `messageView` prop on
 />
 ```
 
-### Custom Header
+### Custom Header [#custom-header]
 
 Replace the header to change the icon, label text, or styling. The header
 receives these props:
@@ -128,7 +107,11 @@ function CustomHeader({
 />
 ```
 
-### Custom Content
+To check it, ask the agent a question that needs reasoning. While the model
+thinks, the header shows 🧠 and "Thinking…". When it finishes, the header shows
+💡 and "Thought for N seconds".
+
+### Custom Content [#custom-content]
 
 Replace the content area to change how reasoning text is displayed:
 
@@ -165,7 +148,7 @@ function CustomContent({
 />
 ```
 
-## Fully Custom Reasoning Message
+## Fully Custom Reasoning Message [#fully-custom-reasoning-message]
 
 For complete control over the entire reasoning card, pass a **component** instead of
 slot props. Your component receives the same top-level props as the built-in one:
@@ -176,47 +159,12 @@ slot props. Your component receives the same top-level props as the built-in one
 | `messages` | `Message[]` | All messages in the conversation |
 | `isRunning` | `boolean` | Whether the agent is currently running |
 
+`ReasoningBlock` shows the reasoning text in a tagged banner. Replace it with
+your own component:
 
-<!-- interactive demo: reasoning-custom -->
+`ReasoningBlock` reads the `message`, `messages`, and `isRunning` props:
 
-
-The `ReasoningBlock` used above renders the reasoning as an amber-tagged
-inline banner, intentionally louder than the default card so the thinking
-chain is the focal UI of the demo. Swap in your own component to match
-your product's tone:
-
-```typescript
-// src/app/demos/reasoning-custom/page.tsx
-const AGENT_ID = "reasoning-custom";
-
-export default function ReasoningCustomDemo() {
-  return (
-    <CopilotKit runtimeUrl="/api/copilotkit" agent={AGENT_ID}>
-      <div className="flex justify-center items-center h-screen w-full">
-        <div className="h-full w-full max-w-4xl">
-          <Chat />
-        </div>
-      </div>
-    </CopilotKit>
-  );
-}
-
-function Chat() {
-  useReasoningCustomSuggestions();
-  return (
-    <CopilotChat
-      agentId={AGENT_ID}
-      className="h-full rounded-2xl"
-      messageView={{
-        reasoningMessage:
-          ReasoningBlock as unknown as typeof CopilotChatReasoningMessage,
-      }}
-    />
-  );
-}
-```
-
-## Render-Prop Children
+## Render-Prop Children [#render-prop-children]
 
 The built-in `CopilotChatReasoningMessage` also supports a **render-prop**
 pattern for cases where you want to rearrange the built-in sub-components
@@ -244,7 +192,7 @@ function MyReasoningLayout(props: React.ComponentProps<typeof CopilotChatReasoni
 
 <CopilotChat
   messageView={{
-    reasoningMessage: MyReasoningLayout,
+    reasoningMessage: MyReasoningLayout as typeof CopilotChatReasoningMessage,
   }}
 />
 ```

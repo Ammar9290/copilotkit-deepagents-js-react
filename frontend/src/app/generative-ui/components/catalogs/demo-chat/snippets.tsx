@@ -52,5 +52,19 @@ const ui = createGenerativeUI({
 });
 //#endregion
 
+// ADDED: "Who may call a function" moved here from State and actions. The page
+// prints it as a bare `functions: {...}` fragment; it sits inside a `const`
+// object literal, the minimum syntax to compile it, and is otherwise unchanged.
+//#region who-may-call
+const whoMayCall = {
+  functions: {
+    addToCart: { parameters: z.object({ productId: z.string() }), allowedCallers: "rendererOrAgent", returnType: "object" },
+    track: { parameters: z.object({ event: z.string() }), returnType: "void" },
+    reload: { parameters: z.object({}), allowedCallers: "agentOnly" },
+  },
+};
+//#endregion
+
 void ProductCard;
 void ui;
+void whoMayCall; // ADDED

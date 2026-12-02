@@ -1,86 +1,35 @@
+// https://docs.copilotkit.ai/deepagents/generative-ui/state-rendering
+// — "How it works in code", TypeScript tab `agent.ts`, verbatim (2026-12-02).
+// The page replaced the old searches / report_research_progress agent with
+// this language-state agent.
 
 //#region agent-state
-import { ToolMessage } from "@langchain/core/messages";
-import { tool, type ToolRuntime } from "@langchain/core/tools";
-import { Command } from "@langchain/langgraph";
+import { createMiddleware } from "langchain";
 import {
-  copilotkitMiddleware,
+  createCopilotkitMiddleware,
   zodState,
 } from "@copilotkit/sdk-js/langgraph";
-import {
-  stateItem,
-  stateStreamingMiddleware,
-} from "@copilotkit/sdk-js/langgraph-middlewares";
 import { createDeepAgent } from "deepagents";
-import { createMiddleware } from "langchain";
 import { z } from "zod";
 
-
-const SearchSchema = z.object({
-  query: z.string(),
-  done: z.boolean(),
-});
-type Search = z.infer<typeof SearchSchema>;
-
-const SearchesStateSchema = z.object({
-  searches: z.array(SearchSchema),
-});
-
-const searchesStateMiddleware = createMiddleware({
-  name: "SearchesState",
+// Define the state as a middleware. The default flows through automatically.
+export const languageStateMiddleware = createMiddleware({
+  name: "AgentState",
   stateSchema: z.object({
-    searches: zodState(z.array(SearchSchema).default(() => [])),
+    language: zodState(z.enum(["english", "spanish"]).default("english")),
   }),
 });
 //#endregion
 
-//#region emit-state
-const reportResearchProgress = tool(
-  (
-    input: { searches: Search[] },
-    runtime: ToolRuntime<typeof SearchesStateSchema>,
-  ) =>
-    new Command({
-      update: {
-        searches: input.searches,
-        messages: [
-          new ToolMessage({
-            content: "Research progress saved.",
-            tool_call_id: runtime.toolCallId,
-          }),
-        ],
-      },
-    }),
-  {
-    name: "report_research_progress",
-    description:
-      "Report the current research tasks and completion status.",
-    schema: z.object({ searches: z.array(SearchSchema) }),
-  },
-);
-
-//#endregion
-
 //#region glue
-
 export const agent = createDeepAgent({
-  // CHANGED: model gpt-6-luna (user's instruction; doc: openai:gpt-5.4)
   model: "openai:gpt-6-luna",
-  tools: [reportResearchProgress],
   middleware: [
-    searchesStateMiddleware,
-    copilotkitMiddleware,
-    stateStreamingMiddleware(
-      stateItem({
-        stateKey: "searches",
-        tool: "report_research_progress",
-        toolArgument: "searches",
-      }),
-    ),
+    languageStateMiddleware,
+    createCopilotkitMiddleware({ exposeState: ["language"] }),
   ],
   systemPrompt:
-    "You are a research assistant. Use report_research_progress " +
-    "to show each task and mark it done when complete.",
+    "You are a helpful assistant. Current agent state contains " +
+    "language. Always answer in that language.",
 });
-
 //#endregion

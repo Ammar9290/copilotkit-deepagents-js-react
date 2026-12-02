@@ -7,6 +7,7 @@ import {
   useAgent,
   useComponent,
   useCopilotKit,
+  useFrontendTool,
 } from "@copilotkit/react-core/v2";
 import { useState } from "react";
 import { Bar, BarChart as RBarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -29,20 +30,26 @@ const AGENT_ID = "tool_based_agent";
  * message list instead of `<CopilotChat>`.
  */
 
-const barChartPropsSchema = z.object({
+// `bar-chart.tsx` schema, verbatim from the page (2026-12-02).
+const barChartPropsSchema = z.object({ // CHANGED: no `export` (Next.js page files may only export the page)
   title: z.string().describe("Chart title"),
-  data: z
-    .array(z.object({ label: z.string(), value: z.number() }))
-    .describe("Bars to draw"),
+  description: z.string().describe("Brief description or subtitle"),
+  data: z.array(
+    z.object({
+      label: z.string(),
+      value: z.number(),
+    }),
+  ),
 });
 
-function BarChart({ title, data }: Partial<z.infer<typeof barChartPropsSchema>>) {
+function BarChart({ title, description, data }: Partial<z.infer<typeof barChartPropsSchema>>) {
   return (
     <div
       data-testid="bar-chart"
       className="my-2 w-full rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900"
     >
       <p className="mb-2 text-sm font-semibold">{title ?? "…"}</p>
+      {description && <p className="mb-2 text-xs text-slate-500">{description}</p>}
       <div style={{ width: "100%", height: 220 }}>
         <ResponsiveContainer>
           <RBarChart data={data ?? []}>
@@ -120,7 +127,26 @@ function HeadlessList() {
   );
 }
 
+// The page's "Register a tool in the browser" snippet (2026-12-02), verbatim
+// inside its `Page` body.
+function useSayHelloTool() {
+  //#region say-hello
+  useFrontendTool({
+    name: "sayHello",
+    description: "Say hello to the user",
+    parameters: z.object({
+      name: z.string().describe("The name of the user to say hello to"),
+    }),
+    handler: async ({ name }) => {
+      alert(`Hello, ${name}!`);
+      return `Said hello to ${name}!`;
+    },
+  });
+  //#endregion
+}
+
 export default function Page() {
+  useSayHelloTool(); // ADDED: wraps the page's useFrontendTool call
   useBarChartComponent();
   const [headless, setHeadless] = useState(false);
 

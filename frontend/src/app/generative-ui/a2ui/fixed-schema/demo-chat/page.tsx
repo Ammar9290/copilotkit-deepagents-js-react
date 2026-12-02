@@ -4,7 +4,7 @@ import { CopilotChat, CopilotKit } from "@copilotkit/react-core/v2";
 
 import { DemoFrame } from "@/components/demo-frame";
 
-const AGENT_ID = "a2ui_fixed_agent";
+const AGENT_ID = "a2ui-fixed-schema"; // CHANGED: runtime key from the page's runtime snippet
 
 /**
  * https://docs.copilotkit.ai/deepagents/generative-ui/a2ui/fixed-schema

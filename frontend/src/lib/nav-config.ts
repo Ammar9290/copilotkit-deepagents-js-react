@@ -604,29 +604,27 @@ export const NAV: NavGroup[] = [
         path: "/human-in-the-loop",
         section: "Human-in-the-loop",
         hasDemo: true,
-        agentId: "hitl_agent",
-        extraAgentIds: ["interrupt_agent"],
+        agentId: "hitl_name_agent",
         title: "HITL Overview",
         docPath: "/deepagents/human-in-the-loop/index",
         summary:
-          "The two pause patterns side by side: useHumanInTheLoop (the LLM asks) and useInterrupt (the graph stops).",
+          "interrupt() from a beforeModel middleware hook asks for a name; useInterrupt answers it.",
         status: "working",
         statusNote:
-          "Both patterns pause, render the picker and resume with the choice.",
+          "Synced to the 2026-12-02 page; not re-verified yet.",
       },
       {
         path: "/human-in-the-loop/useInterrupt",
         section: "Human-in-the-loop",
         hasDemo: true,
-        agentId: "interrupt_agent",
-        noTsBackend: true,
+        agentId: "hitl_name_agent",
         title: "Pausing the Agent for Input",
         docPath: "/deepagents/human-in-the-loop/useInterrupt",
         summary:
-          "interrupt() inside a schedule_meeting tool, answered in the chat by useInterrupt's render prop.",
+          "interrupt() from a beforeModel middleware hook, answered in the chat by useInterrupt's render prop.",
         status: "working",
         statusNote:
-          "Works with a TypeScript translation of the page's Python create_agent backend. The enabled example reads .type off a JSON string.",
+          "Synced to the 2026-12-02 page (TypeScript backend now printed); not re-verified yet.",
       },
       {
         path: "/human-in-the-loop/headless",

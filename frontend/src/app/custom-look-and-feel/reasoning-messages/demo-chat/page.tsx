@@ -121,13 +121,7 @@ const VARIANTS = {
       agentId={AGENT_ID}
       className="h-full"
       messageView={{
-        // @ts-expect-error -- TS2322, the page's render-prop snippet as
-        // printed: a plain function component is missing the `Header`,
-        // `Content` and `Toggle` statics the reasoningMessage slot type
-        // requires. The page's own "Fully custom" example needs an
-        // `as unknown as typeof CopilotChatReasoningMessage` cast for the
-        // same reason; this one has none.
-        reasoningMessage: MyReasoningLayout,
+        reasoningMessage: MyReasoningLayout as typeof CopilotChatReasoningMessage,
       }}
     />
   ),

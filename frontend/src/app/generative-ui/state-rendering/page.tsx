@@ -58,13 +58,12 @@ export default function Page() {
       </Panel>
 
       <Panel
-        title="The agent, in the page's three parts"
-        description="State, the emit coroutine, and the glue the page leaves out."
+        title="The agent, in the page's parts"
+        description="The language state middleware and the agent (doc code as of 2026-12-02)."
       >
         <SourceCodeGroup
           files={[
             { file: "backend/src/stateRendering.ts", region: "agent-state" },
-            { file: "backend/src/stateRendering.ts", region: "emit-state" },
             { file: "backend/src/stateRendering.ts", region: "glue" },
           ]}
         />

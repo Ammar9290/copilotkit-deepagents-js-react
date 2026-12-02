@@ -6,62 +6,32 @@ export default function Page() {
       path="/human-in-the-loop/useInterrupt"
       what={
         <p>
-          The page&apos;s <code>useInterrupt</code> render prop, verbatim, against
-          a Deep Agent whose <code>schedule_meeting</code> tool calls{" "}
-          <code>interrupt(&#123; topic, attendee, slots &#125;)</code>. The run
-          freezes until the picker resolves, then resumes with the choice as the
-          interrupt&apos;s return value.
+          The page&apos;s two steps, verbatim: a Deep Agent whose{" "}
+          <code>beforeModel</code> middleware hook calls{" "}
+          <code>interrupt(&quot;Before we start, what would you like to call me?&quot;)</code>,
+          and a <code>useInterrupt</code> form that resolves it with a name. The
+          name is kept in state as <code>agentName</code> and exposed to the model.
         </p>
       }
       tryIt={{
-        prompts: ["Book an intro call with the sales team to discuss pricing."],
-        expect: "The picker appears in the chat; picking 'Tomorrow 10:00 AM' resumes the run and the agent confirms that time.",
+        prompts: ["Hi! What is your name?"],
+        expect: "The question appears in the chat with a text field; submitting a name resumes the run and the agent uses that name.",
       }}
       findings={[
-        {
-          title: "The backend is Python, and not a Deep Agent",
-          tone: "warn",
-          body: (
-            <p>
-              The only backend is <code>src/agents/interrupt_agent.py</code>,
-              built with <code>langchain.agents.create_agent</code> — not{" "}
-              <code>create_deep_agent</code>, on the Deep Agents docs. The
-              TypeScript translation (with <code>interrupt</code> from{" "}
-              <code>@langchain/langgraph</code> inside a <code>tool()</code>) works
-              once written; it is in <code>backend/src/hitl.ts</code>.
-            </p>
-          ),
-        },
-        {
-          title: "The enabled example reads .type off a string",
-          tone: "warn",
-          body: (
-            <p>
-              The page&apos;s own main example says &quot;the AG-UI adapter
-              JSON-stringifies interrupt values, so parse when needed&quot; —
-              measured: the <code>on_interrupt</code> event&apos;s value arrives as
-              a JSON string. Its multi-interrupt section then gates on{" "}
-              <code>enabled: (event) =&gt; event.value.type === &quot;ask&quot;</code>{" "}
-              with no parse. On a string, <code>.type</code> is{" "}
-              <code>undefined</code>, so neither predicate ever enables.
-            </p>
-          ),
-        },
         {
           title: "Undefined helpers",
           body: (
             <p>
-              <code>TimePickerCard</code>, <code>generateFallbackSlots</code>,{" "}
-              <code>useGenUiInterruptSuggestions</code>, <code>AskCard</code>,{" "}
-              <code>ApproveCard</code>, <code>RequestAccessCard</code> and{" "}
-              <code>lookupUserDepartment</code> are all used and never shown.
+              <code>AskCard</code>, <code>ApproveCard</code>,{" "}
+              <code>RequestAccessCard</code> and <code>lookupUserDepartment</code>{" "}
+              are used in the later snippets and never shown.
             </p>
           ),
         },
       ]}
       sources={[
-        { title: "useInterrupt", file: "frontend/src/app/human-in-the-loop/useInterrupt/demo-chat/page.tsx", region: "use-interrupt" },
-        { title: "The agent (TypeScript translation)", file: "backend/src/hitl.ts", region: "schedule-meeting-tool" },
+        { title: "useInterrupt", file: "frontend/src/app/human-in-the-loop/_shared/your-main-content.tsx", region: "your-main-content" },
+        { title: "The agent", file: "backend/src/hitlAgentName.ts", region: "agent-name-middleware" },
       ]}
     />
   );

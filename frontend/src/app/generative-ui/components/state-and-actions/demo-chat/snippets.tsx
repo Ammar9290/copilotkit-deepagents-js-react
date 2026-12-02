@@ -5,8 +5,8 @@
 // or tsc fails (TS2578). The live-state catalog and `CartState` are in
 // ./catalog-state.tsx.
 //
-// The page prints three of these as bare object-property fragments
-// (`functions: {...}`, `events: {...}`, `CheckoutForm: {...}`), which are not
+// The page prints two of these as bare object-property fragments
+// (`events: {...}`, `CheckoutForm: {...}`), which are not
 // valid on their own. Each sits inside a `const` object literal — the minimum
 // syntax to compile them — and is otherwise unchanged.
 
@@ -28,16 +28,6 @@ function CartActions({ cart }: { cart: Cart }) {
   });
   return null;
 }
-//#endregion
-
-//#region who-may-call
-const whoMayCall = {
-  functions: {
-    addToCart: { parameters: z.object({ productId: z.string() }), allowedCallers: "rendererOrAgent", returnType: "object" },
-    track: { parameters: z.object({ event: z.string() }), returnType: "void" },
-    reload: { parameters: z.object({}), allowedCallers: "agentOnly" },
-  },
-};
 //#endregion
 
 //#region send-click-to-agent
@@ -66,4 +56,4 @@ function CheckoutForm({ email, setEmail }: GenerativeUIComponentProps<typeof sho
 }
 //#endregion
 
-void [CartActions, whoMayCall, sendClick, keepWhatUserTypes];
+void [CartActions, sendClick, keepWhatUserTypes];

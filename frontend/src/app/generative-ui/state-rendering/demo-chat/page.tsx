@@ -8,28 +8,54 @@ const AGENT_ID = "state_rendering_agent";
 
 //#region searches-panel
 /**
- * The page's `YourMainContent`, styled.
- *
- * `agent.state` is reactive: the agent pushes each `copilotkitEmitState` call
- * over AG-UI as a state delta, this re-renders, and the ⏳ flips to ✅ a second
- * at a time. Nothing here polls or subscribes explicitly.
+ * https://docs.copilotkit.ai/deepagents/generative-ui/state-rendering
+ * — `ui/app/page.tsx`, verbatim (2026-12-02).
  */
-function SearchesPanel() {
+function YourMainContent() {
   const { agent } = useAgent({
-    agentId: AGENT_ID,
+    agentId: AGENT_ID, // CHANGED: page's "sample_agent" -> this harness's graph
   });
 
-  const searches =
-    (agent.state.searches as { query: string; done: boolean }[]) ?? [];
+  const language = (agent.state.language as string) ?? "english";
+
+  const toggleLanguage = () => {
+    agent.setState({ language: language === "english" ? "spanish" : "english" });
+  };
 
   return (
-     <div>
-      {searches.map((search, index) => (
-        <div key={index}>
-          {search.done ? "✅" : "⏳"} {search.query}
-        </div>
-      ))}
+    // style excluded for brevity
+    <div>
+      <h1>Your main content</h1>
+      <p>Language: {language}</p>
+      <button onClick={toggleLanguage}>Toggle Language</button>
     </div>
+  );
+}
+//#endregion
+
+//#region chat-children
+/** The page's `<CopilotChat messageView={{ children }}>` snippet, verbatim. */
+function Chat() {
+  // ADDED: the snippet reads `state` without defining it.
+  const { agent } = useAgent({ agentId: AGENT_ID });
+  const state = agent.state as { searches?: { query: string; done: boolean }[] };
+
+  return (
+    <CopilotChat
+      agentId={AGENT_ID} // CHANGED: page's "sample_agent"
+      className="h-full" // ADDED: layout
+      messageView={{
+        children: ({ messageElements, interruptElement }) => (
+          <div>
+            {messageElements}
+            {state.searches?.map((search, index) => (
+              <div key={index}>{search.done ? "✅" : "❌"} {search.query}</div>
+            ))}
+            {interruptElement}
+          </div>
+        ),
+      }}
+    />
   );
 }
 //#endregion
@@ -41,9 +67,9 @@ export default function Page() {
       subtitle={`graph: ${AGENT_ID}`}
     >
       <div className="grid h-full grid-cols-1 md:grid-cols-2">
-        <SearchesPanel />
+        <YourMainContent />
         <div className="min-h-0 border-t border-slate-200 md:border-l md:border-t-0 dark:border-slate-800">
-          <CopilotChat agentId={AGENT_ID} className="h-full" />
+          <Chat />
         </div>
       </div>
     </DemoFrame>

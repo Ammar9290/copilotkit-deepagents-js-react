@@ -2,7 +2,9 @@
 
 import {
   CopilotChat,
+  CopilotChatMessageView,
   CopilotChatToolCallsView,
+  type CopilotChatMessageViewProps,
   type CopilotChatAssistantMessage,
   type CopilotChatInput,
   type CopilotChatToolCallsViewProps,
@@ -129,14 +131,11 @@ function PropsOverrideChat() {
 // ── Custom component ────────────────────────────────────────────────────────
 
 //#region custom-message-view
-// @ts-expect-error -- the page's component, verbatim: `messages` and
-// `isRunning` are untyped, so both are implicit `any` under `strict` (TS7031).
-const CustomMessageView = ({ messages, isRunning }) => (
+const CustomMessageView = ({ messages, isRunning }: CopilotChatMessageViewProps) => (
   <div className="space-y-4 p-6">
-    {/* @ts-expect-error -- TS7006: `msg` is implicitly `any`, same cause. */}
     {messages?.map((msg) => (
       <div key={msg.id} className={msg.role === "user" ? "text-right" : "text-left"}>
-        {msg.content}
+        {typeof msg.content === "string" ? msg.content : null}
       </div>
     ))}
     {isRunning && <div className="animate-pulse">Thinking...</div>}
@@ -146,12 +145,8 @@ const CustomMessageView = ({ messages, isRunning }) => (
 function CustomComponentChat() {
   return (
     <CopilotChat
-      agentId={AGENT_ID}
-      // @ts-expect-error -- TS2322: a plain function component is not
-      // assignable to the messageView slot — it lacks the `Cursor` static
-      // the slot type requires. The page's own demo extracts dodge this with
-      // `as unknown as typeof ...` casts; this example does not.
-      messageView={CustomMessageView}
+      agentId={AGENT_ID} // ADDED: harness agent
+      messageView={CustomMessageView as typeof CopilotChatMessageView}
     />
   );
 }

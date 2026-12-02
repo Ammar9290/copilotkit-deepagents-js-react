@@ -2,13 +2,13 @@
 
 > Give the standard components your colors and fonts, and turn on dark mode.
 
-## What is this?
+## What is this? [#what-is-this]
 
 The standard components look neutral by default. You want them to use your accent color, your font, and your dark mode.
 
 Every color, radius, shadow, and font of the standard components is a CSS variable. Set the variables with the `theme` option:
 
-<Tabs groupId="frontend_framework" items={["React", "Angular"]} persist>
+<Tabs groupId="frontend_framework" items={["React", "Angular", "Vue"]} persist>
   <Tab value="React">
     ```tsx
     <CopilotKitProvider
@@ -38,11 +38,37 @@ Every color, radius, shadow, and font of the standard components is a CSS variab
 
     `theme` also takes a signal, which makes the theme reactive.
   </Tab>
+  <Tab value="Vue">
+    ```vue
+    <script setup lang="ts">
+    import { CopilotKitProvider } from "@copilotkit/vue/v2";
+    import { standardUI, type GenerativeUITheme } from "@copilotkit/vue/v2/generative-ui";
+
+    const theme: GenerativeUITheme = {
+      "--a2ui-color-accent": "#d97706",
+      "--a2ui-font-family": "Inter, sans-serif",
+      "--a2ui-radius-md": "10px",
+    };
+    </script>
+
+    <template>
+      <CopilotKitProvider runtime-url="/api/copilotkit" :generativeUI="{ ui: standardUI, theme }">
+        <slot />
+      </CopilotKitProvider>
+    </template>
+    ```
+
+    The binding is reactive. Keep `theme` in a `ref`, and the surfaces update when you change it.
+  </Tab>
 </Tabs>
 
 The keys are typed. A name that the components do not read, such as `"--a2ui-color-acent"`, is a type error.
 
-## The variables
+<Callout type="info" title="React Native">
+  React Native has no standard catalog and no CSS variables, so its `GenerativeUIProvider` has no `theme` prop: passing one is a type error, and a `theme` passed from JavaScript, or through a cast, is dropped, with a warning in development. Style the components of your own catalog with `StyleSheet`, as you style the rest of your app. See [Generative UI with your own components](/react-native#generative-ui-with-your-own-components).
+</Callout>
+
+## The variables [#the-variables]
 
 | Group | Variables |
 | --- | --- |
@@ -55,7 +81,7 @@ The keys are typed. A name that the components do not read, such as `"--a2ui-col
 
 Your editor lists all of them when you type a key in `theme`. To type a theme in its own file, use `GenerativeUITheme`:
 
-<Tabs groupId="frontend_framework" items={["React", "Angular"]} persist>
+<Tabs groupId="frontend_framework" items={["React", "Angular", "Vue"]} persist>
   <Tab value="React">
     ```ts
     import type { GenerativeUITheme } from "@copilotkit/react-core/v2/generative-ui";
@@ -70,9 +96,16 @@ Your editor lists all of them when you type a key in `theme`. To type a theme in
     export const theme: GenerativeUITheme = { "--a2ui-color-accent": "#d97706" };
     ```
   </Tab>
+  <Tab value="Vue">
+    ```ts
+    import type { GenerativeUITheme } from "@copilotkit/vue/v2/generative-ui";
+
+    export const theme: GenerativeUITheme = { "--a2ui-color-accent": "#d97706" };
+    ```
+  </Tab>
 </Tabs>
 
-## Dark mode
+## Dark mode [#dark-mode]
 
 Dark mode is built in. The standard components switch to dark colors when an ancestor has the `dark` class, the same rule as the CopilotKit chat:
 
@@ -82,7 +115,7 @@ Dark mode is built in. The standard components switch to dark colors when an anc
 
 If your app already switches dark mode with a `dark` class, there is nothing to do. To follow the system setting, set the class with a small script in the `<head>`, so the page does not flash:
 
-<Tabs groupId="frontend_framework" items={["React", "Angular"]} persist>
+<Tabs groupId="frontend_framework" items={["React", "Angular", "Vue"]} persist>
   <Tab value="React">
     ```tsx
     const colorSchemeScript = `(() => {
@@ -111,9 +144,23 @@ If your app already switches dark mode with a `dark` class, there is nothing to 
     </head>
     ```
   </Tab>
+  <Tab value="Vue">
+    ```html title="index.html"
+    <head>
+      <script>
+        (() => {
+          const media = matchMedia("(prefers-color-scheme: dark)");
+          const apply = () => document.documentElement.classList.toggle("dark", media.matches);
+          apply();
+          media.addEventListener("change", apply);
+        })();
+      </script>
+    </head>
+    ```
+  </Tab>
 </Tabs>
 
-## Colors for each mode
+## Colors for each mode [#colors-for-each-mode]
 
 Values at the top level of `theme` apply in light and in dark mode. Values in `dark` replace them in dark mode only:
 
@@ -129,7 +176,7 @@ theme: {
 
 So a brand accent goes at the top level once, and only the colors that differ in dark mode go in `dark`.
 
-## The map
+## The map [#the-map]
 
 The `Map` component draws a light basemap, and a dark one in dark mode. Set your own [MapLibre style](https://maplibre.org/maplibre-style-spec/) for each mode:
 
@@ -140,7 +187,7 @@ theme: {
 },
 ```
 
-## Set variables in CSS
+## Set variables in CSS [#set-variables-in-css]
 
 You can also set the variables in your stylesheet, on the `.a2ui-surface` element that wraps every surface:
 

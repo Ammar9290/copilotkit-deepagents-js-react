@@ -55,7 +55,7 @@ function AdvancedCell() {
 const PROMPTS = {
   minimal: "build me a simple greeting card",
   advanced:
-    "Build a small calculator. When I press =, call evaluateExpression on the host and show the result, then notifyHost with the answer.",
+    "Build a small card with a button. When I press it, call notifyHost with the message \"hi\".", // CHANGED: doc's sandbox functions are now notifyHost only
 };
 
 export default function Page() {

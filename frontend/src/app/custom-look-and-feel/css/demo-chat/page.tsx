@@ -65,6 +65,7 @@ function IconChat() {
 const TABS = [
   { id: "halcyon", label: "theme.css (HALCYON)", scope: "chat-css-demo-scope" },
   { id: "v2", label: "v2 tokens", scope: "chat-css-v2-tokens loud" },
+  { id: "v2-primary", label: "v2 --primary (.my-chat)", scope: "my-chat" }, // ADDED: tab for the page's `.my-chat [data-copilotkit]` rule
   { id: "v1", label: "v1 class names", scope: "chat-css-v1-classes" },
   { id: "labels", label: "Labels & icons", scope: "" },
 ] as const;

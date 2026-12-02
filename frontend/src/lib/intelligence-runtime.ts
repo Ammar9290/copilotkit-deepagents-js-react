@@ -6,7 +6,6 @@ import {
   InMemoryAgentRunner,
 } from "@copilotkit/runtime/v2";
 import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
-import { MCPAppsMiddleware } from "@ag-ui/mcp-apps-middleware";
 
 import {
   AGENT_ALIASES,
@@ -27,9 +26,9 @@ import {
  * Three doc pages add runtime-level features, each scoped to the agents of its
  * own route so no other route changes behaviour:
  *
- *   MCP Apps            `agent.use(new MCPAppsMiddleware(...))` on one
- *                       `LangGraphAgent` — the page's snippet, verbatim in
- *                       shape. Only `mcp_apps_agent` gets it.
+ *   MCP Apps            `mcpApps: { servers: [...] }` on the runtime — the
+ *                       page's snippet (2026-12-02), verbatim, plus an
+ *                       `agentId` so only `mcp_apps_agent` gets it.
  *   Open Generative UI  `openGenerativeUI: { agents: [...] }`, the page's
  *                       own scoping, listing this repo's two keys.
  *   Dynamic Schema A2UI `a2ui: { injectA2UITool: true }`, scoped with the
@@ -53,36 +52,6 @@ function buildAgents(): Record<AgentKey, LangGraphAgent> {
   const aliases = Object.fromEntries(
     Object.entries(AGENT_ALIASES).map(([key, graphId]) => [key, make(graphId)]),
   ) as Record<keyof typeof AGENT_ALIASES, LangGraphAgent>;
-
-  //#region mcp-apps-middleware
-  aliases.mcp_apps_agent.use(
-    new MCPAppsMiddleware({
-      mcpServers: [
-        {
-          type: "http",
-          url: "https://mcp.excalidraw.com",
-          serverId: "excalidraw",
-        },
-      ],
-    }),
-  );
-  //#endregion
-
-  // Not the page's. Its URL answers `308 → /mcp`, which the MCP client
-  // refuses ("unexpected redirect"): tool discovery fails, the agent gets no
-  // MCP tools, and the only trace is a server log line. Same config with the
-  // path the redirect points to.
-  aliases.mcp_apps_fixed_agent.use(
-    new MCPAppsMiddleware({
-      mcpServers: [
-        {
-          type: "http",
-          url: "https://mcp.excalidraw.com/mcp",
-          serverId: "excalidraw",
-        },
-      ],
-    }),
-  );
 
   return { ...agents, ...aliases };
 }
@@ -108,10 +77,25 @@ export const INTELLIGENCE_CONFIGURED = Boolean(INTELLIGENCE_API_KEY);
 
 //#region runtime-features
 const FEATURES = {
+  // CHANGED: the Dynamic Schema page no longer shows a runtime `a2ui` block
+  // (it says a provider catalog auto-enables A2UI, but prints no catalog code
+  // for Deep Agents). Kept so the page still has A2UI on.
   a2ui: {
     agents: ["a2ui_dynamic_agent"],
     injectA2UITool: true,
   },
+  //#region mcp-apps-runtime
+  mcpApps: {
+    servers: [
+      {
+        type: "http" as const, // CHANGED: `as const` so the literal survives the FEATURES object
+        url: "https://mcp.excalidraw.com/mcp",
+        serverId: "excalidraw",
+        agentId: "mcp_apps_agent", // ADDED: scope to this page's agent only
+      },
+    ],
+  },
+  //#endregion
   openGenerativeUI: {
     agents: ["open_gen_ui_agent", "open_gen_ui_advanced_agent"],
   },

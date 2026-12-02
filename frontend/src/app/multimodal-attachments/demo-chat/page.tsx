@@ -97,8 +97,14 @@ export default function Page() {
                 attachments={{
                   enabled: true,
                   onUpload: async (file) => {
-                    const buffer = await file.arrayBuffer();
-                    const base64 = btoa(String.fromCharCode(...new Uint8Array(buffer)));
+                    const dataUrl = await new Promise<string>((resolve, reject) => {
+                      const reader = new FileReader();
+                      reader.onload = () => resolve(reader.result as string);
+                      reader.onerror = () => reject(reader.error);
+                      reader.readAsDataURL(file);
+                    });
+                    const base64 = dataUrl.split(",")[1];
+                    // ADDED: log line for the panel
                     setLog((l) => [...l, `onUpload: ${file.name} (${file.size} B)`]);
                     return {
                       type: "data",

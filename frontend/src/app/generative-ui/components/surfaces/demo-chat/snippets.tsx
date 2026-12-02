@@ -5,6 +5,7 @@
 
 /* eslint-disable */
 import { GenerativeUISurface } from "@copilotkit/react-core/v2/generative-ui";
+import { shopUI } from "./catalog"; // ADDED: for "Limit the components"
 
 //#region one-target-per-item
 export const recommendations = (
@@ -17,4 +18,9 @@ export const recommendations = (
     description={`The "You might also like" row under ${product.name}. Show related products here. Never include ${product.name} itself.`}
   />
 );
+//#endregion
+
+// ADDED: "Limit the components", verbatim (new on the page).
+//#region limit-components
+export const limitComponents = <GenerativeUISurface id="featured" ui={shopUI} components={["ProductGrid", "ProductCard"]} />;
 //#endregion

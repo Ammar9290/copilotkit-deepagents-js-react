@@ -1,6 +1,6 @@
 "use client";
 
-import { CopilotChat, useFrontendTool } from "@copilotkit/react-core/v2";
+import { CopilotChat, useFrontendTool, useFrontendTools } from "@copilotkit/react-core/v2";
 import { useState } from "react";
 import { z } from "zod";
 
@@ -26,6 +26,27 @@ export default function Page() {
       return `Said hello to ${name}!`;
     },
   });
+  //#endregion
+
+  // ADDED: `reports` and `navigate` are undefined on the page; a fixed list and
+  // a log-only navigate stand in so the "Registering a list of tools" snippet runs.
+  const reports = [
+    { id: "q1", title: "Q1 sales" },
+    { id: "q2", title: "Q2 sales" },
+  ];
+  const navigate = (path: string) => {
+    setLog((prev) => [...prev, `navigate("${path}")`]);
+  };
+
+  //#region use-frontend-tools
+  useFrontendTools(
+    reports.map((report) => ({
+      name: `open_${report.id}`,
+      description: `Open the ${report.title} report`,
+      handler: async () => navigate(`/reports/${report.id}`),
+    })),
+    [navigate],
+  );
   //#endregion
 
   return (

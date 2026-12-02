@@ -3,11 +3,9 @@
  *
  * https://docs.copilotkit.ai/deepagents/generative-ui/tool-based
  *
- * The page prints its backend in **Python only** — `create_deep_agent` with
- * `CopilotKitMiddleware()` and a system prompt naming `render_bar_chart`. There
- * is no TypeScript tab. This file is the TypeScript reading of those two steps:
- * `copilotkitMiddleware` from `@copilotkit/sdk-js/langgraph` in place of
- * `CopilotKitMiddleware()`, and the page's `SYSTEM_PROMPT` verbatim.
+ * The page now has a TypeScript tab: a `yourStateMiddleware` passed with
+ * `copilotkitMiddleware` to `createDeepAgent`. The system prompt is still
+ * printed in Python only; it is used here verbatim.
  *
  * No tool is defined here. `render_bar_chart` is registered in the browser by
  * `useComponent`; the middleware is what forwards it to the model.
@@ -15,7 +13,9 @@
 
 //#region tool-based-agent
 import { createDeepAgent } from "deepagents";
+import { createMiddleware } from "langchain";
 import { copilotkitMiddleware } from "@copilotkit/sdk-js/langgraph";
+import { z } from "zod";
 
 import { MODEL } from "./shared.js";
 
@@ -28,10 +28,21 @@ title and a \`data\` array of \`{label, value}\` items.
 Keep chat responses brief and let the chart do the talking.
 `;
 
+// The page's TypeScript tab `agent.ts` (2026-12-02), verbatim.
+export const yourStateMiddleware = createMiddleware({
+  name: "YourAgentState",
+  stateSchema: z.object({
+    yourAdditionalProperty: z.string().optional(),
+  }),
+});
+
+// Pass both middlewares when constructing the agent:
+// createDeepAgent({ middleware: [yourStateMiddleware, copilotkitMiddleware], ... })
+
 export const agent = createDeepAgent({
   model: MODEL,
   tools: [], // Backend tools go here
-  middleware: [copilotkitMiddleware],
+  middleware: [yourStateMiddleware, copilotkitMiddleware],
   systemPrompt: SYSTEM_PROMPT,
 });
 //#endregion

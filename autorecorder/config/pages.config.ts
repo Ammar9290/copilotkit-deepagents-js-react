@@ -9,7 +9,13 @@
 import { definePages } from '../core/types';
 
 /** Registered but not recorded, with the reason printed on every run. */
-export const SKIP_RECORDING: Record<string, string> = {};
+export const SKIP_RECORDING: Record<string, string> = {
+  "in-app-agent-read": "doc page removed 2026-12-02",
+  "in-app-agent-write": "doc page removed 2026-12-02",
+  "predictive-prebuilt": "doc page removed 2026-12-02",
+  "predictive-manual": "doc page removed 2026-12-02",
+  "predictive-tool": "doc page removed 2026-12-02",
+};
 
 export const PAGES = definePages([
   {"id": "quickstart", "name": "Quickstart", "videoName": "Quickstart", "docPath": "quickstart", "route": "quickstart", "ideFile": "backend/agent.ts", "startLine": 17, "endLine": 42, "prompt": "Hey, are you connected? What is the weather in Karachi right now?", "waitAfterPromptMs": 4000},

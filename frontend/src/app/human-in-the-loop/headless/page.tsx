@@ -37,12 +37,12 @@ export default function Page() {
           ),
         },
         {
-          title: "SLOTS and AppSurface are undefined",
+          title: "useHeadlessInterrupt is no longer printed",
           body: (
             <p>
-              Both panel snippets map a <code>SLOTS</code> constant the page never
-              defines; the raw demo&apos;s left pane, <code>AppSurface</code>, is
-              never shown.
+              The raw panel calls <code>useHeadlessInterrupt</code> &quot;from the
+              snippet&quot;, but the page no longer shows that hook. The harness
+              keeps the version the page printed before.
             </p>
           ),
         },

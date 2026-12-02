@@ -53,18 +53,15 @@ export default function Page() {
       </Panel>
 
       <Panel
-        title="The two hooks, isolated"
-        description="Same code as the demo above, sliced out so each can be read on its own."
+        title="The renderers and the page"
+        description="The page's tool-renderers.tsx and app/page.tsx (2026-12-02)."
       >
         <SourceCodeGroup
           files={[
+            { file: "frontend/src/app/generative-ui/tool-rendering/demo-chat/tool-renderers.tsx" },
             {
               file: "frontend/src/app/generative-ui/tool-rendering/demo-chat/page.tsx",
-              region: "use-render-tool",
-            },
-            {
-              file: "frontend/src/app/generative-ui/tool-rendering/demo-chat/page.tsx",
-              region: "use-default-render-tool",
+              region: "page",
             },
           ]}
         />

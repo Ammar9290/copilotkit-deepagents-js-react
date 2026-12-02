@@ -1,0 +1,272 @@
+{
+ "root": "deepagents",
+ "savedAt": "2026-12-02",
+ "pages": {
+  "/deepagents/webmcp": [
+   "/deepagents/frontend-tools"
+  ],
+  "/deepagents/frontend-tools": [
+   "/deepagents/generative-ui",
+   "/deepagents/human-in-the-loop",
+   "/deepagents/inspector"
+  ],
+  "/deepagents/build-with-agents": [],
+  "/deepagents/multi-agent/subagents": [
+   "/deepagents/shared-state",
+   "/deepagents/shared-state/streaming"
+  ],
+  "/deepagents/telemetry": [],
+  "/deepagents/quickstart": [
+   "/deepagents/inspector",
+   "/deepagents/intelligence/quickstart"
+  ],
+  "/deepagents/prebuilt-components/chat": [
+   "/deepagents/custom-look-and-feel/css",
+   "/deepagents/custom-look-and-feel/headless-ui",
+   "/deepagents/custom-look-and-feel/slots",
+   "/deepagents/headless-threads",
+   "/deepagents/migrate/v2",
+   "/deepagents/prebuilt-components/copilot-threads-drawer",
+   "/deepagents/prebuilt-components/popup",
+   "/deepagents/prebuilt-components/sidebar"
+  ],
+  "/deepagents/community-frameworks": [],
+  "/deepagents/prebuilt-components/sidebar": [
+   "/deepagents/custom-look-and-feel/slots",
+   "/deepagents/migrate/v2",
+   "/deepagents/prebuilt-components/chat",
+   "/deepagents/prebuilt-components/chat-controls",
+   "/deepagents/prebuilt-components/copilot-threads-drawer",
+   "/deepagents/prebuilt-components/popup"
+  ],
+  "/deepagents/prebuilt-components/chat-controls": [
+   "/deepagents/intelligence/capture-interactions"
+  ],
+  "/deepagents/multimodal-attachments": [],
+  "/deepagents/prebuilt-components/popup": [
+   "/deepagents/custom-look-and-feel/slots",
+   "/deepagents/migrate/v2",
+   "/deepagents/prebuilt-components/chat",
+   "/deepagents/prebuilt-components/chat-controls",
+   "/deepagents/prebuilt-components/sidebar"
+  ],
+  "/deepagents/custom-look-and-feel/headless-ui": [
+   "/deepagents/custom-look-and-feel/slots",
+   "/deepagents/programmatic-control"
+  ],
+  "/deepagents/custom-look-and-feel/markdown": [
+   "/deepagents/custom-look-and-feel/slots",
+   "/deepagents/generative-ui/tool-rendering"
+  ],
+  "/deepagents/custom-look-and-feel/slots": [
+   "/deepagents/custom-look-and-feel/markdown",
+   "/deepagents/generative-ui/tool-rendering"
+  ],
+  "/deepagents/voice": [
+   "/deepagents/multimodal-attachments"
+  ],
+  "/deepagents/generative-ui/reasoning": [
+   "/deepagents/custom-look-and-feel/reasoning-messages"
+  ],
+  "/deepagents/custom-look-and-feel/css": [
+   "/deepagents/custom-look-and-feel/headless-ui",
+   "/deepagents/custom-look-and-feel/slots"
+  ],
+  "/deepagents/custom-look-and-feel/reasoning-messages": [],
+  "/deepagents/generative-ui/tool-based": [
+   "/deepagents/custom-look-and-feel/headless-ui",
+   "/deepagents/generative-ui/tool-rendering",
+   "/deepagents/human-in-the-loop"
+  ],
+  "/deepagents/generative-ui/state-rendering": [
+   "/deepagents/shared-state",
+   "/deepagents/shared-state/streaming"
+  ],
+  "/deepagents/generative-ui/tool-rendering": [],
+  "/deepagents/headless-threads": [
+   "/deepagents/intelligence/quickstart",
+   "/deepagents/intelligence/self-hosting",
+   "/deepagents/intelligence/threads-explained",
+   "/deepagents/prebuilt-components/copilot-threads-drawer",
+   "/deepagents/threads-import",
+   "/deepagents/threads-lifecycle"
+  ],
+  "/deepagents/prebuilt-components/copilot-threads-drawer": [
+   "/deepagents/AG-UI-Streams",
+   "/deepagents/headless-threads",
+   "/deepagents/prebuilt-components/chat",
+   "/deepagents/threads-lifecycle"
+  ],
+  "/deepagents/generative-ui/components": [
+   "/deepagents/generative-ui/components/catalogs",
+   "/deepagents/generative-ui/components/from-a2ui",
+   "/deepagents/generative-ui/components/markdown-mode",
+   "/deepagents/generative-ui/components/standard-catalog",
+   "/deepagents/generative-ui/components/state-and-actions",
+   "/deepagents/generative-ui/components/surfaces",
+   "/deepagents/generative-ui/components/theming",
+   "/deepagents/generative-ui/components/transports",
+   "/deepagents/inspector"
+  ],
+  "/deepagents/generative-ui/components/surfaces": [
+   "/deepagents/generative-ui/components",
+   "/deepagents/generative-ui/components/catalogs"
+  ],
+  "/deepagents/generative-ui/components/catalogs": [
+   "/deepagents/generative-ui/components",
+   "/deepagents/generative-ui/components/standard-catalog",
+   "/deepagents/generative-ui/components/state-and-actions"
+  ],
+  "/deepagents/generative-ui/components/state-and-actions": [
+   "/deepagents/generative-ui/components/catalogs"
+  ],
+  "/deepagents/generative-ui/components/theming": [],
+  "/deepagents/generative-ui/components/standard-catalog": [
+   "/deepagents/generative-ui/components/catalogs",
+   "/deepagents/generative-ui/components/standard-catalog/audio-player",
+   "/deepagents/generative-ui/components/standard-catalog/badge",
+   "/deepagents/generative-ui/components/standard-catalog/blockquote",
+   "/deepagents/generative-ui/components/standard-catalog/bold",
+   "/deepagents/generative-ui/components/standard-catalog/box",
+   "/deepagents/generative-ui/components/standard-catalog/button",
+   "/deepagents/generative-ui/components/standard-catalog/caption",
+   "/deepagents/generative-ui/components/standard-catalog/card",
+   "/deepagents/generative-ui/components/standard-catalog/carousel",
+   "/deepagents/generative-ui/components/standard-catalog/chart",
+   "/deepagents/generative-ui/components/standard-catalog/check-box",
+   "/deepagents/generative-ui/components/standard-catalog/choice-picker",
+   "/deepagents/generative-ui/components/standard-catalog/citation",
+   "/deepagents/generative-ui/components/standard-catalog/code",
+   "/deepagents/generative-ui/components/standard-catalog/column",
+   "/deepagents/generative-ui/components/standard-catalog/date-time-input",
+   "/deepagents/generative-ui/components/standard-catalog/divider",
+   "/deepagents/generative-ui/components/standard-catalog/entity-card",
+   "/deepagents/generative-ui/components/standard-catalog/favicon",
+   "/deepagents/generative-ui/components/standard-catalog/flashcard-flip",
+   "/deepagents/generative-ui/components/standard-catalog/flow",
+   "/deepagents/generative-ui/components/standard-catalog/follow-up",
+   "/deepagents/generative-ui/components/standard-catalog/form",
+   "/deepagents/generative-ui/components/standard-catalog/grid",
+   "/deepagents/generative-ui/components/standard-catalog/html-view",
+   "/deepagents/generative-ui/components/standard-catalog/icon",
+   "/deepagents/generative-ui/components/standard-catalog/image",
+   "/deepagents/generative-ui/components/standard-catalog/image-grid",
+   "/deepagents/generative-ui/components/standard-catalog/italic",
+   "/deepagents/generative-ui/components/standard-catalog/label",
+   "/deepagents/generative-ui/components/standard-catalog/link",
+   "/deepagents/generative-ui/components/standard-catalog/link-card",
+   "/deepagents/generative-ui/components/standard-catalog/list",
+   "/deepagents/generative-ui/components/standard-catalog/map",
+   "/deepagents/generative-ui/components/standard-catalog/markdown",
+   "/deepagents/generative-ui/components/standard-catalog/math",
+   "/deepagents/generative-ui/components/standard-catalog/modal",
+   "/deepagents/generative-ui/components/standard-catalog/popover",
+   "/deepagents/generative-ui/components/standard-catalog/pressable",
+   "/deepagents/generative-ui/components/standard-catalog/pulse-indicator",
+   "/deepagents/generative-ui/components/standard-catalog/radio",
+   "/deepagents/generative-ui/components/standard-catalog/radio-group",
+   "/deepagents/generative-ui/components/standard-catalog/row",
+   "/deepagents/generative-ui/components/standard-catalog/segmented-control",
+   "/deepagents/generative-ui/components/standard-catalog/select",
+   "/deepagents/generative-ui/components/standard-catalog/shimmer-text",
+   "/deepagents/generative-ui/components/standard-catalog/slider",
+   "/deepagents/generative-ui/components/standard-catalog/spacer",
+   "/deepagents/generative-ui/components/standard-catalog/strikethrough",
+   "/deepagents/generative-ui/components/standard-catalog/svg",
+   "/deepagents/generative-ui/components/standard-catalog/table",
+   "/deepagents/generative-ui/components/standard-catalog/tabs",
+   "/deepagents/generative-ui/components/standard-catalog/text",
+   "/deepagents/generative-ui/components/standard-catalog/text-area",
+   "/deepagents/generative-ui/components/standard-catalog/text-field",
+   "/deepagents/generative-ui/components/standard-catalog/title",
+   "/deepagents/generative-ui/components/standard-catalog/tooltip",
+   "/deepagents/generative-ui/components/standard-catalog/underline",
+   "/deepagents/generative-ui/components/standard-catalog/video",
+   "/deepagents/generative-ui/components/theming"
+  ],
+  "/deepagents/generative-ui/components/transports": [
+   "/deepagents/generative-ui/components/markdown-mode",
+   "/deepagents/generative-ui/components/standard-catalog"
+  ],
+  "/deepagents/generative-ui/components/markdown-mode": [
+   "/deepagents/generative-ui/components/state-and-actions",
+   "/deepagents/generative-ui/components/surfaces",
+   "/deepagents/generative-ui/components/transports"
+  ],
+  "/deepagents/generative-ui/components/from-a2ui": [
+   "/deepagents/generative-ui/components/catalogs",
+   "/deepagents/generative-ui/components/markdown-mode",
+   "/deepagents/generative-ui/components/standard-catalog",
+   "/deepagents/generative-ui/components/state-and-actions",
+   "/deepagents/generative-ui/components/surfaces"
+  ],
+  "/deepagents/generative-ui/a2ui": [
+   "/deepagents/generative-ui/a2ui/dynamic-schema",
+   "/deepagents/generative-ui/a2ui/fixed-schema",
+   "/deepagents/generative-ui/a2ui/styling",
+   "/deepagents/generative-ui/components"
+  ],
+  "/deepagents/generative-ui/json-render": [
+   "/deepagents/generative-ui/hashbrown"
+  ],
+  "/deepagents/generative-ui/hashbrown": [
+   "/deepagents/generative-ui/json-render"
+  ],
+  "/deepagents/generative-ui/a2ui/dynamic-schema": [
+   "/deepagents/generative-ui/a2ui/fixed-schema"
+  ],
+  "/deepagents/generative-ui/a2ui/fixed-schema": [
+   "/deepagents/generative-ui/a2ui/advanced",
+   "/deepagents/generative-ui/a2ui/dynamic-schema"
+  ],
+  "/deepagents/generative-ui/open-generative-ui": [
+   "/deepagents/frontend-tools"
+  ],
+  "/deepagents/generative-ui/mcp-apps": [
+   "/deepagents/intelligence/quickstart"
+  ],
+  "/deepagents/human-in-the-loop": [
+   "/deepagents/human-in-the-loop/headless",
+   "/deepagents/human-in-the-loop/useInterrupt",
+   "/deepagents/inspector"
+  ],
+  "/deepagents/human-in-the-loop/useInterrupt": [
+   "/deepagents/human-in-the-loop",
+   "/deepagents/human-in-the-loop/headless"
+  ],
+  "/deepagents/human-in-the-loop/headless": [
+   "/deepagents/human-in-the-loop",
+   "/deepagents/human-in-the-loop/useInterrupt"
+  ],
+  "/deepagents/human-in-the-loop/governed-actions": [
+   "/deepagents/frontend-tools",
+   "/deepagents/human-in-the-loop",
+   "/deepagents/human-in-the-loop/useInterrupt"
+  ],
+  "/deepagents/shared-state": [
+   "/deepagents/inspector",
+   "/deepagents/programmatic-control",
+   "/deepagents/shared-state/agent-readonly",
+   "/deepagents/shared-state/rendering-in-app",
+   "/deepagents/shared-state/streaming"
+  ],
+  "/deepagents/shared-state/rendering-in-app": [
+   "/deepagents/shared-state",
+   "/deepagents/shared-state/agent-readonly",
+   "/deepagents/shared-state/streaming"
+  ],
+  "/deepagents/shared-state/agent-readonly": [
+   "/deepagents/inspector",
+   "/deepagents/shared-state",
+   "/deepagents/shared-state/streaming"
+  ],
+  "/deepagents/human-in-the-loop/index": [
+   "/deepagents/human-in-the-loop/headless",
+   "/deepagents/human-in-the-loop/useInterrupt",
+   "/deepagents/inspector"
+  ],
+  "/deepagents/shared-state/streaming": [
+   "/deepagents/shared-state"
+  ]
+ }
+}

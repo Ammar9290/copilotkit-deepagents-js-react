@@ -46,3 +46,9 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/sdk-js` 1
 ## Build-only
 
 - Components and surfaces route: `chat()` from `@tanstack/ai` 1.0.1 requires `threadId`; the page's call is kept verbatim behind `@ts-expect-error` (source harness).
+
+## Doc drift 2026-12-02
+
+- Retired (doc page 404): Reading agent state (`shared-state/in-app-agent-read`), Writing agent state (`shared-state/in-app-agent-write`, closes #6), Predictive state updates (`shared-state/predictive-state-updates`, 3 recorder ids). Removed from recording, `retired` in assignment.json; harness code kept.
+- Banner "Not available for Langchain DeepAgents yet" pages now print little or no Deep Agents code (headless-ui, voice, chat/sidebar/popup, multi-agent/subagents, css/slots/reasoning-messages demo extracts): existing harness code kept pending a probe.
+- Quickstart backend install now says `zod@3`; the backend uses zod 4 (not changed, needs decision).

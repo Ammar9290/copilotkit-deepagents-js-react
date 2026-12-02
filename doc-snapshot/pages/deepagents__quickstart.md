@@ -2,32 +2,32 @@
 
 > Get started with Deep Agents and CopilotKit in minutes.
 
-## Start with your coding agent
+## Start with your coding agent [#start-with-your-coding-agent]
 
 Use this prompt to connect your Deep Agents agent to CopilotKit and verify a working conversation. Your coding agent will follow this guide in your project, or you can work through the manual steps below.
 
-Ask your coding agent to follow the setup steps on this page for your selected framework and frontend.
+<PageAgentPrompt />
 
-## Prerequisites
+## Prerequisites [#prerequisites]
 
 Before you begin, you'll need the following:
 
 - An OpenAI API key
 - Node.js 20+
 - Your favorite package manager
-- A LangGraph Platform API key - only required if deploying to the Deep Agent platform
+- A LangSmith API key, only if you deploy the agent to LangGraph Platform
 
-## Getting started
+## Getting started [#getting-started]
 
 <Steps>
     <Step>
-        ### Set up CopilotKit Intelligence
+        ### Set up CopilotKit Intelligence [#set-up-copilotkit-intelligence]
 
         <SignupLink surface="docs_deepagents_quickstart_step1">Sign in to cloud-hosted Intelligence</SignupLink>. Cloud-hosted setup uses a server-side project API key and does not issue `COPILOTKIT_LICENSE_TOKEN`. You will connect the app after you create it below.
     </Step>
 
     <Step>
-        ### Initialize your agent project
+        ### Initialize your agent project [#initialize-your-agent-project]
 
         <Tabs groupId="agent_language" items={['Python', 'TypeScript']} persist>
             <Tab value="Python">
@@ -50,7 +50,7 @@ Before you begin, you'll need the following:
         </Tabs>
     </Step>
     <Step>
-        ### Add necessary dependencies
+        ### Add necessary dependencies [#add-necessary-dependencies]
 
         <Tabs groupId="agent_language" items={['Python', 'TypeScript']} persist>
             <Tab value="Python">
@@ -61,16 +61,16 @@ Before you begin, you'll need the following:
                 ```
             </Tab>
             <Tab value="TypeScript">
-                Add the `deepagents`, `@langchain/langgraph`, `@copilotkit/sdk-js`, and `@langchain/openai` packages:
+                Add the `deepagents`, `@langchain/langgraph`, `@copilotkit/sdk-js`, `@langchain/openai`, `langchain`, and `zod` packages. `@copilotkit/sdk-js` needs Zod 3:
 
                 ```bash
-                npm install deepagents @langchain/langgraph @copilotkit/sdk-js @langchain/openai
+                npm install deepagents @langchain/langgraph @copilotkit/sdk-js @langchain/openai langchain zod@3
                 ```
             </Tab>
         </Tabs>
     </Step>
     <Step>
-        ### Create your Deep Agent
+        ### Create your Deep Agent [#create-your-deep-agent]
 
         <Tabs groupId="agent_setup" items={['Python', 'TypeScript', 'FastAPI']}>
             <Tab value="Python">
@@ -92,7 +92,7 @@ Before you begin, you'll need the following:
                 )
                 ```
 
-                Then to test and deploy with Deep Agent, create a `langgraph.json`:
+                To run the agent with the LangGraph CLI, create a `langgraph.json`:
 
                 ```sh
                 touch langgraph.json
@@ -137,7 +137,7 @@ Before you begin, you'll need the following:
                 });
                 ```
 
-                Then to test and deploy with Deep Agent, create a `langgraph.json`:
+                To run the agent with the LangGraph CLI, create a `langgraph.json`:
 
                 ```sh
                 touch langgraph.json
@@ -220,7 +220,7 @@ Before you begin, you'll need the following:
         </Callout>
     </Step>
     <Step>
-        ### Configure your environment
+        ### Configure your environment [#configure-your-environment]
 
         Create a `.env` file in your agent directory and add your OpenAI API key:
 
@@ -233,7 +233,7 @@ Before you begin, you'll need the following:
         </Callout>
     </Step>
     <Step>
-        ### Create your frontend
+        ### Create your frontend [#create-your-frontend]
 
         CopilotKit works with any React-based frontend. We'll use Next.js for this example.
 
@@ -243,7 +243,7 @@ Before you begin, you'll need the following:
         ```
     </Step>
     <Step>
-        ### Install CopilotKit packages
+        ### Install CopilotKit packages [#install-copilotkit-packages]
 
         ```npm
         npm install @copilotkit/react-core @copilotkit/runtime @ag-ui/client@1.0.2
@@ -253,7 +253,7 @@ Before you begin, you'll need the following:
         Version `1.0.2` matches the one `@copilotkit/runtime` uses.
     </Step>
     <Step>
-        ### Setup Copilot Runtime
+        ### Setup Copilot Runtime [#setup-copilot-runtime]
 
         Create an API route to connect CopilotKit to your Deep Agent:
 
@@ -367,7 +367,7 @@ Before you begin, you'll need the following:
         </Callout>
     </Step>
     <Step>
-        ### Configure CopilotKit Provider
+        ### Configure CopilotKit Provider [#configure-copilotkit-provider]
 
         Wrap your application with the CopilotKit provider:
 
@@ -385,8 +385,7 @@ Before you begin, you'll need the following:
         }
         ```
 
-        `app/layout.tsx` is a server component and cannot import the provider
-        directly, so it renders your client file instead:
+        Render the provider from `app/layout.tsx`:
 
         ```tsx title="app/layout.tsx"
         import { Providers } from "./providers";
@@ -416,7 +415,7 @@ Before you begin, you'll need the following:
         </Callout>
     </Step>
     <Step>
-        ### Add the chat interface
+        ### Add the chat interface [#add-the-chat-interface]
 
         Add the CopilotSidebar component to your page:
 
@@ -450,16 +449,18 @@ Before you begin, you'll need the following:
         ```
     </Step>
     <Step>
-        ### Start your agent
+        ### Start your agent [#start-your-agent]
 
         <Tabs groupId="deployment_method" items={['Deep Agent', 'FastAPI']}>
             <Tab value="Deep Agent">
                 ```bash
+                cd ..
                 npx @langchain/langgraph-cli dev --port 8123 --no-browser
                 ```
             </Tab>
             <Tab value="FastAPI">
                 ```bash
+                cd ..
                 uv run main.py
                 ```
             </Tab>
@@ -469,11 +470,11 @@ Before you begin, you'll need the following:
 
         <Callout type="info">
             If port 8123 is already in use, change the `--port` flag (or the `port=` argument
-            in the FastAPI `main.py`) and update `LANGGRAPH_DEPLOYMENT_URL` in Step 7 to match.
+            in the FastAPI `main.py`) and update `LANGGRAPH_DEPLOYMENT_URL` in the **Setup Copilot Runtime** step to match.
         </Callout>
     </Step>
     <Step>
-        ### Start your UI
+        ### Start your UI [#start-your-ui]
 
         In a separate terminal, navigate to your frontend directory and start the development server:
 
@@ -499,18 +500,19 @@ Before you begin, you'll need the following:
                 ```
             </Tab>
         </Tabs>
+
+        Open `http://localhost:3000` and ask the agent: `What is the weather in Paris?` The sidebar shows a **Called get_weather** entry, and the agent replies that the weather in Paris is sunny.
     </Step>
     <Step>
-        ### Open Inspector and confirm setup
+        ### Open Inspector and confirm setup [#open-inspector-and-confirm-setup]
 
-On localhost, click the Inspector button in the corner of the app.
+        On localhost, click the Inspector button in the corner of the app.
 
-1. Open **Agents**, then **Agent**. Your agent is listed.
-2. Send a chat message. Open **Agents**, then **AG-UI Events**. Events are moving.
-3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with Enable Intelligence (Intelligence is off).
+        1. Open **Inspect**, then **Agent**. Your agent is listed.
+        2. Send a chat message. Open **Inspect**, then **AG-UI Events**. Events are moving.
+        3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with **Copy setup prompt** (Intelligence is off).
 
-More detail: [Inspector](/deepagents/inspector).
-
+        More detail: [Inspector](/deepagents/inspector).
     </Step>
 
 </Steps>

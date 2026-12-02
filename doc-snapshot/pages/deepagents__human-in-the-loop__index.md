@@ -2,20 +2,16 @@
 
 > Allow your agent and users to collaborate on complex tasks.
 
-
-
-<!-- interactive demo: hitl-in-chat -->
-
+> **Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `hitl-in-chat` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/human-in-the-loop/index), [LangGraph (Python)](/langgraph-python/human-in-the-loop/index), [LangGraph (TypeScript)](/langgraph-typescript/human-in-the-loop/index).
 
 <Callout type="info" title="See this in Inspector">
-  Open Inspector on localhost. Go to **Agents**, then **Frontend Tools**.
+  Open Inspector on localhost. Go to **Inspect**, then **Frontend Tools**.
   Your tool and its schema are listed.
 
   More detail: [Inspector](/deepagents/inspector).
 </Callout>
 
-
-## What is this?
+## What is this? [#what-is-this]
 
 Human-in-the-loop (HITL) lets an agent pause mid-run to collect input,
 confirmation, or a choice from the user, then resume with that answer
@@ -33,18 +29,16 @@ the steering wheel.
   muted
 />
 
-## When should I use this?
+## When should I use this? [#when-should-i-use-this]
 
 Use HITL when you need:
 
-- **Quality control** — a human gate at high-stakes decision points
-- **Edge cases** — graceful fallbacks when the agent's confidence is low
-- **Expert input** — lean on the user for domain knowledge the model lacks
-- **Reliability** — a more robust loop for real-world, production traffic
+- **Quality control**: a human gate at high-stakes decision points.
+- **Missing input**: the agent needs a value only the user knows, such as a meeting time.
+- **Risky actions**: the agent must get a yes before it sends, pays, or deletes.
+- **Expert input**: the user supplies domain knowledge the model lacks.
 
-## Two patterns for HITL in CopilotKit
-
-<!-- setup skipped: human-in-the-loop-setup is not bundled for deepagents -->
+## Two patterns for HITL in CopilotKit [#two-patterns-for-hitl-in-copilotkit]
 
 CopilotKit ships two complementary ways to pause an agent turn and ask
 the human something. They look similar from the outside (the chat
@@ -54,141 +48,215 @@ but they're wired differently on the backend, and each has its own niche.
 | Pattern | Who decides to pause? | Backend surface |
 | --- | --- | --- |
 | `useHumanInTheLoop` | The **LLM**, by calling a registered client-side tool | A frontend-only tool description (Zod schema + `render`) |
-| `useInterrupt` | The **graph**, by calling `interrupt(...)` during a node | A server-side `interrupt()` call in your LangGraph agent |
+| `useInterrupt` | Your **agent code**, at a step that must stop for a person | An interrupt your agent emits, for example LangGraph `interrupt()` or Mastra `suspend()` |
 
 **Pick `useHumanInTheLoop`** when the pause is an _agent-initiated_
-decision — the model chose to ask the user — and you want the picker UI
+decision (the model chose to ask the user) and you want the picker UI
 inlined into the normal tool-call flow.
 
-**Pick `useInterrupt`** when the pause is a _graph-enforced_ checkpoint —
-the code path deterministically requires a human answer — and you want
-`langgraph.interrupt()` as the server-side contract.
+**Pick `useInterrupt`** when the pause is a checkpoint in your agent code:
+the code path always requires a human answer, and the server-side contract is
+an interrupt. On the Built-in Agent, interrupts are temporarily unavailable, so
+use `useHumanInTheLoop` there.
 
-## Pattern 1 — `useHumanInTheLoop` (tool-based)
+Deep Agents compile to LangGraph graphs, so they support both patterns.
+`CopilotKitMiddleware` forwards a `useHumanInTheLoop` tool to the model, the
+same way it forwards any frontend tool. For `useInterrupt`, call LangGraph's
+native `interrupt()` from a middleware hook. Deep Agents has no live demo on
+these pages yet, so the steps below carry the code.
 
-The agent registers a HITL tool on the client with `useHumanInTheLoop`.
+<Steps>
+  <Step>
+    ### Call `interrupt` from a middleware hook
+
+    A Deep Agent has no custom nodes, so put the pause in a middleware hook.
+    This hook runs before the model call and asks the user to name the agent
+    the first time. The middleware also declares the `agent_name` state field
+    that stores the answer.
+
+    <Tabs groupId="agent_language" items={['Python', 'TypeScript']} persist>
+      <Tab value="Python">
+        ```python title="agent.py"
+        from typing import Any, NotRequired
+
+        from copilotkit import CopilotKitMiddleware, CopilotKitState
+        from deepagents import create_deep_agent
+        from langchain_openai import ChatOpenAI
+        from langchain.agents.middleware import AgentMiddleware
+        from langgraph.runtime import Runtime
+        from langgraph.types import interrupt
+
+        class AgentState(CopilotKitState):
+            agent_name: NotRequired[str]
+
+        class AgentNameMiddleware(AgentMiddleware[AgentState, Any]):
+            state_schema = AgentState
+
+            def before_model(self, state: AgentState, runtime: Runtime[Any]) -> dict[str, Any] | None:
+                if not state.get("agent_name"):
+                    # Interrupt and wait for the user to respond with a name
+                    name = interrupt("Before we start, what would you like to call me?")
+                    return {"agent_name": name}
+                return None
+
+        agent = create_deep_agent(
+            model=ChatOpenAI(model="gpt-6-luna", reasoning_effort="none"),
+            middleware=[
+                AgentNameMiddleware(),
+                CopilotKitMiddleware(expose_state=["agent_name"]),
+            ],
+            system_prompt=(
+                "You are a helpful assistant. After the user chooses a name, "
+                "Current agent state contains agent_name. Use that value as your own name."
+            ),
+        )
+        ```
+      </Tab>
+      <Tab value="TypeScript">
+        ```ts title="agent.ts"
+        import {
+          createCopilotkitMiddleware,
+          zodState,
+        } from "@copilotkit/sdk-js/langgraph";
+        import { createMiddleware } from "langchain";
+        import { createDeepAgent } from "deepagents";
+        import { interrupt } from "@langchain/langgraph";
+        import { z } from "zod";
+
+        const agentNameMiddleware = createMiddleware({
+          name: "AgentState",
+          stateSchema: z.object({
+            // zodState keeps this custom field in AG-UI state snapshots.
+            agentName: zodState(z.string().optional()),
+          }),
+          beforeModel: (state) => {
+            if (!state.agentName) {
+              // Interrupt and wait for the user to respond with a name
+              const name: string = interrupt("Before we start, what would you like to call me?");
+              return { agentName: name };
+            }
+          },
+        });
+
+        const stateAwareCopilotKitMiddleware = createCopilotkitMiddleware({
+          exposeState: ["agentName"],
+        });
+
+        export const agent = createDeepAgent({
+          model: "openai:gpt-6-luna",
+          middleware: [
+            agentNameMiddleware,
+            stateAwareCopilotKitMiddleware,
+          ],
+          systemPrompt:
+            "You are a helpful assistant. After the user chooses a name, " +
+            "Current agent state contains agentName. Use that value as your own name.",
+        });
+        ```
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step>
+    ### Make the agent aware of the answer
+
+    Resuming an interrupt and telling the model about the answer are separate
+    steps. By default the model is not aware of the interaction: the run
+    resumes, and the model never sees what the user chose.
+
+    The custom middleware saves the answer in thread state. In TypeScript,
+    `zodState` also keeps the custom field in the graph's output, so AG-UI can
+    send it to the frontend. The CopilotKit middleware then adds only the
+    allowlisted field (`expose_state` / `exposeState`) to each model request,
+    and the system prompt says what that field means. State exposure is off by
+    default, so without the allowlist the model never sees the name. Keep the
+    allowlist narrow, and do not expose unrelated application state.
+
+  </Step>
+  <Step>
+    ### Handle the interrupt in your frontend
+
+    Give `useInterrupt` a component to render, and call `resolve` with the
+    user's answer. Whatever you pass to `resolve` becomes the return value of
+    `interrupt()`.
+
+    ```tsx title="app/page.tsx"
+    import { useInterrupt } from "@copilotkit/react-core/v2";
+    // ...
+
+    const YourMainContent = () => {
+      // ...
+      // styles omitted for brevity
+      useInterrupt({
+        render: ({ event, resolve }) => (
+          <div>
+            <p>{event.value}</p>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              resolve((e.target as HTMLFormElement).response.value);
+            }}>
+              <input type="text" name="response" placeholder="Enter your response" />
+              <button type="submit">Submit</button>
+            </form>
+          </div>
+        )
+      });
+      // ...
+
+      return <div>{/* ... */}</div>
+    }
+    ```
+
+    The AG-UI LangGraph adapter sends an object interrupt value as a JSON
+    string, so parse `event.value` before you read fields from it.
+
+    When your app already selects an agent in its `CopilotKit` provider,
+    `useInterrupt` uses that agent. Pass `agentId` only when this component
+    must target a different agent in a multi-agent app.
+
+  </Step>
+</Steps>
+
+## Pattern 1: `useHumanInTheLoop` (tool-based) [#pattern-1-usehumanintheloop-tool-based]
+
+Register a HITL tool in your React app with `useHumanInTheLoop`.
 When the LLM calls that tool, CopilotKit routes the call through your
 `render` function, which shows a custom component and calls `respond`
 with the user's answer. The agent sees the answer as the tool result and
 continues from there.
 
-```typescript
-// src/app/demos/hitl-in-chat/page.tsx
-import React from "react";
-import {
-  CopilotKit,
-  CopilotChat,
-  useHumanInTheLoop,
-  useConfigureSuggestions,
-} from "@copilotkit/react-core/v2";
-import { z } from "zod";
-import { TimePickerCard, TimeSlot } from "./time-picker-card";
+The sample imports `TimePickerCard` from its own file. The card renders the
+slots and calls `onSubmit` with the user's choice. These are its props:
 
-const DEFAULT_SLOTS: TimeSlot[] = [
-  { label: "Tomorrow 10:00 AM", iso: "2026-04-19T10:00:00-07:00" },
-  { label: "Tomorrow 2:00 PM", iso: "2026-04-19T14:00:00-07:00" },
-  { label: "Monday 9:00 AM", iso: "2026-04-21T09:00:00-07:00" },
-  { label: "Monday 3:30 PM", iso: "2026-04-21T15:30:00-07:00" },
-];
+Each slot button calls `onSubmit({ chosen_time: s.iso, chosen_label: s.label })`.
+The "None of these work" button calls `onSubmit({ cancelled: true })`. The full
+file is in the Code view of the demo at the top of this page.
 
-export default function HitlInChatDemo() {
-  return (
-    <CopilotKit runtimeUrl="/api/copilotkit" agent="hitl-in-chat">
-      <div className="flex justify-center items-center h-screen w-full">
-        <div className="h-full w-full max-w-4xl">
-          <Chat />
-        </div>
-      </div>
-    </CopilotKit>
-  );
-}
-
-function Chat() {
-  useConfigureSuggestions({
-    suggestions: [
-      {
-        title: "Book a call with sales",
-        message:
-          "Please book an intro call with the sales team to discuss pricing.",
-      },
-      {
-        title: "Schedule a 1:1 with Alice",
-        message: "Schedule a 1:1 with Alice next week to review Q2 goals.",
-      },
-    ],
-    available: "always",
-  });
-
-  useHumanInTheLoop({
-    agentId: "hitl-in-chat",
-    name: "book_call",
-    description:
-      "Ask the user to pick a time slot for a call. The picker UI presents fixed candidate slots; the user's choice is returned to the agent.",
-    parameters: z.object({
-      topic: z
-        .string()
-        .describe("What the call is about (e.g. 'Intro with sales')"),
-      attendee: z
-        .string()
-        .describe("Who the call is with (e.g. 'Alice from Sales')"),
-    }),
-    render: ({ args, status, respond }: any) => (
-      <TimePickerCard
-        topic={args?.topic ?? "a call"}
-        attendee={args?.attendee}
-        slots={DEFAULT_SLOTS}
-        status={status}
-        onSubmit={(result) => respond?.(result)}
-      />
-    ),
-  });
-```
-
-The picker UI is fed a static list of candidate slots — this is just
+The picker UI is fed a static list of candidate slots. This is just
 data the demo page owns, so you can swap in real availability, a
 calendar API, or anything else:
 
-```typescript
-// src/app/demos/hitl-in-chat/page.tsx
-import React from "react";
-import {
-  CopilotKit,
-  CopilotChat,
-  useHumanInTheLoop,
-  useConfigureSuggestions,
-} from "@copilotkit/react-core/v2";
-import { z } from "zod";
-import { TimePickerCard, TimeSlot } from "./time-picker-card";
+## Pattern 2: `useInterrupt` (agent-paused) [#pattern-2-useinterrupt-agent-paused]
 
-const DEFAULT_SLOTS: TimeSlot[] = [
-  { label: "Tomorrow 10:00 AM", iso: "2026-04-19T10:00:00-07:00" },
-  { label: "Tomorrow 2:00 PM", iso: "2026-04-19T14:00:00-07:00" },
-  { label: "Monday 9:00 AM", iso: "2026-04-21T09:00:00-07:00" },
-  { label: "Monday 3:30 PM", iso: "2026-04-21T15:30:00-07:00" },
-];
-```
+With an interrupt, your agent code enforces the pause, for example with
+LangGraph's `interrupt()`:
 
-## Pattern 2 — `useInterrupt` (graph-paused)
+1. A node calls `interrupt({...})`, and the run stops.
+2. The client receives the payload and renders your UI.
+3. The user answers, and the run resumes with the answer.
 
-With LangGraph's `interrupt()` the pause is enforced by the graph
-itself: a node calls `interrupt({...})`, the run suspends, the client
-receives the payload, renders a UI, and resumes the run with the user's
-answer. CopilotKit's `useInterrupt` hook is the render contract.
+CopilotKit's `useInterrupt` hook is the render contract.
 
 See the [`useInterrupt` deep dive](/deepagents/human-in-the-loop/useInterrupt) for
 the full walkthrough, including the backend tool and render-prop wiring.
 
+## Going headless [#going-headless]
 
-<!-- interactive demo: gen-ui-interrupt -->
-
-
-## Going headless
-
-Both patterns above ship with a `render` prop — CopilotKit handles the
+Both patterns above ship with a `render` prop. CopilotKit handles the
 "when to show the picker" logic for you. If you want to drive
 interrupt resolution from a custom UI that lives anywhere in the tree
 (not necessarily inside a chat), see the
-[headless interrupts guide](/deepagents/human-in-the-loop/headless) — it shows
+[headless interrupts guide](/deepagents/human-in-the-loop/headless). It shows
 how to compose `useAgent`, `agent.subscribe`, and `copilotkit.runAgent`
 to build your own `useInterrupt` equivalent.
 

@@ -23,6 +23,7 @@
         "state_io_graph": "./src/stateInputsOutputs.ts:graph",
         "hitl_agent": "./src/hitl.ts:hitlAgent",
         "interrupt_agent": "./src/hitl.ts:interruptAgent",
+        "hitl_name_agent": "./src/hitlAgentName.ts:agent",
         "subagents_agent": "./src/subagents.ts:agent"
     },
     "env": ".env"
