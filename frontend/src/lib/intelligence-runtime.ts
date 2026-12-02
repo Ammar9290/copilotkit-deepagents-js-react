@@ -6,6 +6,7 @@ import {
   InMemoryAgentRunner,
 } from "@copilotkit/runtime/v2";
 import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
+import { A2UIMiddleware } from "@ag-ui/a2ui-middleware";
 
 import {
   AGENT_ALIASES,
@@ -52,6 +53,13 @@ function buildAgents(): Record<AgentKey, LangGraphAgent> {
   const aliases = Object.fromEntries(
     Object.entries(AGENT_ALIASES).map(([key, graphId]) => [key, make(graphId)]),
   ) as Record<keyof typeof AGENT_ALIASES, LangGraphAgent>;
+
+  // ADDED: Dynamic Schema A2UI's "typescript" block (2026-12-02), verbatim
+  // below; the page's `agent` is never defined, so it is the dynamic-schema graph.
+  const agent = agents.a2ui_dynamic_agent; // CHANGED: the page's undefined `agent`
+  //#region a2ui-dynamic-middleware
+  agent.use(new A2UIMiddleware({ injectA2UITool: false }));
+  //#endregion
 
   return { ...agents, ...aliases };
 }

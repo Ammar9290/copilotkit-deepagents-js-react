@@ -828,3 +828,36 @@ export const runVoiceMicAction: PageActionHandler = async (page, _config, _root,
   if (!reply) ctx.fail(`No reply to the transcribed prompt "${text}".`);
   await glideTo(page, page.locator(assistant).last(), 2500);
 };
+
+// HITL Overview / useInterrupt (2026-12-02 doc): the agent's beforeModel hook interrupts with
+// "Before we start, what would you like to call me?"; the doc's YourMainContent form answers it.
+export const runAgentNameInterruptAction: PageActionHandler = async (page, config, _root, ctx) => {
+  await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
+  const field = page.locator('input[name="response"]').first();
+  const shown = await field.waitFor({ state: 'visible', timeout: 120000 }).then(() => true).catch(() => false);
+  void checkpoint('interrupt', 'interrupt form shown', () => probeText(page.getByText('what would you like to call me', { exact: false })));
+  if (!shown) {
+    ctx.fail('The interrupt form (input name="response") never appeared.');
+    return;
+  }
+  await sleep(1500);
+  await glideClick(page, field);
+  await page.keyboard.type('Nova', { delay: 90 });
+  await sleep(600);
+  const { getAssistantMessageCount } = await import('../core/actions');
+  const before = await getAssistantMessageCount(page);
+  mark('click', 'Submit');
+  await glideClick(page, page.getByRole('button', { name: 'Submit' }).first());
+  const ok = await waitForAgentResponseCompletion(page, 3000, before).then(() => true).catch(() => false);
+  void checkpoint('reply', 'agent replied after the interrupt was resolved', lastReply(page));
+  if (!ok) ctx.fail('No reply after submitting the interrupt answer.');
+};
+
+// State Rendering (2026-12-02 doc): the page's YourMainContent toggles `language` in agent state;
+// the agent then answers in that language.
+export const runStateRenderingAction: PageActionHandler = scripted([
+  { waitText: 'Language: english', timeoutMs: 30000 },
+  { click: 'Toggle Language', holdMs: 1500 },
+  { waitText: 'Language: spanish', timeoutMs: 15000 },
+  { prompt: 'Hello! In two sentences, what can you help me with?' },
+]);

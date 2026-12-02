@@ -1,6 +1,12 @@
 "use client";
 
-import { CopilotPopup, useConfigureSuggestions } from "@copilotkit/react-core/v2";
+// #region basic-setup-imports (the page's only code block, 2026-12-02)
+import { CopilotKit, CopilotPopup } from "@copilotkit/react-core/v2";
+import "@copilotkit/react-core/v2/styles.css";
+// #endregion
+import { useConfigureSuggestions } from "@copilotkit/react-core/v2"; // ADDED: page's demo hook stand-in
+// CHANGED: `CopilotKit` is the app-wide provider in components/providers.tsx; kept imported as printed.
+void CopilotKit;
 
 import { DemoFrame } from "@/components/demo-frame";
 

@@ -21,7 +21,6 @@
         "predictive_state_streaming_agent": "./src/stateStreaming.ts:agent",
         "rendering_in_app_agent": "./src/renderingInApp.ts:agent",
         "state_io_graph": "./src/stateInputsOutputs.ts:graph",
-        "hitl_agent": "./src/hitl.ts:hitlAgent",
         "interrupt_agent": "./src/hitl.ts:interruptAgent",
         "hitl_name_agent": "./src/hitlAgentName.ts:agent",
         "subagents_agent": "./src/subagents.ts:agent"

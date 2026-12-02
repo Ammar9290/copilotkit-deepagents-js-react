@@ -1,15 +1,17 @@
 "use client";
 
-import {
-  CopilotChat,
-  type CopilotChatReasoningMessage,
-  useConfigureSuggestions,
-} from "@copilotkit/react-core/v2";
+// #region reasoning-imports (the page's only code block, 2026-12-02)
+import type { CopilotChatReasoningMessage } from "@copilotkit/react-core/v2";
+import { CopilotKit, CopilotChat } from "@copilotkit/react-core/v2";
+import { ReasoningBlock } from "./reasoning-block";
+// #endregion
+import { useConfigureSuggestions } from "@copilotkit/react-core/v2"; // ADDED: suggestion stand-in
 import { useState } from "react";
 
 import { DemoFrame } from "@/components/demo-frame";
 
-import { ReasoningBlock } from "./reasoning-block";
+// CHANGED: `CopilotKit` is the app-wide provider in components/providers.tsx; kept imported as printed.
+void CopilotKit;
 
 /**
  * https://docs.copilotkit.ai/deepagents/generative-ui/reasoning

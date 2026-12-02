@@ -33,7 +33,6 @@ export const GRAPH_IDS = [
   // Rendering agent state in the app: the doc's canvas, driven by an add_task tool.
   "rendering_in_app_agent",
   "state_io_graph",
-  "hitl_agent",
   "interrupt_agent",
   // ADDED: HITL Overview / useInterrupt agent-name middleware sample.
   "hitl_name_agent",

@@ -8,9 +8,11 @@ import { type Page } from 'playwright';
 
 import { waitForPageReady } from '../core/page-ready';
 import {
+  runAgentNameInterruptAction,
   runHeadlessThreadsAction,
   runKeyboardSendAction,
   runPromptOrError,
+  runStateRenderingAction,
   runThreadsDrawerAction,
 } from './dpj.actions';
 
@@ -28,6 +30,10 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   slots: runKeyboardSendAction,
   'threads-drawer': runThreadsDrawerAction,
   'headless-threads': runHeadlessThreadsAction,
+  // HITL Overview / useInterrupt: answer the agent-name interrupt form (doc 2026-12-02).
+  'hitl-overview': runAgentNameInterruptAction,
+  'use-interrupt': runAgentNameInterruptAction,
+  'state-rendering': runStateRenderingAction,
 };
 
 export async function executePageAction(

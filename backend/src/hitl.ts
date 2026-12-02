@@ -5,13 +5,9 @@
  * https://docs.copilotkit.ai/deepagents/human-in-the-loop/useInterrupt
  * https://docs.copilotkit.ai/deepagents/human-in-the-loop/headless
  *
- * Two agents, one per pattern on the HITL Overview:
- *
- * - `hitlAgent` — Pattern 1, `useHumanInTheLoop`. The pause is a frontend tool
- *   (`book_call`) the LLM decides to call, so the backend only needs
- *   `copilotkitMiddleware` to forward it. The Overview shows no backend at all
- *   for this pattern ("setup skipped: human-in-the-loop-setup is not bundled for
- *   deepagents" in its source).
+ * `interruptAgent` backs useInterrupt-style interrupts and the Headless
+ * Interrupts page (the Pattern 1 `hitlAgent` was removed 2026-12-02: no page
+ * prints it any more).
  *
  * - `interruptAgent` — Pattern 2, `useInterrupt`, and the Headless Interrupts
  *   page. The page's backend is **Python only**, and it is not even a Deep
@@ -28,19 +24,6 @@ import { tool } from "langchain";
 import { z } from "zod";
 
 import { MODEL } from "./shared.js";
-
-//#region hitl-agent
-export const hitlAgent = createDeepAgent({
-  model: MODEL,
-  tools: [],
-  middleware: [copilotkitMiddleware],
-  systemPrompt:
-    "You are a scheduling assistant. Whenever the user asks you to book a " +
-    "call or schedule a meeting, you MUST call the `book_call` tool with a " +
-    "short `topic` and the `attendee`. After it returns, confirm briefly " +
-    "which slot the user picked, or that they cancelled.",
-});
-//#endregion
 
 //#region schedule-meeting-tool
 const SYSTEM_PROMPT =
