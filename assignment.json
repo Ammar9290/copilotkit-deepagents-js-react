@@ -760,6 +760,70 @@
    "retired": "doc page removed 2026-12-02"
   },
   {
+   "id": "shared-state",
+   "label": "Shared State",
+   "kind": "guide",
+   "group": "Shared State",
+   "child": true,
+   "docPath": "shared-state",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Added 2026-12-03 (sidebar Interactivity > Shared state); status set ✅ so CI films it, then from the run's result."
+   ],
+   "probed": false,
+   "links": []
+  },
+  {
+   "id": "rendering-in-app",
+   "label": "Render agent state in your app",
+   "kind": "guide",
+   "group": "Shared State",
+   "child": true,
+   "docPath": "shared-state/rendering-in-app",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Added 2026-12-03 (sidebar Interactivity > Shared state); status set ✅ so CI films it, then from the run's result."
+   ],
+   "probed": false,
+   "links": []
+  },
+  {
+   "id": "state-streaming",
+   "label": "State Streaming",
+   "kind": "guide",
+   "group": "Shared State",
+   "child": true,
+   "docPath": "shared-state/streaming",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Added 2026-12-03 (sidebar Interactivity > Shared state); status set ✅ so CI films it, then from the run's result."
+   ],
+   "probed": false,
+   "links": []
+  },
+  {
+   "id": "agent-readonly",
+   "label": "Agent Read-Only Context",
+   "kind": "guide",
+   "group": "Shared State",
+   "child": true,
+   "docPath": "shared-state/agent-readonly",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Added 2026-12-03 (sidebar Interactivity > Shared state); status set ✅ so CI films it, then from the run's result."
+   ],
+   "probed": false,
+   "links": []
+  },
+  {
    "id": "hitl-overview",
    "label": "HITL Overview",
    "kind": "guide",

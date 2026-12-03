@@ -15,6 +15,7 @@
         "hashbrown_agent": "./src/declarative.ts:hashbrownAgent",
         "open_gen_ui_agent": "./src/openGenUi.ts:agent",
         "shared_state_agent": "./src/sharedState.ts:agent",
+        "shared_state_overview_agent": "./src/sharedStateOverview.ts:agent",
         "predictive_state_agent": "./src/predictiveState.ts:agent",
         "predictive_manual_graph": "./src/predictiveStateManual.ts:graph",
         "predictive_tool_graph": "./src/predictiveStateTool.ts:graph",

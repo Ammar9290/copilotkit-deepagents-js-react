@@ -4,6 +4,13 @@ What the CopilotKit docs changed under this repo, written by the sync on
 `/doc-sync`. Only pages that actually moved are recorded — a sync that finds
 everything unchanged writes nothing here at all.
 
+## 2026-12-03 (shared-state, shared-state/rendering-in-app, shared-state/streaming, shared-state/agent-readonly)
+
+- shared-state/agent-readonly: NEW new (+99 / -0)
+- shared-state/rendering-in-app: NEW new (+147 / -0)
+- shared-state: NEW new (+251 / -0)
+- shared-state/streaming: NEW new (+288 / -0)
+
 ## 2026-12-02
 
 - prebuilt-components/chat-controls: MEDIUM structure (+22 / -27)

@@ -22,6 +22,8 @@ export const GRAPH_IDS = [
   "hashbrown_agent",
   "open_gen_ui_agent",
   "shared_state_agent",
+  // ADDED: Shared State overview page (docs: shared-state).
+  "shared_state_overview_agent",
   "predictive_state_agent",
   // The two custom-graph variants of State streaming. They exist because the
   // page's TypeScript tab prints them in full, graph wiring included.
