@@ -2,7 +2,7 @@
 
 > Pause an agent run mid-tool, hand control to a custom React component, and resume with the user's answer.
 
-> **Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `gen-ui-interrupt` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/human-in-the-loop/useInterrupt), [LangGraph (Python)](/langgraph-python/human-in-the-loop/useInterrupt), [LangGraph (TypeScript)](/langgraph-typescript/human-in-the-loop/useInterrupt).
+> **Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `gen-ui-interrupt` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/human-in-the-loop/useInterrupt), [LangChain (Python)](/langgraph-python/human-in-the-loop/useInterrupt), [LangChain (JavaScript)](/langgraph-typescript/human-in-the-loop/useInterrupt).
 
 ## What is this? [#what-is-this]
 

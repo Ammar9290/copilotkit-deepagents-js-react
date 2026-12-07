@@ -4,6 +4,50 @@ What the CopilotKit docs changed under this repo, written by the sync on
 `/doc-sync`. Only pages that actually moved are recorded — a sync that finds
 everything unchanged writes nothing here at all.
 
+## 2026-12-07
+
+- quickstart: LOW prose (+1 / -1)
+- prebuilt-components/popup: MEDIUM structure, banner (+1 / -1)
+- prebuilt-components/chat: MEDIUM structure, banner (+1 / -1)
+- custom-look-and-feel/css: MEDIUM structure, banner (+1 / -1)
+- prebuilt-components/sidebar: MEDIUM structure, banner (+1 / -1)
+- custom-look-and-feel/reasoning-messages: MEDIUM structure, banner (+1 / -1)
+- custom-look-and-feel/slots: MEDIUM structure, banner (+1 / -1)
+- multimodal-attachments: LOW prose (+1 / -1)
+- voice: MEDIUM structure, banner (+1 / -1)
+- generative-ui/reasoning: MEDIUM structure, banner (+1 / -1)
+- custom-look-and-feel/headless-ui: MEDIUM structure, banner (+1 / -1)
+- prebuilt-components/copilot-threads-drawer: LOW prose (+1 / -1)
+- frontend-tools: MEDIUM structure, banner (+1 / -1)
+- generative-ui/tool-based: MEDIUM structure, banner (+1 / -1)
+- generative-ui/state-rendering: MEDIUM structure, banner (+1 / -1)
+- generative-ui/tool-rendering: MEDIUM structure, banner (+1 / -1)
+- generative-ui/components: LOW prose (+1 / -1)
+- generative-ui/components/transports: LOW prose (+1 / -1)
+- generative-ui/components/markdown-mode: LOW prose (+2 / -2)
+- generative-ui/a2ui/dynamic-schema: MEDIUM structure, banner (+2 / -2)
+- generative-ui/a2ui/fixed-schema: MEDIUM structure, banner (+1 / -1)
+- generative-ui/json-render: MEDIUM structure, banner (+1 / -1)
+- generative-ui/mcp-apps: MEDIUM structure, banner (+1 / -1)
+- generative-ui/hashbrown: MEDIUM structure, banner (+1 / -1)
+- shared-state/in-app-agent-read: live HTTP 404, snapshot left as is
+- generative-ui/open-generative-ui: MEDIUM structure, banner (+2 / -2)
+- shared-state/predictive-state-updates: live HTTP 404, snapshot left as is
+- shared-state/in-app-agent-write: live HTTP 404, snapshot left as is
+- shared-state: MEDIUM structure, banner (+1 / -1)
+- shared-state/agent-readonly: MEDIUM structure, banner (+2 / -2)
+- shared-state/streaming: MEDIUM structure, banner (+3 / -3)
+- human-in-the-loop/index: MEDIUM structure, banner (+1 / -1)
+- human-in-the-loop/useInterrupt: MEDIUM structure, banner (+1 / -1)
+- multi-agent/subagents: MEDIUM structure, banner (+1 / -1)
+- human-in-the-loop/governed-actions: LOW prose (+1 / -1)
+- human-in-the-loop/headless: MEDIUM structure, banner (+1 / -1)
+- generative-ui/a2ui: LOW prose (+1 / -1)
+- (root): LOW prose (+1 / -1)
+- shared-state/state-inputs-outputs: live HTTP 404, snapshot left as is
+- shared-state/workflow-execution: live HTTP 404, snapshot left as is
+- sidebar: added none; removed /deepagents/prebuilt-components/copilot-threads-drawer, /deepagents/headless-threads
+
 ## 2026-12-03 (shared-state, shared-state/rendering-in-app, shared-state/streaming, shared-state/agent-readonly)
 
 - shared-state/agent-readonly: NEW new (+99 / -0)

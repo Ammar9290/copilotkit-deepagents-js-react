@@ -1,6 +1,6 @@
 {
  "root": "deepagents",
- "savedAt": "2026-12-02",
+ "savedAt": "2026-12-07",
  "pages": [
   {
    "url": "/deepagents/quickstart",
@@ -103,31 +103,6 @@
    "group": "Basics > Custom Look and Feel"
   },
   {
-   "url": "/deepagents/prebuilt-components/copilot-threads-drawer",
-   "name": "Threads Drawer",
-   "group": "Basics > Threads"
-  },
-  {
-   "url": "/deepagents/headless-threads",
-   "name": "Headless Threads",
-   "group": "Basics > Threads"
-  },
-  {
-   "url": "/deepagents/generative-ui/tool-based",
-   "name": "Components as Tools",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/deepagents/generative-ui/tool-rendering",
-   "name": "Tool Call Rendering",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/deepagents/generative-ui/state-rendering",
-   "name": "State Rendering",
-   "group": "Generative UI > Controlled"
-  },
-  {
    "url": "/deepagents/generative-ui/components",
    "name": "Components and surfaces",
    "group": "Generative UI > Declarative"
@@ -170,12 +145,12 @@
   {
    "url": "/deepagents/generative-ui/components/from-a2ui",
    "name": "Adopt from A2UI",
-   "group": "Generative UI > Composites"
+   "group": "Generative UI > Declarative"
   },
   {
    "url": "/deepagents/generative-ui/a2ui",
    "name": "A2UI",
-   "group": "Generative UI > Composites"
+   "group": "Generative UI > Declarative"
   },
   {
    "url": "/deepagents/generative-ui/json-render",
@@ -188,24 +163,19 @@
    "group": "Generative UI > Declarative"
   },
   {
-   "url": "/deepagents/generative-ui/a2ui/dynamic-schema",
-   "name": "Dynamic Schema A2UI",
-   "group": "Generative UI > Declarative"
+   "url": "/deepagents/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": "Generative UI > Controlled"
   },
   {
-   "url": "/deepagents/generative-ui/a2ui/fixed-schema",
-   "name": "Fixed Schema A2UI",
-   "group": "Generative UI > Declarative"
+   "url": "/deepagents/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": "Generative UI > Controlled"
   },
   {
-   "url": "/deepagents/generative-ui/mcp-apps",
-   "name": "MCP Apps",
-   "group": "Generative UI > Open-ended"
-  },
-  {
-   "url": "/deepagents/generative-ui/open-generative-ui",
-   "name": "Open Generative UI",
-   "group": "Generative UI > Open-ended"
+   "url": "/deepagents/generative-ui/state-rendering",
+   "name": "State Rendering",
+   "group": "Generative UI > Controlled"
   },
   {
    "url": "/deepagents/shared-state",
@@ -226,6 +196,26 @@
    "url": "/deepagents/shared-state/agent-readonly",
    "name": "Agent Read-Only Context",
    "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/deepagents/generative-ui/mcp-apps",
+   "name": "MCP Apps",
+   "group": "Generative UI > Open-ended"
+  },
+  {
+   "url": "/deepagents/generative-ui/open-generative-ui",
+   "name": "Open Generative UI",
+   "group": "Generative UI > Open-ended"
+  },
+  {
+   "url": "/deepagents/generative-ui/a2ui/dynamic-schema",
+   "name": "Dynamic Schema A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/deepagents/generative-ui/a2ui/fixed-schema",
+   "name": "Fixed Schema A2UI",
+   "group": "Generative UI > Declarative"
   },
   {
    "url": "/deepagents/human-in-the-loop",

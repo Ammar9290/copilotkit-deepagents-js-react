@@ -2,7 +2,7 @@
 
 > Allow your agent and users to collaborate on complex tasks.
 
-> **Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `hitl-in-chat` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/human-in-the-loop/index), [LangGraph (Python)](/langgraph-python/human-in-the-loop/index), [LangGraph (TypeScript)](/langgraph-typescript/human-in-the-loop/index).
+> **Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `hitl-in-chat` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/human-in-the-loop/index), [LangChain (Python)](/langgraph-python/human-in-the-loop/index), [LangChain (JavaScript)](/langgraph-typescript/human-in-the-loop/index).
 
 <Callout type="info" title="See this in Inspector">
   Open Inspector on localhost. Go to **Inspect**, then **Frontend Tools**.

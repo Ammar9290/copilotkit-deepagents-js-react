@@ -2,7 +2,7 @@
 
 > Create a two-way connection between your UI and agent state.
 
-> **Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `shared-state-read-write` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/shared-state), [LangGraph (Python)](/langgraph-python/shared-state), [LangGraph (TypeScript)](/langgraph-typescript/shared-state).
+> **Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `shared-state-read-write` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/shared-state), [LangChain (Python)](/langgraph-python/shared-state), [LangChain (JavaScript)](/langgraph-typescript/shared-state).
 
 ## What is shared state? [#what-is-shared-state]
 

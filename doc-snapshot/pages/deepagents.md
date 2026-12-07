@@ -30,7 +30,7 @@ npx copilotkit@latest init
 
 ## Connect your agent
 
-Your agent stays where it runs today, on LangGraph Platform or your own service. CopilotKit reaches it over AG-UI, so nothing inside the agent changes.
+Your agent stays where it runs today, on LangSmith Deployment (formerly LangGraph Platform) or your own service. CopilotKit reaches it over AG-UI, so nothing inside the agent changes.
 
 ```ts title="app/api/copilotkit/[[...slug]]/route.ts"
 import { CopilotRuntime, createCopilotRuntimeHandler } from "@copilotkit/runtime/v2";
