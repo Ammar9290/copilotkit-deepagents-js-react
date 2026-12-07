@@ -40,6 +40,18 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/sdk-js` 1
 - **Doc:** `factory: ({ input, abortController }) => { const { messages, systemPrompts, tools } = convertInputToTanStackAI(input); return chat({ adapter: openaiText(...), messages, systemPrompts: [...], tools, abortController }); }`
 - **Error:** `[CopilotKit] Error (agent_run_error_event): Error: chat() needs a threadId. Pass a non-empty string, for example the id of the conversation.` (`RUN_ERROR`, `INCOMPLETE_STREAM`) on every run; no reply appears (local probe 2/2, 2026-12-07).
 
+### [Threads Drawer](https://docs.copilotkit.ai/deepagents/prebuilt-components/copilot-threads-drawer)
+**#9 Selecting the thread did not replay its conversation.**
+- **Result:** the CI recording failed on 2026-12-07 (run 47831832712); previously ✅, set ❌ by the owner.
+
+### [Surfaces](https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces)
+**#10 Demo route returned HTTP 500 (http://localhost:3390/generative-ui/components/sur…**
+- **Result:** the CI recording failed on 2026-12-07 (run 47831832712); previously ✅, set ❌ by the owner.
+
+### [State Streaming](https://docs.copilotkit.ai/deepagents/shared-state/streaming)
+**#11 The agent run finished with nothing rendered (13s in): no assistant message or U…**
+- **Result:** the CI recording failed on 2026-12-07 (run 47831832712); previously ✅, set ❌ by the owner.
+
 ## Minor notes
 
 - Slots, Reasoning Messages, HITL Overview, Pausing the Agent for Input, Headless Interrupts: the page says "Not available for Langchain DeepAgents yet", yet the feature works (team doc ✅).

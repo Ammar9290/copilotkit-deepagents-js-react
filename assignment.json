@@ -1,931 +1,933 @@
 {
- "framework": "Deep Agents (JavaScript)",
- "ui": "react",
- "repo": "copilotkit-deepagents-js-react",
- "docBase": "https://docs.copilotkit.ai/deepagents/",
- "versions": {
-  "@copilotkit/react-core": "1.90.2",
-  "@copilotkit/runtime": "1.90.2",
-  "@copilotkit/sdk-js": "1.90.2",
-  "next": "16.4.6",
-  "react": "19.3.1",
-  "deepagents": "^1.17.1",
-  "langchain": "^1.6.8",
-  "@langchain/langgraph": "^1.7.5"
- },
- "testedContext": {
-  "os": "Microsoft Windows 11 Pro",
-  "packageManager": "npm 11 (Node 26.7.0)"
- },
- "pages": [
-  {
-   "id": "quickstart",
-   "label": "Quickstart",
-   "kind": "quickstart",
-   "group": "Getting Started",
-   "child": false,
-   "docPath": "quickstart",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): \"QuickStart - DeepAgents(Javascript)\" ✅."
-   ],
-   "probed": false,
-   "links": [
+  "framework": "Deep Agents (JavaScript)",
+  "ui": "react",
+  "repo": "copilotkit-deepagents-js-react",
+  "docBase": "https://docs.copilotkit.ai/deepagents/",
+  "versions": {
+    "@copilotkit/react-core": "1.90.2",
+    "@copilotkit/runtime": "1.90.2",
+    "@copilotkit/sdk-js": "1.90.2",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "deepagents": "^1.17.1",
+    "langchain": "^1.6.8",
+    "@langchain/langgraph": "^1.7.5"
+  },
+  "testedContext": {
+    "os": "Microsoft Windows 11 Pro",
+    "packageManager": "npm 11 (Node 26.7.0)"
+  },
+  "pages": [
     {
-     "clip": "DPJ-react-01-Quickstart",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "copilot-chat",
-   "label": "CopilotChat",
-   "kind": "guide",
-   "group": "Prebuilt Components",
-   "child": true,
-   "docPath": "prebuilt-components/chat",
-   "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    1
-   ],
-   "notes": [
-    "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\"."
-   ],
-   "probed": false,
-   "links": []
-  },
-  {
-   "id": "copilot-sidebar",
-   "label": "CopilotSidebar",
-   "kind": "guide",
-   "group": "Prebuilt Components",
-   "child": true,
-   "docPath": "prebuilt-components/sidebar",
-   "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    2
-   ],
-   "notes": [
-    "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\"."
-   ],
-   "probed": false,
-   "links": []
-  },
-  {
-   "id": "copilot-popup",
-   "label": "CopilotPopup",
-   "kind": "guide",
-   "group": "Prebuilt Components",
-   "child": true,
-   "docPath": "prebuilt-components/popup",
-   "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    3
-   ],
-   "notes": [
-    "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\"."
-   ],
-   "probed": false,
-   "links": []
-  },
-  {
-   "id": "chat-controls",
-   "label": "Open, close, and feedback",
-   "kind": "guide",
-   "group": "Prebuilt Components",
-   "child": true,
-   "docPath": "prebuilt-components/chat-controls",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "quickstart",
+      "label": "Quickstart",
+      "kind": "quickstart",
+      "group": "Getting Started",
+      "child": false,
+      "docPath": "quickstart",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): \"QuickStart - DeepAgents(Javascript)\" ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-01-Quickstart",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-05-ChatControls",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "css",
-   "label": "CSS Customization",
-   "kind": "guide",
-   "group": "Custom Look and Feel",
-   "child": true,
-   "docPath": "custom-look-and-feel/css",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
-   ],
-   "probed": true,
-   "links": []
-  },
-  {
-   "id": "slots",
-   "label": "Slots",
-   "kind": "guide",
-   "group": "Custom Look and Feel",
-   "child": true,
-   "docPath": "custom-look-and-feel/slots",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅ (page shows \"Not available for Langchain DeepAgents yet\")."
-   ],
-   "probed": false,
-   "links": [
+      "id": "copilot-chat",
+      "label": "CopilotChat",
+      "kind": "guide",
+      "group": "Prebuilt Components",
+      "child": true,
+      "docPath": "prebuilt-components/chat",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        1
+      ],
+      "notes": [
+        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\"."
+      ],
+      "probed": false,
+      "links": []
+    },
     {
-     "clip": "DPJ-react-07-Slots",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "markdown",
-   "label": "Markdown Rendering",
-   "kind": "guide",
-   "group": "Custom Look and Feel",
-   "child": true,
-   "docPath": "custom-look-and-feel/markdown",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅, note: missing demo code."
-   ],
-   "probed": false,
-   "links": [
+      "id": "copilot-sidebar",
+      "label": "CopilotSidebar",
+      "kind": "guide",
+      "group": "Prebuilt Components",
+      "child": true,
+      "docPath": "prebuilt-components/sidebar",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        2
+      ],
+      "notes": [
+        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\"."
+      ],
+      "probed": false,
+      "links": []
+    },
     {
-     "clip": "DPJ-react-08-MarkdownRendering",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "headless-ui",
-   "label": "Headless UI",
-   "kind": "guide",
-   "group": "Custom Look and Feel",
-   "child": true,
-   "docPath": "custom-look-and-feel/headless-ui",
-   "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    4
-   ],
-   "notes": [
-    "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\"."
-   ],
-   "probed": false,
-   "links": []
-  },
-  {
-   "id": "reasoning-messages",
-   "label": "Reasoning Messages",
-   "kind": "guide",
-   "group": "Custom Look and Feel",
-   "child": true,
-   "docPath": "custom-look-and-feel/reasoning-messages",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅ (page shows \"Not available for Langchain DeepAgents\")."
-   ],
-   "probed": false,
-   "links": [
+      "id": "copilot-popup",
+      "label": "CopilotPopup",
+      "kind": "guide",
+      "group": "Prebuilt Components",
+      "child": true,
+      "docPath": "prebuilt-components/popup",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        3
+      ],
+      "notes": [
+        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\"."
+      ],
+      "probed": false,
+      "links": []
+    },
     {
-     "clip": "DPJ-react-10-ReasoningMessages",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "multimodal-attachments",
-   "label": "Multimodal Attachments",
-   "kind": "guide",
-   "group": "Getting Started",
-   "child": false,
-   "docPath": "multimodal-attachments",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "chat-controls",
+      "label": "Open, close, and feedback",
+      "kind": "guide",
+      "group": "Prebuilt Components",
+      "child": true,
+      "docPath": "prebuilt-components/chat-controls",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-05-ChatControls",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-11-MultimodalAttachments",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "voice",
-   "label": "Voice",
-   "kind": "guide",
-   "group": "Getting Started",
-   "child": false,
-   "docPath": "voice",
-   "reachable": "sidebar",
-   "status": "N/A",
-   "findings": [],
-   "notes": [
-    "Text added, no code (2026-12-07): live page is text only with a \"Not available for Langchain DeepAgents yet\" note."
-   ],
-   "probed": false,
-   "links": []
-  },
-  {
-   "id": "reasoning",
-   "label": "Reasoning",
-   "kind": "guide",
-   "group": "Getting Started",
-   "child": false,
-   "docPath": "generative-ui/reasoning",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
-   ],
-   "probed": true,
-   "links": []
-  },
-  {
-   "id": "threads-drawer",
-   "label": "Threads Drawer",
-   "kind": "guide",
-   "group": "Prebuilt Components",
-   "child": true,
-   "docPath": "prebuilt-components/copilot-threads-drawer",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "css",
+      "label": "CSS Customization",
+      "kind": "guide",
+      "group": "Custom Look and Feel",
+      "child": true,
+      "docPath": "custom-look-and-feel/css",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
+      ],
+      "probed": true,
+      "links": []
+    },
     {
-     "clip": "DPJ-react-14-ThreadsDrawer",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "headless-threads",
-   "label": "Headless Threads",
-   "kind": "guide",
-   "group": "Getting Started",
-   "child": false,
-   "docPath": "headless-threads",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "slots",
+      "label": "Slots",
+      "kind": "guide",
+      "group": "Custom Look and Feel",
+      "child": true,
+      "docPath": "custom-look-and-feel/slots",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅ (page shows \"Not available for Langchain DeepAgents yet\")."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-07-Slots",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-15-HeadlessThreads",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "frontend-tools",
-   "label": "Frontend Tools",
-   "kind": "guide",
-   "group": "Getting Started",
-   "child": false,
-   "docPath": "frontend-tools",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "markdown",
+      "label": "Markdown Rendering",
+      "kind": "guide",
+      "group": "Custom Look and Feel",
+      "child": true,
+      "docPath": "custom-look-and-feel/markdown",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅, note: missing demo code."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-08-MarkdownRendering",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-16-FrontendTools",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "tool-based",
-   "label": "Components as Tools",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/tool-based",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "headless-ui",
+      "label": "Headless UI",
+      "kind": "guide",
+      "group": "Custom Look and Feel",
+      "child": true,
+      "docPath": "custom-look-and-feel/headless-ui",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        4
+      ],
+      "notes": [
+        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\"."
+      ],
+      "probed": false,
+      "links": []
+    },
     {
-     "clip": "DPJ-react-17-ComponentsAsTools",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "tool-rendering",
-   "label": "Tool Rendering",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/tool-rendering",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "reasoning-messages",
+      "label": "Reasoning Messages",
+      "kind": "guide",
+      "group": "Custom Look and Feel",
+      "child": true,
+      "docPath": "custom-look-and-feel/reasoning-messages",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅ (page shows \"Not available for Langchain DeepAgents\")."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-10-ReasoningMessages",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-18-ToolRendering",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "state-rendering",
-   "label": "State Rendering",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/state-rendering",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "multimodal-attachments",
+      "label": "Multimodal Attachments",
+      "kind": "guide",
+      "group": "Getting Started",
+      "child": false,
+      "docPath": "multimodal-attachments",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-11-MultimodalAttachments",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-19-StateRendering",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "genui-components",
-   "label": "Components and surfaces",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/components",
-   "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    8
-   ],
-   "notes": [
-    "Issue: the doc's TanStack AI runtime factory calls chat() without a threadId; every run fails with \"chat() needs a threadId\" (local probe 2/2 fail, 2026-12-07)."
-   ],
-   "probed": true,
-   "links": []
-  },
-  {
-   "id": "genui-surfaces",
-   "label": "Surfaces",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/components/surfaces",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅.",
-    "Local smoke 2026-12-01: route answers HTTP 500, ReferenceError: ProductRow is not defined (page code verbatim; source harness had it broken). Team doc says ✅; needs a probe."
-   ],
-   "probed": false,
-   "links": [
+      "id": "voice",
+      "label": "Voice",
+      "kind": "guide",
+      "group": "Getting Started",
+      "child": false,
+      "docPath": "voice",
+      "reachable": "sidebar",
+      "status": "N/A",
+      "findings": [],
+      "notes": [
+        "Text added, no code (2026-12-07): live page is text only with a \"Not available for Langchain DeepAgents yet\" note."
+      ],
+      "probed": false,
+      "links": []
+    },
     {
-     "clip": "DPJ-react-21-Surfaces",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "genui-catalogs",
-   "label": "Catalogs",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/components/catalogs",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "reasoning",
+      "label": "Reasoning",
+      "kind": "guide",
+      "group": "Getting Started",
+      "child": false,
+      "docPath": "generative-ui/reasoning",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
+      ],
+      "probed": true,
+      "links": []
+    },
     {
-     "clip": "DPJ-react-22-Catalogs",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "genui-standard-catalog",
-   "label": "Standard catalog",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/components/standard-catalog",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "threads-drawer",
+      "label": "Threads Drawer",
+      "kind": "guide",
+      "group": "Prebuilt Components",
+      "child": true,
+      "docPath": "prebuilt-components/copilot-threads-drawer",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        9
+      ],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅.",
+        "Issue: Selecting the thread did not replay its conversation. Recording failed in CI on 2026-12-07 (run 47831832712); set ❌ by the owner. FINDINGS.md #9."
+      ],
+      "probed": false,
+      "links": [],
+      "clip": null
+    },
     {
-     "clip": "DPJ-react-23-StandardCatalog",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "genui-state-and-actions",
-   "label": "State and actions",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/components/state-and-actions",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "headless-threads",
+      "label": "Headless Threads",
+      "kind": "guide",
+      "group": "Getting Started",
+      "child": false,
+      "docPath": "headless-threads",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-15-HeadlessThreads",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-24-StateAndActions",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "genui-theming",
-   "label": "Theming",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/components/theming",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "frontend-tools",
+      "label": "Frontend Tools",
+      "kind": "guide",
+      "group": "Getting Started",
+      "child": false,
+      "docPath": "frontend-tools",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-16-FrontendTools",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-25-Theming",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "genui-transports",
-   "label": "Transports",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/components/transports",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "tool-based",
+      "label": "Components as Tools",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/tool-based",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-17-ComponentsAsTools",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-26-Transports",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "genui-markdown-mode",
-   "label": "Markdown mode",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/components/markdown-mode",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "tool-rendering",
+      "label": "Tool Rendering",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/tool-rendering",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-18-ToolRendering",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-27-MarkdownMode",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "a2ui-dynamic",
-   "label": "Dynamic Schema A2UI",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/a2ui/dynamic-schema",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
-   ],
-   "probed": true,
-   "links": []
-  },
-  {
-   "id": "a2ui-fixed",
-   "label": "Fixed Schema A2UI",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/a2ui/fixed-schema",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
-   ],
-   "probed": true,
-   "links": []
-  },
-  {
-   "id": "json-render",
-   "label": "JSON Render",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/json-render",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
-   ],
-   "probed": true,
-   "links": []
-  },
-  {
-   "id": "hashbrown",
-   "label": "Hashbrown",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/hashbrown",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
-   ],
-   "probed": true,
-   "links": []
-  },
-  {
-   "id": "mcp-apps",
-   "label": "MCP Apps",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/mcp-apps",
-   "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    5
-   ],
-   "notes": [
-    "Not in the team doc; source harness status \"broken\" (QA-RULES §8a level 1)."
-   ],
-   "probed": false,
-   "links": []
-  },
-  {
-   "id": "open-generative-ui",
-   "label": "Open Generative UI",
-   "kind": "guide",
-   "group": "Generative UI",
-   "child": true,
-   "docPath": "generative-ui/open-generative-ui",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
-   ],
-   "probed": true,
-   "links": []
-  },
-  {
-   "id": "in-app-agent-read",
-   "label": "Reading agent state",
-   "kind": "guide",
-   "group": "Shared State",
-   "child": true,
-   "docPath": "shared-state/in-app-agent-read",
-   "reachable": "none",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): Shared State: \"✅ Reading Agent State\"."
-   ],
-   "probed": false,
-   "links": [
+      "id": "state-rendering",
+      "label": "State Rendering",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/state-rendering",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-19-StateRendering",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-34-ReadingAgentState",
-     "loom": null
-    }
-   ],
-   "retired": "doc page removed 2026-12-02"
-  },
-  {
-   "id": "in-app-agent-write",
-   "label": "Writing agent state",
-   "kind": "guide",
-   "group": "Shared State",
-   "child": true,
-   "docPath": "shared-state/in-app-agent-write",
-   "reachable": "none",
-   "status": "❌",
-   "findings": [
-    6
-   ],
-   "notes": [
-    "Team doc (DeepAgent.js column): Shared State: \"❌ Writing Agent State\"."
-   ],
-   "probed": false,
-   "links": [],
-   "retired": "doc page removed 2026-12-02"
-  },
-  {
-   "id": "predictive-prebuilt",
-   "label": "Predictive State Updates (prebuilt agent)",
-   "kind": "guide",
-   "group": "Shared State",
-   "child": true,
-   "docPath": "shared-state/predictive-state-updates?agent-type=prebuilt",
-   "reachable": "none",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): State Streaming ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "genui-components",
+      "label": "Components and surfaces",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/components",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        8
+      ],
+      "notes": [
+        "Issue: the doc's TanStack AI runtime factory calls chat() without a threadId; every run fails with \"chat() needs a threadId\" (local probe 2/2 fail, 2026-12-07)."
+      ],
+      "probed": true,
+      "links": []
+    },
     {
-     "clip": "DPJ-react-36-PrebuiltAgent",
-     "loom": null
-    }
-   ],
-   "retired": "doc page removed 2026-12-02"
-  },
-  {
-   "id": "predictive-manual",
-   "label": "Predictive State Updates (custom graph, manual)",
-   "kind": "guide",
-   "group": "Shared State",
-   "child": true,
-   "docPath": "shared-state/predictive-state-updates?agent-type=custom-graph",
-   "reachable": "none",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): State Streaming ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "genui-surfaces",
+      "label": "Surfaces",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/components/surfaces",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        10
+      ],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅.",
+        "Local smoke 2026-12-01: route answers HTTP 500, ReferenceError: ProductRow is not defined (page code verbatim; source harness had it broken). Team doc says ✅; needs a probe.",
+        "Issue: Demo route returned HTTP 500 (http://localhost:3390/generative-ui/components/sur… Recording failed in CI on 2026-12-07 (run 47831832712); set ❌ by the owner. FINDINGS.md #10."
+      ],
+      "probed": false,
+      "links": [],
+      "clip": null
+    },
     {
-     "clip": "DPJ-react-37-ManuallyPredictive",
-     "loom": null
-    }
-   ],
-   "retired": "doc page removed 2026-12-02"
-  },
-  {
-   "id": "predictive-tool",
-   "label": "Predictive State Updates (custom graph, tool)",
-   "kind": "guide",
-   "group": "Shared State",
-   "child": true,
-   "docPath": "shared-state/predictive-state-updates?agent-type=custom-graph",
-   "reachable": "none",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): State Streaming ✅."
-   ],
-   "probed": false,
-   "links": [
+      "id": "genui-catalogs",
+      "label": "Catalogs",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/components/catalogs",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-22-Catalogs",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-38-ToolBasedPredictive",
-     "loom": null
-    }
-   ],
-   "retired": "doc page removed 2026-12-02"
-  },
-  {
-   "id": "shared-state",
-   "label": "Shared State",
-   "kind": "guide",
-   "group": "Shared State",
-   "child": true,
-   "docPath": "shared-state",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Added 2026-12-03 (sidebar Interactivity > Shared state); take passed in CI run 47107260942."
-   ],
-   "probed": false,
-   "links": []
-  },
-  {
-   "id": "rendering-in-app",
-   "label": "Render agent state in your app",
-   "kind": "guide",
-   "group": "Shared State",
-   "child": true,
-   "docPath": "shared-state/rendering-in-app",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Added 2026-12-03 (sidebar Interactivity > Shared state); take passed in CI run 47107260942."
-   ],
-   "probed": false,
-   "links": []
-  },
-  {
-   "id": "state-streaming",
-   "label": "State Streaming",
-   "kind": "guide",
-   "group": "Shared State",
-   "child": true,
-   "docPath": "shared-state/streaming",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Added 2026-12-03 (sidebar Interactivity > Shared state); take passed in CI run 47107260942."
-   ],
-   "probed": false,
-   "links": []
-  },
-  {
-   "id": "agent-readonly",
-   "label": "Agent Read-Only Context",
-   "kind": "guide",
-   "group": "Shared State",
-   "child": true,
-   "docPath": "shared-state/agent-readonly",
-   "reachable": "sidebar",
-   "status": "N/A",
-   "findings": [],
-   "notes": [
-    "Text added, no code (2026-12-07): live page has only a \"Not available for Langchain DeepAgents yet\" note; the old demo was harness-written. Not filmed."
-   ],
-   "probed": false,
-   "links": []
-  },
-  {
-   "id": "hitl-overview",
-   "label": "HITL Overview",
-   "kind": "guide",
-   "group": "Human-in-the-loop",
-   "child": true,
-   "docPath": "human-in-the-loop/index",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅ (note: page says \"Not available for Langchain DeepAgents yet\")."
-   ],
-   "probed": false,
-   "links": [
+      "id": "genui-standard-catalog",
+      "label": "Standard catalog",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/components/standard-catalog",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-23-StandardCatalog",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-39-HitlOverview",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "use-interrupt",
-   "label": "Pausing the Agent for Input",
-   "kind": "guide",
-   "group": "Human-in-the-loop",
-   "child": true,
-   "docPath": "human-in-the-loop/useInterrupt",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅ (note: page says \"Not available for Langchain DeepAgents yet\")."
-   ],
-   "probed": false,
-   "links": [
+      "id": "genui-state-and-actions",
+      "label": "State and actions",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/components/state-and-actions",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-24-StateAndActions",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-40-PausingForInput",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "headless-interrupts",
-   "label": "Headless Interrupts",
-   "kind": "guide",
-   "group": "Human-in-the-loop",
-   "child": true,
-   "docPath": "human-in-the-loop/headless",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅ (note: page says \"Not available for Langchain DeepAgents yet\")."
-   ],
-   "probed": false,
-   "links": [
+      "id": "genui-theming",
+      "label": "Theming",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/components/theming",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-25-Theming",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-41-HeadlessInterrupts",
-     "loom": null
-    }
-   ]
-  },
-  {
-   "id": "human-in-the-loop-governed-actions",
-   "label": "Governed Action Approval",
-   "kind": "guide",
-   "group": "App Control",
-   "child": true,
-   "docPath": "human-in-the-loop/governed-actions",
-   "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): ✅ (note: \"No Backend\")."
-   ],
-   "probed": false,
-   "links": [
+      "id": "genui-transports",
+      "label": "Transports",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/components/transports",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-26-Transports",
+          "loom": null
+        }
+      ]
+    },
     {
-     "clip": "DPJ-react-42-GovernedActions",
-     "loom": null
+      "id": "genui-markdown-mode",
+      "label": "Markdown mode",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/components/markdown-mode",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-27-MarkdownMode",
+          "loom": null
+        }
+      ]
+    },
+    {
+      "id": "a2ui-dynamic",
+      "label": "Dynamic Schema A2UI",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/a2ui/dynamic-schema",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "a2ui-fixed",
+      "label": "Fixed Schema A2UI",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/a2ui/fixed-schema",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "json-render",
+      "label": "JSON Render",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/json-render",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "hashbrown",
+      "label": "Hashbrown",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/hashbrown",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "mcp-apps",
+      "label": "MCP Apps",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/mcp-apps",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        5
+      ],
+      "notes": [
+        "Not in the team doc; source harness status \"broken\" (QA-RULES §8a level 1)."
+      ],
+      "probed": false,
+      "links": []
+    },
+    {
+      "id": "open-generative-ui",
+      "label": "Open Generative UI",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "generative-ui/open-generative-ui",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "in-app-agent-read",
+      "label": "Reading agent state",
+      "kind": "guide",
+      "group": "Shared State",
+      "child": true,
+      "docPath": "shared-state/in-app-agent-read",
+      "reachable": "none",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): Shared State: \"✅ Reading Agent State\"."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-34-ReadingAgentState",
+          "loom": null
+        }
+      ],
+      "retired": "doc page removed 2026-12-02"
+    },
+    {
+      "id": "in-app-agent-write",
+      "label": "Writing agent state",
+      "kind": "guide",
+      "group": "Shared State",
+      "child": true,
+      "docPath": "shared-state/in-app-agent-write",
+      "reachable": "none",
+      "status": "❌",
+      "findings": [
+        6
+      ],
+      "notes": [
+        "Team doc (DeepAgent.js column): Shared State: \"❌ Writing Agent State\"."
+      ],
+      "probed": false,
+      "links": [],
+      "retired": "doc page removed 2026-12-02"
+    },
+    {
+      "id": "predictive-prebuilt",
+      "label": "Predictive State Updates (prebuilt agent)",
+      "kind": "guide",
+      "group": "Shared State",
+      "child": true,
+      "docPath": "shared-state/predictive-state-updates?agent-type=prebuilt",
+      "reachable": "none",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): State Streaming ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-36-PrebuiltAgent",
+          "loom": null
+        }
+      ],
+      "retired": "doc page removed 2026-12-02"
+    },
+    {
+      "id": "predictive-manual",
+      "label": "Predictive State Updates (custom graph, manual)",
+      "kind": "guide",
+      "group": "Shared State",
+      "child": true,
+      "docPath": "shared-state/predictive-state-updates?agent-type=custom-graph",
+      "reachable": "none",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): State Streaming ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-37-ManuallyPredictive",
+          "loom": null
+        }
+      ],
+      "retired": "doc page removed 2026-12-02"
+    },
+    {
+      "id": "predictive-tool",
+      "label": "Predictive State Updates (custom graph, tool)",
+      "kind": "guide",
+      "group": "Shared State",
+      "child": true,
+      "docPath": "shared-state/predictive-state-updates?agent-type=custom-graph",
+      "reachable": "none",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): State Streaming ✅."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-38-ToolBasedPredictive",
+          "loom": null
+        }
+      ],
+      "retired": "doc page removed 2026-12-02"
+    },
+    {
+      "id": "shared-state",
+      "label": "Shared State",
+      "kind": "guide",
+      "group": "Shared State",
+      "child": true,
+      "docPath": "shared-state",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Added 2026-12-03 (sidebar Interactivity > Shared state); take passed in CI run 47107260942."
+      ],
+      "probed": false,
+      "links": []
+    },
+    {
+      "id": "rendering-in-app",
+      "label": "Render agent state in your app",
+      "kind": "guide",
+      "group": "Shared State",
+      "child": true,
+      "docPath": "shared-state/rendering-in-app",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Added 2026-12-03 (sidebar Interactivity > Shared state); take passed in CI run 47107260942."
+      ],
+      "probed": false,
+      "links": []
+    },
+    {
+      "id": "state-streaming",
+      "label": "State Streaming",
+      "kind": "guide",
+      "group": "Shared State",
+      "child": true,
+      "docPath": "shared-state/streaming",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        11
+      ],
+      "notes": [
+        "Added 2026-12-03 (sidebar Interactivity > Shared state); take passed in CI run 47107260942.",
+        "Issue: The agent run finished with nothing rendered (13s in): no assistant message or U… Recording failed in CI on 2026-12-07 (run 47831832712); set ❌ by the owner. FINDINGS.md #11."
+      ],
+      "probed": false,
+      "links": [],
+      "clip": null
+    },
+    {
+      "id": "agent-readonly",
+      "label": "Agent Read-Only Context",
+      "kind": "guide",
+      "group": "Shared State",
+      "child": true,
+      "docPath": "shared-state/agent-readonly",
+      "reachable": "sidebar",
+      "status": "N/A",
+      "findings": [],
+      "notes": [
+        "Text added, no code (2026-12-07): live page has only a \"Not available for Langchain DeepAgents yet\" note; the old demo was harness-written. Not filmed."
+      ],
+      "probed": false,
+      "links": []
+    },
+    {
+      "id": "hitl-overview",
+      "label": "HITL Overview",
+      "kind": "guide",
+      "group": "Human-in-the-loop",
+      "child": true,
+      "docPath": "human-in-the-loop/index",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅ (note: page says \"Not available for Langchain DeepAgents yet\")."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-39-HitlOverview",
+          "loom": null
+        }
+      ]
+    },
+    {
+      "id": "use-interrupt",
+      "label": "Pausing the Agent for Input",
+      "kind": "guide",
+      "group": "Human-in-the-loop",
+      "child": true,
+      "docPath": "human-in-the-loop/useInterrupt",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅ (note: page says \"Not available for Langchain DeepAgents yet\")."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-40-PausingForInput",
+          "loom": null
+        }
+      ]
+    },
+    {
+      "id": "headless-interrupts",
+      "label": "Headless Interrupts",
+      "kind": "guide",
+      "group": "Human-in-the-loop",
+      "child": true,
+      "docPath": "human-in-the-loop/headless",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅ (note: page says \"Not available for Langchain DeepAgents yet\")."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-41-HeadlessInterrupts",
+          "loom": null
+        }
+      ]
+    },
+    {
+      "id": "human-in-the-loop-governed-actions",
+      "label": "Governed Action Approval",
+      "kind": "guide",
+      "group": "App Control",
+      "child": true,
+      "docPath": "human-in-the-loop/governed-actions",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "Team doc (DeepAgent.js column): ✅ (note: \"No Backend\")."
+      ],
+      "probed": false,
+      "links": [
+        {
+          "clip": "DPJ-react-42-GovernedActions",
+          "loom": null
+        }
+      ]
+    },
+    {
+      "id": "subagents",
+      "label": "Sub-agents",
+      "kind": "guide",
+      "group": "Agent capabilities",
+      "child": true,
+      "docPath": "multi-agent/subagents",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        7
+      ],
+      "notes": [
+        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents yet\"."
+      ],
+      "probed": false,
+      "links": []
     }
-   ]
-  },
-  {
-   "id": "subagents",
-   "label": "Sub-agents",
-   "kind": "guide",
-   "group": "Agent capabilities",
-   "child": true,
-   "docPath": "multi-agent/subagents",
-   "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    7
-   ],
-   "notes": [
-    "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents yet\"."
-   ],
-   "probed": false,
-   "links": []
-  }
- ]
+  ]
 }
