@@ -35,6 +35,11 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/sdk-js` 1
 **#7 The page is not available for LangChain Deep Agents.**
 - **Result:** team QA doc: "Not available for Langchain DeepAgents yet". The source harness also found the backend printed as Python `create_agent` only (no `createDeepAgent({ subagents })`), and an `operator.add` reducer that duplicates the delegation log.
 
+### [Components and surfaces](https://docs.copilotkit.ai/deepagents/generative-ui/components)
+**#8 The page's TanStack AI runtime never answers: `chat()` needs a threadId.**
+- **Doc:** `factory: ({ input, abortController }) => { const { messages, systemPrompts, tools } = convertInputToTanStackAI(input); return chat({ adapter: openaiText(...), messages, systemPrompts: [...], tools, abortController }); }`
+- **Error:** `[CopilotKit] Error (agent_run_error_event): Error: chat() needs a threadId. Pass a non-empty string, for example the id of the conversation.` (`RUN_ERROR`, `INCOMPLETE_STREAM`) on every run; no reply appears (local probe 2/2, 2026-12-07).
+
 ## Minor notes
 
 - Slots, Reasoning Messages, HITL Overview, Pausing the Agent for Input, Headless Interrupts: the page says "Not available for Langchain DeepAgents yet", yet the feature works (team doc ✅).

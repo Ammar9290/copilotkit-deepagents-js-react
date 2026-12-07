@@ -122,12 +122,12 @@
    "child": true,
    "docPath": "custom-look-and-feel/css",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Team doc (DeepAgent.js column): \"No such module\" -- no JS page for this; not tested (N/A)."
+    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
    ],
-   "probed": false,
+   "probed": true,
    "links": []
   },
   {
@@ -243,7 +243,7 @@
    "status": "N/A",
    "findings": [],
    "notes": [
-    "Team doc (DeepAgent.js column): \"No such module\" -- no JS page for this; not tested (N/A)."
+    "Text added, no code (2026-12-07): live page is text only with a \"Not available for Langchain DeepAgents yet\" note."
    ],
    "probed": false,
    "links": []
@@ -256,12 +256,12 @@
    "child": false,
    "docPath": "generative-ui/reasoning",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Team doc (DeepAgent.js column): \"No such module\" -- no JS page for this; not tested (N/A)."
+    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
    ],
-   "probed": false,
+   "probed": true,
    "links": []
   },
   {
@@ -398,12 +398,14 @@
    "child": true,
    "docPath": "generative-ui/components",
    "reachable": "sidebar",
-   "status": "N/A",
-   "findings": [],
-   "notes": [
-    "Team doc (DeepAgent.js column): \"No such module\" -- no JS page for this; not tested (N/A)."
+   "status": "❌",
+   "findings": [
+    8
    ],
-   "probed": false,
+   "notes": [
+    "Issue: the doc's TanStack AI runtime factory calls chat() without a threadId; every run fails with \"chat() needs a threadId\" (local probe 2/2 fail, 2026-12-07)."
+   ],
+   "probed": true,
    "links": []
   },
   {
@@ -562,12 +564,12 @@
    "child": true,
    "docPath": "generative-ui/a2ui/dynamic-schema",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Team doc (DeepAgent.js column): \"No such module\" -- no JS page for this; not tested (N/A)."
+    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
    ],
-   "probed": false,
+   "probed": true,
    "links": []
   },
   {
@@ -578,12 +580,12 @@
    "child": true,
    "docPath": "generative-ui/a2ui/fixed-schema",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Team doc (DeepAgent.js column): \"No such module\" -- no JS page for this; not tested (N/A)."
+    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
    ],
-   "probed": false,
+   "probed": true,
    "links": []
   },
   {
@@ -594,12 +596,12 @@
    "child": true,
    "docPath": "generative-ui/json-render",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Team doc (DeepAgent.js column): \"No such module\" -- no JS page for this; not tested (N/A)."
+    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
    ],
-   "probed": false,
+   "probed": true,
    "links": []
   },
   {
@@ -610,12 +612,12 @@
    "child": true,
    "docPath": "generative-ui/hashbrown",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Team doc (DeepAgent.js column): \"No such module\" -- no JS page for this; not tested (N/A)."
+    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
    ],
-   "probed": false,
+   "probed": true,
    "links": []
   },
   {
@@ -644,12 +646,12 @@
    "child": true,
    "docPath": "generative-ui/open-generative-ui",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Team doc (DeepAgent.js column): \"No such module\" -- no JS page for this; not tested (N/A)."
+    "2026-12-07: live page has code (banner \"Not available for Langchain DeepAgents yet\", code from another framework's showcase demo); route matches the live doc; local probe 2/2 pass."
    ],
-   "probed": false,
+   "probed": true,
    "links": []
   },
   {
@@ -815,10 +817,10 @@
    "child": true,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "N/A",
    "findings": [],
    "notes": [
-    "Added 2026-12-03 (sidebar Interactivity > Shared state); take passed in CI run 47107260942."
+    "Text added, no code (2026-12-07): live page has only a \"Not available for Langchain DeepAgents yet\" note; the old demo was harness-written. Not filmed."
    ],
    "probed": false,
    "links": []

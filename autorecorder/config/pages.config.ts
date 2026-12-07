@@ -15,6 +15,7 @@ export const SKIP_RECORDING: Record<string, string> = {
   "predictive-prebuilt": "doc page removed 2026-12-02",
   "predictive-manual": "doc page removed 2026-12-02",
   "predictive-tool": "doc page removed 2026-12-02",
+  "agent-readonly": "live page prints no code (Not available for Langchain DeepAgents yet), 2026-12-07",
 };
 
 export const PAGES = definePages([
