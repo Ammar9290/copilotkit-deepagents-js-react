@@ -4,14 +4,14 @@
   "repo": "copilotkit-deepagents-js-react",
   "docBase": "https://docs.copilotkit.ai/deepagents/",
   "versions": {
-    "@copilotkit/react-core": "1.90.2",
-    "@copilotkit/runtime": "1.90.2",
-    "@copilotkit/sdk-js": "1.90.2",
+    "@copilotkit/react-core": "1.91.0",
+    "@copilotkit/runtime": "1.91.0",
+    "@copilotkit/sdk-js": "1.91.0",
     "next": "16.4.6",
     "react": "19.3.1",
-    "deepagents": "^1.17.1",
-    "langchain": "^1.6.8",
-    "@langchain/langgraph": "^1.7.5"
+    "deepagents": "1.17.1",
+    "langchain": "^1.6.10",
+    "@langchain/langgraph": "1.7.7"
   },
   "testedContext": {
     "os": "Microsoft Windows 11 Pro",

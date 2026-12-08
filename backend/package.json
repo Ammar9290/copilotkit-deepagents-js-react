@@ -7,20 +7,20 @@
   },
   "type": "module",
   "dependencies": {
-    "@copilotkit/sdk-js": "1.90.2",
-    "@langchain/core": "^1.5.1",
-    "@langchain/langgraph": "^1.7.5",
-    "@langchain/openai": "^1.8.5",
+    "@copilotkit/sdk-js": "1.91.0",
+    "@langchain/core": "^1.5.2",
+    "@langchain/langgraph": "^1.7.7",
+    "@langchain/openai": "^1.8.6",
     "deepagents": "^1.17.1",
-    "langchain": "^1.6.8",
+    "langchain": "^1.6.10",
     "zod": "^4.6.7",
     "zod4": "npm:zod@^4.6.7"
   },
   "devDependencies": {
-    "@langchain/langgraph-cli": "^1.8.1",
+    "@langchain/langgraph-cli": "^1.9.0",
     "@types/node": "^26.6.11",
-    "tsx": "^4.23.9",
-    "typescript": "^5.9.3"
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   },
   "private": true
 }
