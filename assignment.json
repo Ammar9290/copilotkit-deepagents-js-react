@@ -52,7 +52,8 @@
         1
       ],
       "notes": [
-        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\"."
+        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\".",
+        "2026-12-09: the demo passes the CI probe 2/2 on CopilotKit 1.92.0, but the live page still says \"Not available for Langchain DeepAgents yet\", so the status follows the banner and stays ❌."
       ],
       "probed": false,
       "links": []
@@ -70,7 +71,8 @@
         2
       ],
       "notes": [
-        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\"."
+        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\".",
+        "2026-12-09: the demo passes the CI probe 2/2 on CopilotKit 1.92.0, but the live page still says \"Not available for Langchain DeepAgents yet\", so the status follows the banner and stays ❌."
       ],
       "probed": false,
       "links": []
@@ -88,7 +90,8 @@
         3
       ],
       "notes": [
-        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\"."
+        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents\".",
+        "2026-12-09: the demo passes the CI probe 2/2 on CopilotKit 1.92.0, but the live page still says \"Not available for Langchain DeepAgents yet\", so the status follows the banner and stays ❌."
       ],
       "probed": false,
       "links": []
@@ -141,7 +144,8 @@
       "status": "✅",
       "findings": [],
       "notes": [
-        "Team doc (DeepAgent.js column): ✅ (page shows \"Not available for Langchain DeepAgents yet\")."
+        "Team doc (DeepAgent.js column): ✅ (page shows \"Not available for Langchain DeepAgents yet\").",
+        "2026-12-09: CI probe 0/2 on CopilotKit 1.92.0, but the page works: the reply renders inside the custom slot, which the recorder's reply check does not see (recorder, not doc). Status kept ✅."
       ],
       "probed": false,
       "links": [
@@ -663,7 +667,8 @@
       "status": "✅",
       "findings": [],
       "notes": [
-        "Team doc (DeepAgent.js column): Shared State: \"✅ Reading Agent State\"."
+        "Team doc (DeepAgent.js column): Shared State: \"✅ Reading Agent State\".",
+        "2026-12-09: page removed from the docs (404); it was already unreachable."
       ],
       "probed": false,
       "links": [
@@ -683,11 +688,10 @@
       "docPath": "shared-state/in-app-agent-write",
       "reachable": "none",
       "status": "❌",
-      "findings": [
-        6
-      ],
+      "findings": [],
       "notes": [
-        "Team doc (DeepAgent.js column): Shared State: \"❌ Writing Agent State\"."
+        "Team doc (DeepAgent.js column): Shared State: \"❌ Writing Agent State\".",
+        "2026-12-09: page removed from the docs (404); it was already unreachable."
       ],
       "probed": false,
       "links": [],
@@ -704,7 +708,8 @@
       "status": "✅",
       "findings": [],
       "notes": [
-        "Team doc (DeepAgent.js column): State Streaming ✅."
+        "Team doc (DeepAgent.js column): State Streaming ✅.",
+        "2026-12-09: page removed from the docs (404); it was already unreachable."
       ],
       "probed": false,
       "links": [
@@ -726,7 +731,8 @@
       "status": "✅",
       "findings": [],
       "notes": [
-        "Team doc (DeepAgent.js column): State Streaming ✅."
+        "Team doc (DeepAgent.js column): State Streaming ✅.",
+        "2026-12-09: page removed from the docs (404); it was already unreachable."
       ],
       "probed": false,
       "links": [
@@ -748,7 +754,8 @@
       "status": "✅",
       "findings": [],
       "notes": [
-        "Team doc (DeepAgent.js column): State Streaming ✅."
+        "Team doc (DeepAgent.js column): State Streaming ✅.",
+        "2026-12-09: page removed from the docs (404); it was already unreachable."
       ],
       "probed": false,
       "links": [
@@ -924,7 +931,8 @@
         7
       ],
       "notes": [
-        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents yet\"."
+        "Team doc (DeepAgent.js column): ❌ \"Not available for Langchain DeepAgents yet\".",
+        "2026-12-09: the demo passes the CI probe 2/2 on CopilotKit 1.92.0, but the live page still says \"Not available for Langchain DeepAgents yet\", so the status follows the banner and stays ❌."
       ],
       "probed": false,
       "links": []

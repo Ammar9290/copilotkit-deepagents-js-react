@@ -27,10 +27,6 @@ Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/sdk-js` 1
 - **Doc:** `https://mcp.excalidraw.com`.
 - **Result:** the URL answers `308 -> /mcp`; the MCP client refuses the redirect, tool discovery fails in a server log only, and the Deep Agent improvises a `.excalidraw` file with `write_file` instead of rendering the app (source harness evidence; not in the team doc).
 
-### [Writing agent state](https://docs.copilotkit.ai/deepagents/shared-state/in-app-agent-write)
-**#6 Writing agent state from the UI does not work as documented.**
-- **Result:** team QA doc, Shared State: "✅ Reading Agent State ❌ Writing Agent State".
-
 ### [Sub-agents](https://docs.copilotkit.ai/deepagents/multi-agent/subagents)
 **#7 The page is not available for LangChain Deep Agents.**
 - **Result:** team QA doc: "Not available for Langchain DeepAgents yet". The source harness also found the backend printed as Python `create_agent` only (no `createDeepAgent({ subagents })`), and an `operator.add` reducer that duplicates the delegation log.
