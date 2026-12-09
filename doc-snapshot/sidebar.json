@@ -1,6 +1,6 @@
 {
  "root": "deepagents",
- "savedAt": "2026-12-07",
+ "savedAt": "2026-12-09",
  "pages": [
   {
    "url": "/deepagents/quickstart",
@@ -43,41 +43,6 @@
    "group": "Other > Troubleshooting"
   },
   {
-   "url": "/deepagents/prebuilt-components/chat",
-   "name": "CopilotChat",
-   "group": "Basics > Prebuilt Components"
-  },
-  {
-   "url": "/deepagents/prebuilt-components/sidebar",
-   "name": "CopilotSidebar",
-   "group": "Basics > Prebuilt Components"
-  },
-  {
-   "url": "/deepagents/prebuilt-components/popup",
-   "name": "CopilotPopup",
-   "group": "Basics > Prebuilt Components"
-  },
-  {
-   "url": "/deepagents/prebuilt-components/chat-controls",
-   "name": "Open, close, and feedback",
-   "group": "Basics > Prebuilt Components"
-  },
-  {
-   "url": "/deepagents/multimodal-attachments",
-   "name": "Multimodal Attachments",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
-   "url": "/deepagents/voice",
-   "name": "Voice",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
-   "url": "/deepagents/generative-ui/reasoning",
-   "name": "Reasoning",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
    "url": "/deepagents/custom-look-and-feel/css",
    "name": "CSS Customization",
    "group": "Basics > Custom Look and Feel"
@@ -101,6 +66,66 @@
    "url": "/deepagents/custom-look-and-feel/reasoning-messages",
    "name": "Reasoning Messages",
    "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/deepagents/multimodal-attachments",
+   "name": "Multimodal Attachments",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/deepagents/voice",
+   "name": "Voice",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/deepagents/generative-ui/reasoning",
+   "name": "Reasoning",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/deepagents/prebuilt-components/chat",
+   "name": "CopilotChat",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/deepagents/prebuilt-components/sidebar",
+   "name": "CopilotSidebar",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/deepagents/prebuilt-components/popup",
+   "name": "CopilotPopup",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/deepagents/prebuilt-components/chat-controls",
+   "name": "Open, close, and feedback",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/deepagents/prebuilt-components/copilot-threads-drawer",
+   "name": "Threads Drawer",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/deepagents/headless-threads",
+   "name": "Headless Threads",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/deepagents/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/deepagents/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/deepagents/generative-ui/state-rendering",
+   "name": "State Rendering",
+   "group": "Generative UI > Controlled"
   },
   {
    "url": "/deepagents/generative-ui/components",
@@ -145,12 +170,12 @@
   {
    "url": "/deepagents/generative-ui/components/from-a2ui",
    "name": "Adopt from A2UI",
-   "group": "Generative UI > Declarative"
+   "group": "Generative UI > Composites"
   },
   {
    "url": "/deepagents/generative-ui/a2ui",
    "name": "A2UI",
-   "group": "Generative UI > Declarative"
+   "group": "Generative UI > Composites"
   },
   {
    "url": "/deepagents/generative-ui/json-render",
@@ -163,19 +188,24 @@
    "group": "Generative UI > Declarative"
   },
   {
-   "url": "/deepagents/generative-ui/tool-based",
-   "name": "Components as Tools",
-   "group": "Generative UI > Controlled"
+   "url": "/deepagents/generative-ui/a2ui/dynamic-schema",
+   "name": "Dynamic Schema A2UI",
+   "group": "Generative UI > Declarative"
   },
   {
-   "url": "/deepagents/generative-ui/tool-rendering",
-   "name": "Tool Call Rendering",
-   "group": "Generative UI > Controlled"
+   "url": "/deepagents/generative-ui/a2ui/fixed-schema",
+   "name": "Fixed Schema A2UI",
+   "group": "Generative UI > Declarative"
   },
   {
-   "url": "/deepagents/generative-ui/state-rendering",
-   "name": "State Rendering",
-   "group": "Generative UI > Controlled"
+   "url": "/deepagents/generative-ui/mcp-apps",
+   "name": "MCP Apps",
+   "group": "Generative UI > Open-ended"
+  },
+  {
+   "url": "/deepagents/generative-ui/open-generative-ui",
+   "name": "Open Generative UI",
+   "group": "Generative UI > Open-ended"
   },
   {
    "url": "/deepagents/shared-state",
@@ -196,26 +226,6 @@
    "url": "/deepagents/shared-state/agent-readonly",
    "name": "Agent Read-Only Context",
    "group": "Interactivity > Shared state"
-  },
-  {
-   "url": "/deepagents/generative-ui/mcp-apps",
-   "name": "MCP Apps",
-   "group": "Generative UI > Open-ended"
-  },
-  {
-   "url": "/deepagents/generative-ui/open-generative-ui",
-   "name": "Open Generative UI",
-   "group": "Generative UI > Open-ended"
-  },
-  {
-   "url": "/deepagents/generative-ui/a2ui/dynamic-schema",
-   "name": "Dynamic Schema A2UI",
-   "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/deepagents/generative-ui/a2ui/fixed-schema",
-   "name": "Fixed Schema A2UI",
-   "group": "Generative UI > Declarative"
   },
   {
    "url": "/deepagents/human-in-the-loop",

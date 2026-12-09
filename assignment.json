@@ -4,9 +4,9 @@
   "repo": "copilotkit-deepagents-js-react",
   "docBase": "https://docs.copilotkit.ai/deepagents/",
   "versions": {
-    "@copilotkit/react-core": "1.91.0",
-    "@copilotkit/runtime": "1.91.0",
-    "@copilotkit/sdk-js": "1.91.0",
+    "@copilotkit/react-core": "1.92.0",
+    "@copilotkit/runtime": "1.92.0",
+    "@copilotkit/sdk-js": "1.92.0",
     "next": "16.4.6",
     "react": "19.3.1",
     "deepagents": "1.17.1",

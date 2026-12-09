@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/deepagents (JavaScript / TypeScript tab; React / Next.js frontend, LangChain Deep Agents graphs on the LangGraph JS dev server), found by following each page verbatim in this harness. Statuses come from the team QA doc (DeepAgent.js column); pages it does not list keep the source harness's own status. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/sdk-js` 1.91.0, `@ag-ui/client` 1.0.5, `deepagents` 1.17.1, `langchain` ^1.6.10, `@langchain/langgraph` 1.7.7, `@langchain/openai` 1.8.6, `@langchain/langgraph-cli` 1.9.0, `next` 16.4.6, `react` 19.3.1 · every agent on `gpt-6-luna` (user's instruction) · Node 26.7, npm 11 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-10-30). CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/sdk-js` 1.92.0, `@ag-ui/client` 1.0.5, `deepagents` 1.17.1, `langchain` ^1.6.10, `@langchain/langgraph` 1.7.7, `@langchain/openai` 1.8.6, `@langchain/langgraph-cli` 1.9.0, `next` 16.4.6, `react` 19.3.1 · every agent on `gpt-6-luna` (user's instruction) · Node 26.7, npm 11 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-10-30). CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `npm run dev` and normal use of the page)
 
