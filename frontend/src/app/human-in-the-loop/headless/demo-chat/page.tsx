@@ -24,8 +24,9 @@ import { type TimeSlot } from "../../_shared/time-picker-card";
  *   Raw subscription     The page's `HeadlessInterruptPanelRaw`, beside a chat.
  *
  * The page's agent id "interrupt-headless" is a gallery slug; here it is
- * `AGENT_ID` (interrupt_agent). The page's `useInterrupt` passes no
- * `agentId`, so that panel sits in an `AgentScope` that selects the agent.
+ * `AGENT_ID` (interrupt_agent). Since 2026-12-10 the page's `useInterrupt`
+ * also passes `agentId: "interrupt-headless"` (mapped to `AGENT_ID` the same
+ * way); the `AgentScope` around the panel is left as it was.
  *
  * The page no longer prints the `useHeadlessInterrupt` hook the raw panel
  * calls ("the useHeadlessInterrupt hook from the snippet"). The hook below is
@@ -57,6 +58,7 @@ function HeadlessInterruptPanel() {
   };
 
   const interruptElement = useInterrupt({
+    agentId: AGENT_ID, // CHANGED: doc "interrupt-headless" (line added by the doc 2026-12-10)
     renderInChat: false,
     render: ({ interrupt, resolve, cancel }) => (
       <div>

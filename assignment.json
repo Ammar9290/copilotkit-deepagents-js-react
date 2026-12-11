@@ -887,7 +887,8 @@
       "status": "✅",
       "findings": [],
       "notes": [
-        "Team doc (DeepAgent.js column): ✅ (note: page says \"Not available for Langchain DeepAgents yet\")."
+        "Team doc (DeepAgent.js column): ✅ (note: page says \"Not available for Langchain DeepAgents yet\").",
+        "2026-12-10: the doc added `agentId: \"interrupt-headless\"` to the useInterrupt call (HIGH code drift, +1 line); the harness adds it, mapped to AGENT_ID like the page's other agent ids (CHANGED). Re-filmed 2026-12-11."
       ],
       "probed": false,
       "links": [

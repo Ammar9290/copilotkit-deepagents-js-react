@@ -4,6 +4,10 @@ What the CopilotKit docs changed under this repo, written by the sync on
 `/doc-sync`. Only pages that actually moved are recorded — a sync that finds
 everything unchanged writes nothing here at all.
 
+## 2026-12-11 (human-in-the-loop/headless)
+
+- human-in-the-loop/headless: HIGH code (+1 / -0)
+
 ## 2026-12-09 (nav)
 
 - sidebar: added /deepagents/prebuilt-components/copilot-threads-drawer, /deepagents/headless-threads; removed none
