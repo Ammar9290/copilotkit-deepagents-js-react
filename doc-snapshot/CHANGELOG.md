@@ -4,6 +4,10 @@ What the CopilotKit docs changed under this repo, written by the sync on
 `/doc-sync`. Only pages that actually moved are recorded — a sync that finds
 everything unchanged writes nothing here at all.
 
+## 2026-12-14 (quickstart)
+
+- quickstart: HIGH code, install (+2 / -2)
+
 ## 2026-12-11 (human-in-the-loop/headless)
 
 - human-in-the-loop/headless: HIGH code (+1 / -0)
